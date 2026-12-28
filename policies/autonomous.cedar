@@ -22,3 +22,21 @@ forbid (
   action in Geekofio::Action::"Forbidden",
   resource
 );
+
+// Charter 3.8, layers 1 and 2 are proposed by human members
+@id("forbid-agent-amending-core")
+forbid (
+  principal,
+  action == Geekofio::Action::"proposeAmendment",
+  resource
+)
+when { context.layer < 3 || context.layer > 5 };
+
+// Charter 3.8, layers 3 and 4 are proposed by the orchestrator
+@id("forbid-non-orchestrator-amending-governance")
+forbid (
+  principal is Geekofio::Agent,
+  action == Geekofio::Action::"proposeAmendment",
+  resource
+)
+when { context.layer < 5 && !principal.orchestrator };

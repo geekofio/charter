@@ -1,5 +1,7 @@
 namespace Geekofio {
-  entity Agent;
+  entity Agent {
+    orchestrator: Bool
+  };
   entity PublicPage;
   entity Finding;
   entity Task;
@@ -45,7 +47,10 @@ namespace Geekofio {
   };
   action proposeAmendment in [Approval] appliesTo {
     principal: Agent,
-    resource: Amendment
+    resource: Amendment,
+    context: {
+      layer: Long
+    }
   };
 
   action modifyRules in [Forbidden] appliesTo {
