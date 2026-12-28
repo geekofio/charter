@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.0](https://github.com/geekofio/charter/compare/v0.1.0...v0.2.0) (2026-12-28)
+
+
+### Features
+
+* add Cedar policies for the action tiers ([#2](https://github.com/geekofio/charter/issues/2)) ([754c43a](https://github.com/geekofio/charter/commit/754c43a1259a4593872bb22b652573efff145009))
+
 ## 0.1.0 (2026-12-28)
 
 
