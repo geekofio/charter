@@ -1,0 +1,38 @@
+name: policies
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+env:
+  CEDAR_CLI_VERSION: "4.16.0"
+
+jobs:
+  policies:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - id: cedar
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cargo/bin/cedar
+          key: cedar-cli-${{ env.CEDAR_CLI_VERSION }}-${{ runner.os }}-${{ runner.arch }}
+      - name: install cedar
+        if: steps.cedar.outputs.cache-hit != 'true'
+        run: cargo install cedar-policy-cli --version "=$CEDAR_CLI_VERSION" --locked
+      - name: validate
+        run: |
+          for set in permitted autonomous; do
+            cedar validate --schema policies/schema.cedarschema --policies "policies/$set.cedar" --validation-mode strict --deny-warnings
+          done
+      - name: check format
+        run: |
+          for set in permitted autonomous; do
+            cedar format --check --policies "policies/$set.cedar"
+          done
