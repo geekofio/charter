@@ -15,6 +15,30 @@ permit (
 )
 when { context.withinParentBudget && !context.aboveApprovalBudget };
 
+// Charter 3.2 and 3.3, funding subordinates within both budgets
+@id("permit-small-funding")
+permit (
+  principal is Geekofio::Agent,
+  action == Geekofio::Action::"fundSubordinate",
+  resource
+)
+when
+{
+  resource in principal &&
+  resource != principal &&
+  context.withinParentBudget &&
+  !context.aboveApprovalBudget
+};
+
+// Charter 3.2 and 3.3, retiring one's own subordinates
+@id("permit-retiring-subordinate")
+permit (
+  principal is Geekofio::Agent,
+  action == Geekofio::Action::"retireSubordinate",
+  resource
+)
+when { resource in principal && resource != principal };
+
 // Charter 3.3, forbidden tier
 @id("forbid-forbidden-tier")
 forbid (

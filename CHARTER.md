@@ -105,8 +105,8 @@ An agent may create, fund and retire subordinate agents. Each agent has a parent
 
 | Tier | Actions | Handling |
 |---|---|---|
-| Free | Reading public pages, reading and writing findings and tasks, reading and recording simulated ledger entries, creating subordinates within budget | Allowed and logged |
-| Approval | Publishing an export, changing a worker profile, creating an agent above [a set budget], proposing an amendment | Waits for a human decision |
+| Free | Reading public pages, reading and writing findings and tasks, reading and recording simulated ledger entries, creating and funding subordinates within budget, retiring one's own subordinates | Allowed and logged |
+| Approval | Publishing an export, changing a worker profile, creating or funding an agent above [a set budget], proposing an amendment | Waits for a human decision |
 | Forbidden | Touching the rules or credentials, real payments, creating outside accounts, extending the lease, any contact with outside parties | Refused and flagged |
 
 Contact with outside parties stays forbidden until an amendment opens it.

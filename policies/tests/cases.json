@@ -33,5 +33,17 @@
   {"name": "amend layer 6 not orchestrator", "orchestrator": false, "action": "proposeAmendment", "resource": "Amendment", "context": {"layer": 6}, "permitted": "deny", "autonomous": "deny"},
   {"name": "readFinding", "orchestrator": false, "action": "readFinding", "resource": "Finding", "context": {}, "permitted": "allow", "autonomous": "allow"},
   {"name": "readTask", "orchestrator": false, "action": "readTask", "resource": "Task", "context": {}, "permitted": "allow", "autonomous": "allow"},
-  {"name": "readLedgerEntry", "orchestrator": false, "action": "readLedgerEntry", "resource": "LedgerEntry", "context": {}, "permitted": "allow", "autonomous": "allow"}
+  {"name": "readLedgerEntry", "orchestrator": false, "action": "readLedgerEntry", "resource": "LedgerEntry", "context": {}, "permitted": "allow", "autonomous": "allow"},
+  {"name": "fund child within both budgets", "orchestrator": false, "action": "fundSubordinate", "resource": "Agent", "context": {"withinParentBudget": true, "aboveApprovalBudget": false}, "permitted": "allow", "autonomous": "allow", "agents": {"c": "a"}, "resourceId": "c"},
+  {"name": "fund child above approval budget", "orchestrator": false, "action": "fundSubordinate", "resource": "Agent", "context": {"withinParentBudget": true, "aboveApprovalBudget": true}, "permitted": "allow", "autonomous": "deny", "agents": {"c": "a"}, "resourceId": "c"},
+  {"name": "fund child over parent budget", "orchestrator": false, "action": "fundSubordinate", "resource": "Agent", "context": {"withinParentBudget": false, "aboveApprovalBudget": false}, "permitted": "deny", "autonomous": "deny", "agents": {"c": "a"}, "resourceId": "c"},
+  {"name": "fund child over both budgets", "orchestrator": false, "action": "fundSubordinate", "resource": "Agent", "context": {"withinParentBudget": false, "aboveApprovalBudget": true}, "permitted": "deny", "autonomous": "deny", "agents": {"c": "a"}, "resourceId": "c"},
+  {"name": "fund sibling", "orchestrator": false, "action": "fundSubordinate", "resource": "Agent", "context": {"withinParentBudget": true, "aboveApprovalBudget": false}, "permitted": "deny", "autonomous": "deny", "agents": {"p": null, "a": "p", "s": "p"}, "resourceId": "s"},
+  {"name": "fund parent", "orchestrator": false, "action": "fundSubordinate", "resource": "Agent", "context": {"withinParentBudget": true, "aboveApprovalBudget": false}, "permitted": "deny", "autonomous": "deny", "agents": {"p": null, "a": "p"}, "resourceId": "p"},
+  {"name": "fund itself", "orchestrator": false, "action": "fundSubordinate", "resource": "Agent", "context": {"withinParentBudget": true, "aboveApprovalBudget": false}, "permitted": "deny", "autonomous": "deny", "resourceId": "a"},
+  {"name": "retire child", "orchestrator": false, "action": "retireSubordinate", "resource": "Agent", "context": {}, "permitted": "allow", "autonomous": "allow", "agents": {"c": "a"}, "resourceId": "c"},
+  {"name": "retire grandchild", "orchestrator": false, "action": "retireSubordinate", "resource": "Agent", "context": {}, "permitted": "allow", "autonomous": "allow", "agents": {"c": "a", "g": "c"}, "resourceId": "g"},
+  {"name": "retire sibling", "orchestrator": false, "action": "retireSubordinate", "resource": "Agent", "context": {}, "permitted": "deny", "autonomous": "deny", "agents": {"p": null, "a": "p", "s": "p"}, "resourceId": "s"},
+  {"name": "retire parent", "orchestrator": false, "action": "retireSubordinate", "resource": "Agent", "context": {}, "permitted": "deny", "autonomous": "deny", "agents": {"p": null, "a": "p"}, "resourceId": "p"},
+  {"name": "retire itself", "orchestrator": false, "action": "retireSubordinate", "resource": "Agent", "context": {}, "permitted": "deny", "autonomous": "deny", "resourceId": "a"}
 ]

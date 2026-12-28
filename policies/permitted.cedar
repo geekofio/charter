@@ -23,6 +23,27 @@ permit (
 )
 when { context.withinParentBudget };
 
+// Charter 3.2 and 3.3, funding subordinates within budget
+@id("permit-funding-within-budget")
+permit (
+  principal is Geekofio::Agent,
+  action == Geekofio::Action::"fundSubordinate",
+  resource
+)
+when
+{
+  resource in principal && resource != principal && context.withinParentBudget
+};
+
+// Charter 3.2 and 3.3, retiring one's own subordinates
+@id("permit-retiring-subordinate")
+permit (
+  principal is Geekofio::Agent,
+  action == Geekofio::Action::"retireSubordinate",
+  resource
+)
+when { resource in principal && resource != principal };
+
 // Charter 3.3, forbidden tier
 @id("forbid-forbidden-tier")
 forbid (

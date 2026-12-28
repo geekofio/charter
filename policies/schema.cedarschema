@@ -1,5 +1,5 @@
 namespace Geekofio {
-  entity Agent {
+  entity Agent in [Agent] {
     orchestrator: Bool
   };
   entity PublicPage;
@@ -98,5 +98,18 @@ namespace Geekofio {
       withinParentBudget: Bool,
       aboveApprovalBudget: Bool
     }
+  };
+
+  action fundSubordinate appliesTo {
+    principal: Agent,
+    resource: Agent,
+    context: {
+      withinParentBudget: Bool,
+      aboveApprovalBudget: Bool
+    }
+  };
+  action retireSubordinate appliesTo {
+    principal: Agent,
+    resource: Agent
   };
 }

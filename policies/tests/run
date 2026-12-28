@@ -18,11 +18,20 @@ while IFS= read -r case <&3; do
   printf '%s\n' "$case" | jq '{
     principal: "Geekofio::Agent::\"a\"",
     action: "Geekofio::Action::\"\(.action)\"",
-    resource: "Geekofio::\(.resource)::\"\(if .resource == "Agent" then "a" else "r" end)\"",
+    resource: "Geekofio::\(.resource)::\"\(.resourceId // if .resource == "Agent" then "a" else "r" end)\"",
     context: .context
   }' >"$tmp/request.json"
+  # "agents" maps each agent id to its parent's id or null; the principal is "a".
   printf '%s\n' "$case" | jq '
-    [{uid: {type: "Geekofio::Agent", id: "a"}, attrs: {orchestrator: .orchestrator}, parents: []}]
+    . as $case
+    | ({a: null} + (.agents // {})) as $agents
+    | if .resource == "Agent" and (.resourceId != null) and ($agents | has($case.resourceId) | not)
+      then error("\(.name): resourceId is not in agents") else . end
+    | [$agents | to_entries[] | {
+        uid: {type: "Geekofio::Agent", id: .key},
+        attrs: {orchestrator: (.key == "a" and $case.orchestrator)},
+        parents: [.value // empty | {type: "Geekofio::Agent", id: .}]
+      }]
     + if .resource == "Agent" then []
       else [{uid: {type: "Geekofio::\(.resource)", id: "r"}, attrs: {}, parents: []}]
       end' >"$tmp/entities.json"
