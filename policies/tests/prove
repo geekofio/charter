@@ -1,0 +1,78 @@
+#!/bin/sh
+# Usage: policies/tests/prove
+# Needs a cedar built with the analyze feature, and cvc5 at $CVC5 or on PATH.
+# Proves only requests and entities that conform to the schema, all of them present.
+# The gateway has to validate both, supply the principal and resource entities,
+# and refuse on any evaluation error, because Cedar skips a policy that errors.
+set -eu
+
+policies=$(cd "$(dirname "$0")/.." && pwd)
+schema=$policies/schema.cedarschema
+
+# One line per request environment: principal type, action, resource type.
+envs=$(cedar translate-schema --direction cedar-to-json --schema "$schema" | jq -r '
+  to_entries[]
+  | .key as $ns
+  | def qualify: if $ns == "" or contains("::") then . else "\($ns)::\(.)" end;
+    .value.actions | to_entries[]
+  | .key as $action
+  | .value.appliesTo // empty
+  | .principalTypes[] as $principal
+  | .resourceTypes[] as $resource
+  | "\($principal | qualify) \("Action" | qualify)::\"\($action)\" \($resource | qualify)"')
+
+# Usage: implies set1 set2 principal action resource. Sets status and output.
+implies() {
+  status=0
+  output=$(cedar symcc \
+    --principal-type "$3" \
+    --action "$4" \
+    --resource-type "$5" \
+    --schema "$schema" \
+    implies \
+    --policies1 "$policies/$1.cedar" \
+    --policies2 "$policies/$2.cedar" 2>&1) || status=$?
+}
+
+# A disproved implication still exits 0, and a warning adds a line, so only
+# a one-line verdict passes.
+verified() {
+  lines=$(printf '%s\n' "$output" | wc -l)
+  case "$status:$((lines)):$output" in
+    "0:1:"*"Policy set 1 implies policy set 2: VERIFIED") return 0 ;;
+    *) return 1 ;;
+  esac
+}
+
+# Negative control: permitted allows publishExport and autonomous does not.
+implies permitted autonomous Geekofio::Agent 'Geekofio::Action::"publishExport"' Geekofio::Export
+disproved=false
+case $output in
+  *"Policy set 1 implies policy set 2: DOES NOT HOLD"*) disproved=true ;;
+esac
+if verified || [ "$status" -ne 0 ] || [ "$disproved" = false ]; then
+  echo "FAIL the check itself is broken: it did not disprove that permitted implies autonomous (exit $status):"
+  printf '%s\n' "$output"
+  exit 1
+fi
+echo "ok control: permitted does not imply autonomous"
+
+total=0
+failed=0
+while read -r principal action resource <&3; do
+  total=$((total + 1))
+
+  implies autonomous permitted "$principal" "$action" "$resource"
+  if verified; then
+    echo "ok $principal $action $resource"
+  else
+    failed=$((failed + 1))
+    echo "FAIL $principal $action $resource (exit $status):"
+    printf '%s\n' "$output"
+  fi
+done 3<<EOF
+$envs
+EOF
+
+echo "$total request environments, $failed failed"
+[ -n "$envs" ] && [ "$failed" -eq 0 ]

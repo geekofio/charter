@@ -38,3 +38,38 @@ jobs:
           for set in permitted autonomous; do
             cedar format --check --policies "policies/$set.cedar"
           done
+
+  subset:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      CEDAR_CLI_SHA256: "0596c97e4a8349abe75ad528b276faf1628ba1d16e9abff93a1b40794f943dfb"
+      CVC5_VERSION: "1.3.1"
+      CVC5_SHA256: "1a1cda20d2df4938fa4944a69f33ddc9172e319ece0eed0aa09c4d7abede3ed1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/analysis-downloads
+          key: analysis-${{ env.CEDAR_CLI_VERSION }}-${{ env.CEDAR_CLI_SHA256 }}-${{ env.CVC5_VERSION }}-${{ env.CVC5_SHA256 }}
+      - name: install cedar with analysis, and cvc5
+        run: |
+          mkdir -p ~/analysis-downloads "$RUNNER_TEMP/cedar"
+          cd ~/analysis-downloads
+          fetch() {
+            [ -f "$1" ] || curl --proto '=https' --tlsv1.2 -fsSL --retry 3 -o "$1" "https://github.com/$2"
+            echo "$3  $1" | sha256sum --check
+          }
+          fetch "cedar-$CEDAR_CLI_VERSION.tar.xz" "cedar-policy/cedar/releases/download/cedar-policy-cli-v$CEDAR_CLI_VERSION/cedar-policy-cli-experimental-x86_64-unknown-linux-gnu.tar.xz" "$CEDAR_CLI_SHA256"
+          fetch "cvc5-$CVC5_VERSION.zip" "cvc5/cvc5/releases/download/cvc5-$CVC5_VERSION/cvc5-Linux-x86_64-static.zip" "$CVC5_SHA256"
+          tar -xJf "cedar-$CEDAR_CLI_VERSION.tar.xz" -C "$RUNNER_TEMP/cedar" --strip-components=1
+          unzip -q "cvc5-$CVC5_VERSION.zip" -d "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/cedar" >>"$GITHUB_PATH"
+          echo "CVC5=$RUNNER_TEMP/cvc5-Linux-x86_64-static/bin/cvc5" >>"$GITHUB_ENV"
+      - name: prove autonomous stays within permitted
+        run: |
+          cedar --version
+          "$CVC5" --version | head -n 1
+          policies/tests/prove
