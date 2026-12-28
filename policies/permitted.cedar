@@ -21,7 +21,10 @@ permit (
   action == Geekofio::Action::"createSubordinate",
   resource
 )
-when { context.withinParentBudget };
+when
+{
+  resource in principal && resource != principal && context.withinParentBudget
+};
 
 // Charter 3.2 and 3.3, funding subordinates within budget
 @id("permit-funding-within-budget")
