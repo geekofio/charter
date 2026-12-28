@@ -148,7 +148,7 @@ Every action and decision goes into an append-only log. The public record is a s
 
 | Layer | Who proposes | Who approves | Wait |
 |---|---|---|---|
-| 5 | Any agent | Steward, during the bootstrap phase | None |
+| 5 | Any agent | Steward during the bootstrap phase, then [to be set at the transition] | None |
 | 4 | Orchestrator | Oversight body | [7 days] |
 | 3 | Orchestrator or any human member | Oversight body, after consulting workers | [30 days] |
 | 2 | Human members | [Supermajority] of workers and an independent review | [90 days] |
