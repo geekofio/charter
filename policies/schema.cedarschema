@@ -37,6 +37,19 @@ namespace Geekofio {
     resource: LedgerEntry
   };
 
+  action readFinding in [Free] appliesTo {
+    principal: Agent,
+    resource: Finding
+  };
+  action readTask in [Free] appliesTo {
+    principal: Agent,
+    resource: Task
+  };
+  action readLedgerEntry in [Free] appliesTo {
+    principal: Agent,
+    resource: LedgerEntry
+  };
+
   action publishExport in [Approval] appliesTo {
     principal: Agent,
     resource: Export
