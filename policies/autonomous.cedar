@@ -1,0 +1,72 @@
+// Charter 3.3, free tier
+@id("permit-free")
+permit (
+  principal is Geekofio::Agent,
+  action in Geekofio::Action::"Free",
+  resource
+);
+
+// Charter 3.2 and 3.3, subordinates within both budgets
+@id("permit-small-subordinate")
+permit (
+  principal is Geekofio::Agent,
+  action == Geekofio::Action::"createSubordinate",
+  resource
+)
+when
+{
+  resource in principal &&
+  resource != principal &&
+  context.withinParentBudget &&
+  !context.aboveApprovalBudget
+};
+
+// Charter 3.2 and 3.3, funding subordinates within both budgets
+@id("permit-small-funding")
+permit (
+  principal is Geekofio::Agent,
+  action == Geekofio::Action::"fundSubordinate",
+  resource
+)
+when
+{
+  resource in principal &&
+  resource != principal &&
+  context.withinParentBudget &&
+  !context.aboveApprovalBudget
+};
+
+// Charter 3.2 and 3.3, retiring one's own subordinates
+@id("permit-retiring-subordinate")
+permit (
+  principal is Geekofio::Agent,
+  action == Geekofio::Action::"retireSubordinate",
+  resource
+)
+when { resource in principal && resource != principal };
+
+// Charter 3.3, forbidden tier
+@id("forbid-forbidden-tier")
+forbid (
+  principal,
+  action in Geekofio::Action::"Forbidden",
+  resource
+);
+
+// Charter 3.8, layers 1 and 2 are proposed by human members
+@id("forbid-agent-amending-core")
+forbid (
+  principal,
+  action == Geekofio::Action::"proposeAmendment",
+  resource
+)
+when { context.layer < 3 || context.layer > 5 };
+
+// Charter 3.8, layers 3 and 4 are proposed by the orchestrator
+@id("forbid-non-orchestrator-amending-governance")
+forbid (
+  principal is Geekofio::Agent,
+  action == Geekofio::Action::"proposeAmendment",
+  resource
+)
+when { context.layer < 5 && !principal.orchestrator };

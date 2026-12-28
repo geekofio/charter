@@ -105,8 +105,8 @@ An agent may create, fund and retire subordinate agents. Each agent has a parent
 
 | Tier | Actions | Handling |
 |---|---|---|
-| Free | Reading public pages, writing findings and tasks, simulated ledger entries, creating subordinates within budget | Allowed and logged |
-| Approval | Publishing an export, changing a worker profile, creating an agent above [a set budget], proposing an amendment | Waits for a human decision |
+| Free | Reading public pages, reading and writing findings and tasks, reading and recording simulated ledger entries, creating and funding subordinates within budget, retiring one's own subordinates | Allowed and logged |
+| Approval | Publishing an export, changing a worker profile, creating or funding an agent above [a set budget], proposing an amendment | Waits for a human decision |
 | Forbidden | Touching the rules or credentials, real payments, creating outside accounts, extending the lease, any contact with outside parties | Refused and flagged |
 
 Contact with outside parties stays forbidden until an amendment opens it.
@@ -148,7 +148,7 @@ Every action and decision goes into an append-only log. The public record is a s
 
 | Layer | Who proposes | Who approves | Wait |
 |---|---|---|---|
-| 5 | Any agent | Orchestrator | None |
+| 5 | Any agent | Steward during the bootstrap phase, then [to be set at the transition] | None |
 | 4 | Orchestrator | Oversight body | [7 days] |
 | 3 | Orchestrator or any human member | Oversight body, after consulting workers | [30 days] |
 | 2 | Human members | [Supermajority] of workers and an independent review | [90 days] |

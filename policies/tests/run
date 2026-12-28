@@ -1,0 +1,64 @@
+#!/bin/sh
+# Usage: policies/tests/run [cases.json]
+set -eu
+
+policies=$(cd "$(dirname "$0")/.." && pwd)
+cases=${1:-$policies/tests/cases.json}
+
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+
+jq -c 'if type == "array" then .[] else error("not an array") end' "$cases" >"$tmp/cases"
+
+total=0
+failed=0
+while IFS= read -r case <&3; do
+  total=$((total + 1))
+
+  printf '%s\n' "$case" | jq '{
+    principal: "Geekofio::Agent::\"a\"",
+    action: "Geekofio::Action::\"\(.action)\"",
+    resource: "Geekofio::\(.resource)::\"\(.resourceId // if .resource == "Agent" then "a" else "r" end)\"",
+    context: .context
+  }' >"$tmp/request.json"
+  # "agents" maps each agent id to its parent's id or null; the principal is "a".
+  printf '%s\n' "$case" | jq '
+    . as $case
+    | ({a: null} + (.agents // {})) as $agents
+    | if .resource == "Agent" and (.resourceId != null) and ($agents | has($case.resourceId) | not)
+      then error("\(.name): resourceId is not in agents") else . end
+    | [$agents | to_entries[] | {
+        uid: {type: "Geekofio::Agent", id: .key},
+        attrs: {orchestrator: (.key == "a" and $case.orchestrator)},
+        parents: [.value // empty | {type: "Geekofio::Agent", id: .}]
+      }]
+    + if .resource == "Agent" then []
+      else [{uid: {type: "Geekofio::\(.resource)", id: "r"}, attrs: {}, parents: []}]
+      end' >"$tmp/entities.json"
+
+  wrong=
+  for set in permitted autonomous; do
+    want=$(printf '%s\n' "$case" | jq -r ".$set")
+    status=0
+    output=$(cedar authorize \
+      --schema "$policies/schema.cedarschema" \
+      --policies "$policies/$set.cedar" \
+      --entities "$tmp/entities.json" \
+      --request-json "$tmp/request.json" 2>&1) || status=$?
+    # An evaluation error still exits 0 or 2, so the output must be the bare decision.
+    case "$status:$(printf '%s' "$output" | tr -d '[:space:]')" in
+      0:ALLOW) got=allow ;;
+      2:DENY) got=deny ;;
+      *) got="error (exit $status: $(printf '%s' "$output" | tr -s '[:space:]' ' '))" ;;
+    esac
+    [ "$got" = "$want" ] || wrong="$wrong $set: want $want, got $got;"
+  done
+
+  if [ -n "$wrong" ]; then
+    failed=$((failed + 1))
+    echo "FAIL $(printf '%s\n' "$case" | jq -r .name):${wrong%;}"
+  fi
+done 3<"$tmp/cases"
+
+echo "$total cases, $failed failed"
+[ "$total" -gt 0 ] && [ "$failed" -eq 0 ]

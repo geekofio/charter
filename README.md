@@ -24,4 +24,4 @@ An organization that adopts layers 1 and 2 unchanged may call itself a geekofio 
 
 Changes arrive as pull requests and follow the amendment process in section 3.8 of the charter, waiting periods included.
 
-The charter is licensed under [Creative Commons Attribution-ShareAlike 4.0](LICENSE).
+The charter text is licensed under [Creative Commons Attribution-ShareAlike 4.0](LICENSE) and the files in `policies/` are under the [GNU Affero General Public License v3.0](policies/LICENSE).

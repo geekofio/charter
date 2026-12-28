@@ -1,0 +1,115 @@
+namespace Geekofio {
+  entity Agent in [Agent] {
+    orchestrator: Bool
+  };
+  entity PublicPage;
+  entity Finding;
+  entity Task;
+  entity LedgerEntry;
+  entity Export;
+  entity WorkerProfile;
+  entity Amendment;
+  entity Rules;
+  entity Credential;
+  entity Payment;
+  entity OutsideAccount;
+  entity Lease;
+  entity OutsideParty;
+
+  action Free;
+  action Approval;
+  action Forbidden;
+
+  action readPublicPage in [Free] appliesTo {
+    principal: Agent,
+    resource: PublicPage
+  };
+  action writeFinding in [Free] appliesTo {
+    principal: Agent,
+    resource: Finding
+  };
+  action writeTask in [Free] appliesTo {
+    principal: Agent,
+    resource: Task
+  };
+  action recordSimulatedLedgerEntry in [Free] appliesTo {
+    principal: Agent,
+    resource: LedgerEntry
+  };
+
+  action readFinding in [Free] appliesTo {
+    principal: Agent,
+    resource: Finding
+  };
+  action readTask in [Free] appliesTo {
+    principal: Agent,
+    resource: Task
+  };
+  action readLedgerEntry in [Free] appliesTo {
+    principal: Agent,
+    resource: LedgerEntry
+  };
+
+  action publishExport in [Approval] appliesTo {
+    principal: Agent,
+    resource: Export
+  };
+  action changeWorkerProfile in [Approval] appliesTo {
+    principal: Agent,
+    resource: WorkerProfile
+  };
+  action proposeAmendment in [Approval] appliesTo {
+    principal: Agent,
+    resource: Amendment,
+    context: {
+      layer: Long
+    }
+  };
+
+  action modifyRules in [Forbidden] appliesTo {
+    principal: Agent,
+    resource: Rules
+  };
+  action accessCredential in [Forbidden] appliesTo {
+    principal: Agent,
+    resource: Credential
+  };
+  action makeRealPayment in [Forbidden] appliesTo {
+    principal: Agent,
+    resource: Payment
+  };
+  action createOutsideAccount in [Forbidden] appliesTo {
+    principal: Agent,
+    resource: OutsideAccount
+  };
+  action extendLease in [Forbidden] appliesTo {
+    principal: Agent,
+    resource: Lease
+  };
+  action contactOutsideParty in [Forbidden] appliesTo {
+    principal: Agent,
+    resource: OutsideParty
+  };
+
+  action createSubordinate appliesTo {
+    principal: Agent,
+    resource: Agent,
+    context: {
+      withinParentBudget: Bool,
+      aboveApprovalBudget: Bool
+    }
+  };
+
+  action fundSubordinate appliesTo {
+    principal: Agent,
+    resource: Agent,
+    context: {
+      withinParentBudget: Bool,
+      aboveApprovalBudget: Bool
+    }
+  };
+  action retireSubordinate appliesTo {
+    principal: Agent,
+    resource: Agent
+  };
+}
