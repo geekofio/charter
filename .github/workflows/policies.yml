@@ -31,6 +31,8 @@ jobs:
           for set in permitted autonomous; do
             cedar validate --schema policies/schema.cedarschema --policies "policies/$set.cedar" --validation-mode strict --deny-warnings
           done
+      - name: test decisions
+        run: policies/tests/run
       - name: check format
         run: |
           for set in permitted autonomous; do
