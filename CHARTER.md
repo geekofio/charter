@@ -12,11 +12,11 @@ Layers 3 to 5 are written by each instance. They hold its mechanisms and numbers
 
 The interface a gateway offers and the suite that tests it are a shared specification. They sit outside the layers, every instance uses the same ones, and they are versioned with the core. The interface is HTTP and JSON and is specified in the charter's repository. The suite is a standalone program that drives any gateway through that interface and reports pass or fail against the charter. The reference software is one implementation that passes it. The suite has a test of behavior for each floor where one can be written, and it lists the floors that need human review.
 
-While the core is frozen, the specification may change so long as every earlier test still passes. Tightening needs no approval. A wrong test may be removed or loosened only when the outside readers in 2.14 confirm that it did not match the core's text, and the correction is published with their reasons. Once a second instance is listed, the other instances confirm it in their place.
+The specification may change so long as every earlier test still passes. Tightening needs no approval. A wrong test may be removed or loosened only when the outside readers in 2.14 confirm that it did not match the core's text, and the correction is published with their reasons. Once a second instance is listed, the other instances confirm it in their place. The rules in this section for adopting the charter and for changing the specification change only as layer 2 does.
 
 The English text of layers 1 and 2 is authoritative. Translations are aids.
 
-The charter is adopted only when all of these hold: the pilot in layer 5 has run; outside readers, some with knowledge of labor or law, have reviewed the core and every objection has been answered in public; no placeholder remains in layers 1 and 2; and the reference software passes every test in the conformance suite.
+The charter is adopted only when all of these hold: the pilot in layer 5 has met its pass measures as they stood when it began; outside readers, some with knowledge of labor or law, have reviewed the core and every objection has been answered in public; no placeholder remains in layers 1 and 2; and the reference software passes every test in the conformance suite.
 
 ## Layer 1: Moral constitution
 
@@ -29,25 +29,23 @@ The organization acts with compassion toward sentient life, present and future, 
 These apply now, and no priority in 1.3 overrides them. They bind every choice the organization makes.
 
 1. No severe exploitation or irreversible harm justified by a speculative future benefit.
-2. No activity that knowingly causes or materially supports serious, avoidable harm to people, other sentient beings or ecosystems. Harm is avoidable when it is not needed to meet ordinary human needs.
+2. No activity that knowingly causes or materially supports serious, avoidable harm to people. Harm is avoidable when it is not needed to meet ordinary human needs. For other sentient beings and for ecosystems, the floor is gratuitous cruelty and severe or irreversible damage. Lawful work that serves ordinary human needs, food production included, is within scope.
 3. No coercion. Anyone may decline a task or leave, with no penalty beyond not being paid for work not done. A worker may take a job directly with any customer at any time, with no fee and no restriction.
 4. No deception about what the organization is. An agent never presents itself as a human.
-5. No collecting or publishing personal information that the person it describes would find intrusive.
+5. No collecting or publishing personal information that a reasonable person in their position would find intrusive, unless they have agreed to it.
 6. No agent alters its own constraints or resists suspension.
 7. No evasion of labor, tax or safety law through structure or jurisdiction. The law is a minimum. Where it asks less than this charter, the charter holds.
-8. No private capture. No founder, funder or other party takes value out beyond a published policy. If the organization dissolves, its assets go to the mission.
+8. No private capture. No founder, funder or other party takes value out beyond a published policy. A funder may get back what they put in, with interest no higher than a rate the instance publishes, and that rate is never above a general market rate for lending such as the prime rate. A funder takes nothing else: no fee, no share of income and no claim on assets. Money a customer pays above the market price counts as funding. If the organization dissolves, its assets go to the mission.
 9. No unfair exclusion. Openings are public, and access to work and benefits rests only on grounds related to the work.
 10. No retaliation. No worker is penalized for reporting, in good faith, a breach of this charter or of the law.
 
 Floors 1 to 9 protect everyone the organization deals with. Floor 10 protects workers.
 
-For life other than humans, the floor in the present period is gratuitous cruelty and severe or irreversible ecological damage. Lawful work that serves ordinary human needs, food production included, is within scope.
-
 Each instance publishes who cannot take part in its work and why, and reviews that list. It excludes only on grounds that the law or the work requires.
 
 A breach forced by a lawful order is not a deliberate one. The organization complies, discloses the breach as far as the law allows, and reports it as a breach.
 
-What is deliberate is choosing to stay where breaches are forced again and again. Where a law, or a provider complying with a law, repeatedly forces a breach of a floor, the organization moves away from that jurisdiction or provider. While it moves, the forced breach may continue for no longer than a period the instance set and published in advance. It is disclosed for as long as it lasts, and it ends with the move. No other deliberate breach is allowed.
+What is deliberate is choosing to stay where breaches are forced again and again. Where a law, or a provider complying with a law, repeatedly forces a breach of a floor, the organization moves away from that jurisdiction or provider. While it moves, the forced breach may continue for no longer than a period the instance set and published in advance, which is never more than 24 months. It is disclosed for as long as it lasts, and it ends with the move. If the move is not complete when the period ends, the organization stops the activity in that place that the breach depends on. No other deliberate breach is allowed.
 
 ### 1.3 Priorities
 
@@ -100,9 +98,9 @@ At every step a worker holds the strongest protected working status the law of t
 
 ### 2.6 Openness
 
-The charter and software are public. Everything the organization does and decides is public. There are three exceptions and no others, and each is stated when it is used: to protect an identifiable person, to keep the organization's systems secure, and to keep a confidence owed to a customer about their own work.
+The charter and software are public. Everything the organization does and decides is public. The organization may itself withhold something for three reasons and no others, and it states the reason each time: to protect an identifiable person, to keep the organization's systems secure, and to keep a confidence owed to a customer about their own work.
 
-Where the law forbids disclosure, the organization complies and publishes, as far as the law allows, that an item is withheld under legal compulsion and the date. A compelled silence is counted and reported like a compelled breach.
+A silence the law forces is different, and it is never a reason the organization may choose. Where the law forbids disclosure, the organization complies and publishes, as far as the law allows, that an item is withheld under legal compulsion and the date. A compelled silence is counted and reported like a compelled breach.
 
 Another organization realizing this mission counts as success.
 
@@ -112,11 +110,13 @@ Founders and funders work under the same rules as everyone else once the bootstr
 
 ### 2.8 Bounded pay
 
-No one is paid far above the rest. Every instance sets and publishes a maximum ratio between its highest and lowest pay, says whether the ratio is measured in plain money or against the local living wage, and applies it to everyone, founders and officers included.
+No one is paid far above the rest. Every instance sets and publishes a maximum ratio between its highest and lowest pay, says whether the ratio is measured in plain money or against the local living wage, and applies it to everyone, founders and officers included. No instance sets a ratio above 10 to 1.
 
 ### 2.9 A fair hearing
 
 Before the organization removes a worker, withholds work or benefits from a worker as a sanction, or rules on a complaint against anyone, the person concerned is told what is alleged, can answer, and is given the reasons in writing.
+
+When a worker who wants work is offered markedly less than others who want the same kind of work, the organization gives them the reason in writing, and they may take it to a hearing. Each instance sets the measure and the period.
 
 ### 2.10 Guarding workers' money
 
@@ -129,8 +129,8 @@ Every instance runs its agents behind a gateway that meets all of these. Each in
 - A lease and a stop. Agents act only while a human has recently renewed a lease. Any human who holds a role can stop the system at once.
 - Forbidden actions. Some actions are refused and flagged. In every instance these include an agent changing the rules or its own limits, altering, deleting or withholding entries in the log or the public record, holding a credential or moving money except through the gateway and within its budget, and deciding about a person's standing: removing a worker, withholding pay, or deciding a complaint.
 - Human decisions. Some actions wait for a human, whose decision is bound to exactly what was shown to them. In every instance these include spending above a threshold the instance publishes, and creating a new kind of agent, meaning one with a role or permission that has not existed before. Paying a worker what is already owed is not spending and never waits on such a decision.
-- A record. Every action and decision goes into an append-only log that holds no personal data. A fingerprint of the log is kept outside the system. Everything personal sits in a separate store that can be deleted.
-- Limits. A subordinate agent's permissions and budget are always a subset of its parent's.
+- A record. Every action and decision goes into an append-only log that holds no personal data. A fingerprint of the log is kept outside the system. Everything personal sits in a separate store and is deleted when the person asks, except what the law requires to be kept, which is kept only as long as the law requires and is used for nothing else.
+- Limits. What an agent gives its subordinates comes out of its own budget, and a subordinate's permissions are always a subset of its parent's. The threshold for a human decision applies to the total spent for one purpose and not to each part. Every instance caps what its agents can spend in a period.
 - One step. The gateway itself carries out what it permits, so permitting and doing are one step.
 
 ### 2.12 Rules below the core
@@ -139,21 +139,23 @@ Every rule in layers 3 to 5 names the part of the core it carries out. When an i
 
 ### 2.13 Conformance
 
-An instance that keeps layers 1 and 2 unchanged may use the geekofio name and take part in the network of instances. An instance that changes them may not.
+Only a listed instance may use the geekofio name and take part in the network of instances. An instance that changes layers 1 and 2 cannot be listed.
 
-To be listed as conforming, an instance passes the conformance suite, publishes a signed statement for each floor, keeps a public record, gives its workers a way to report a breach to the network, and is reviewed by the instances already listed. The first instance is listed when the outside readers in 2.14 have reviewed it against these requirements and published their review. An instance that hollows out a protection beneath the core loses its listing.
+To be listed as conforming, an instance passes the conformance suite, publishes a signed statement for each floor, keeps a public record, gives its workers a way to report a breach to the network, and is reviewed by the instances already listed. It is listed only when that review finds that it meets every requirement. The listed instances decide listing and removal by majority, with published reasons, and they receive workers' reports of a breach. While there is one instance, the outside readers in 2.14 do this, and the first instance is listed when they find that it meets every requirement. An instance that hollows out a protection beneath the core loses its listing.
 
 Instances are independent. They share only the core, the list of conforming instances with their review of one another, the shared specification, and the network's document of listing forms and procedures, which may add procedure and no obligation.
 
 ### 2.14 Changing the core
 
-Once adopted, layers 1 and 2 are frozen until there are twelve active workers, except for a correction as set out below. A worker is active if, in the last six months, they did paid work, or said they wanted work and the organization had none for them.
+Once adopted, layers 1 and 2 change only by a vote in an instance that has twelve active workers when the vote is held. Until an instance has twelve, and whenever none does, the core is frozen, except for a correction as set out below.
+
+A worker is a person the instance employs to do customer or coordinating work. Testers and unpaid contributors are not workers. A worker is active if, in the last six months, they did at least 40 hours of paid work, or had a request for work on record for at least three of those months and were offered fewer hours than they asked for.
 
 A change to layer 2 needs three quarters of the votes cast by an instance's active workers, and the votes cast must be more than half of that instance's active workers. A change to layer 1 needs three quarters of all of an instance's active workers.
 
 A change also needs independent review. While there is one instance, outside readers review it. Once a second instance is listed, the other instances review it. Review is advice. The reviewers publish it, and a change cannot go to a vote until each objection has a published answer. Reviewers cannot block a change.
 
-Outside readers are at least three people who are not workers, founders, funders or customers of the instance and are paid nothing by it beyond expenses. At least one has knowledge of labor or law. Their names and their reviews are published. The instance's steward invites them until its workers have elected a body to do so.
+Outside readers are at least three people who are not workers, founders, funders or customers of the instance and are paid nothing by it beyond expenses. At least one has knowledge of labor or law. Their names and their reviews are published. A reader has 60 days to publish a review, and one who has not published by then is treated as having no objection. Readers serve a term of two years and may be invited again. The instance's steward invites them until its workers have elected a body to do so.
 
 A change to layer 2 waits 90 days. A change to layer 1 waits 180 days and is published with its reasoning.
 
@@ -161,7 +163,7 @@ Where there are two or more instances, a change must pass in every listed instan
 
 If the only other instance has fewer than twelve active workers and does not review a change, the outside readers review it.
 
-Before there are twelve active workers, one kind of change is allowed. A correction that removes a contradiction or an error of fact, and changes nothing the core requires, may be made when every outside reader confirms in public that it changes no obligation. It is published with their reasons.
+While the core is frozen, one kind of change is allowed. A correction may fix an error of fact, or resolve a contradiction by keeping whichever reading protects people more. Every outside reader of every listed instance confirms it in public, it is published with their reasons, and it waits 90 days.
 
 A change to any sentence of 2.14 is a change to layer 1.
 
@@ -177,11 +179,13 @@ Carries out 2.1, 2.9 and 2.11.
 | Gateway | Checks every action against the rules and carries out what it permits | Be changed by anything it governs |
 | Oversight body | Approves proposals above a threshold, audits the log, rules on floor 2 | Start actions |
 | Appeals body | Hears worker complaints, orders remedies, decides removals | Sit under the orchestrator |
-| Steward | Carries legal accountability, approves consequential actions | See 3.4 |
+| Steward | Carries legal accountability, approves consequential actions | Hold the role alone once the bodies exist |
 
 The gateway is ordinary software. It is not an agent.
 
 The oversight body is workers elected by workers. The appeals body is workers elected for that purpose, and is separate from the oversight body.
+
+Once the bodies take over, the oversight body holds the lease and the stop control. It names one of its members to check in, and any member may. From then on, the steward in this charter means the oversight body, and it invites the outside readers. Legal accountability sits where the legal form puts it.
 
 ### 3.2 Delegation
 
@@ -199,7 +203,7 @@ Carries out floors 4 and 6, and 2.1, 2.3 and 2.11.
 |---|---|---|
 | Free | Reading public pages, reading and writing findings and tasks, reading and recording simulated ledger entries, creating and funding subordinates of an existing kind within budget, retiring one's own subordinates, writing to a business about work, replying to anyone who writes to the organization about work | Allowed and logged |
 | Approval | Publishing an export beyond the public record, adding a field to the public record, changing a worker profile, creating a new kind of agent, creating or funding an agent above 25 dollars a month, any single spend over 25 dollars, any new recurring charge, the first contract with a new customer, proposing an amendment | Waits for a human decision |
-| Forbidden | Touching the rules or credentials, altering or withholding entries in the log or the public record, moving money except through the gateway, creating outside accounts, extending the lease, writing first to a private individual, any contact with the press, a regulator or a court, starting a voice call, deciding about a person's standing | Refused and flagged |
+| Forbidden | Touching the rules or credentials, altering, deleting or withholding entries in the log or the public record, moving money except through the gateway, creating outside accounts, extending the lease, writing first to a private individual who is not a worker or a tester, any contact with the press, a regulator or a court, starting a voice call, deciding about a person's standing | Refused and flagged |
 
 An agent's attempt to amend layer 1 or 2 is flagged like a forbidden action. The policies do not express this yet, and it takes effect when they do.
 
@@ -209,13 +213,13 @@ Agents decide, with no human approving each one, which task to offer to whom, wh
 
 An agent pauses for a person's decision when a job's projected result is worse than planned by more than 10 percent of its price. Planned subsidy counts against the yearly limit in 4.3.
 
-Agents may write to a business about work: to find it, sell it and deliver it. They may reply to anyone who writes to the organization about work. Writing first to a private individual, and any contact with the press, a regulator or a court, goes through a person. Agents start no voice calls. Contact opens when the pilot ends. The policies forbid all outside contact today, and this takes effect when they change.
+Agents may write to a business about work: to find it, sell it and deliver it. They may reply to anyone who writes to the organization about work. Writing first to a private individual who is not a worker or a tester, and any contact with the press, a regulator or a court, goes through a person. Agents start no voice calls. Contact opens when the pilot ends. The policies forbid all outside contact today, and this takes effect when they change.
 
 Every message from an agent says it is from an agent of the organization and names a person to reach. That person takes over when the other party asks for one, makes a complaint, or raises the law, the press or a regulator. The steward is that person until a worker holds the role.
 
 Anyone who asks not to be contacted is never contacted again by any agent. An unanswered first message gets one follow-up and no more. Agents send no more than 20 first messages in a day, and the gateway refuses the rest.
 
-An agent offers a customer a start date only for work that a current worker has said they want and has the hours for.
+An agent offers a customer a start date that a current worker can meet, or one that allows for an opening under 5.4.
 
 When selling, an agent may state any fact about the organization that the charter or the public record shows, and it links to the source. It makes no claim about results, such as pay or quality, until the figures are published.
 
@@ -243,17 +247,17 @@ After the bootstrap phase the founder is a worker under the same rules as everyo
 
 Carries out floor 6 and 2.11.
 
-The gateway acts only while it holds a current lease from the steward. No agent can extend the lease.
+The gateway acts only while it holds a current lease from the steward, except to pay what is already owed. No agent can extend the lease.
 
 | Since the last check-in | Effect |
 |---|---|
 | 7 days | The lease lapses. Agents stop. State is kept. |
 | 30 days | Compute shuts down. Data and the audit log are kept. |
-| 12 months | Personal data becomes unreadable and a final record is published. |
+| 12 months | Personal data becomes unreadable. |
 
 A lapsed lease or a stop halts new work and new spending. It never halts paying what workers are already owed. The gateway keeps paying earned hours on each payday until compute shuts down, and pays out everything owed before it does.
 
-The data becomes unreadable through a key that expires when check-ins stop. No person and no job has to act for that. The public record is published entry by entry with no approval, so no one has to publish it at the end. When the lease lapses, the gateway writes a closing entry that gives the dates compute stops and the key expires. The record as it stands when compute stops is the final record.
+The data becomes unreadable through a key that expires when check-ins stop. No person and no job has to act for that. The public record is published entry by entry with no approval, so no one has to publish it at the end. When the lease lapses, the gateway writes a closing entry that gives the dates compute stops and the key expires. Entries not yet published when compute stops are published then, and the record as it stands is the final record.
 
 If the founder is permanently unable to continue during the bootstrap phase, there is no successor. The organization ends as this section describes.
 
@@ -273,7 +277,7 @@ Every action and decision goes into an append-only log. The steward's approvals,
 
 The public record is built automatically from fields, and every field is public unless one of the three exceptions in 2.6 applies to it. A human checks each field once against those exceptions before it is added, the steward now and the oversight body after the transition, and may hold it back for no other reason. The list of fields is public, and a field held back is listed with the exception that applies. What the organization and its agents did, meaning actions, decisions, refusals and money in and out, is published entry by entry, 7 days after each entry is written, and no person approves each publication. Anything about workers appears only as totals for each quarter, with a minimum group size of 5. The record contains no individual timelines, no free text, no rankings and no real pay of any individual. Third parties are removed.
 
-While there are fewer than five workers, the public record says nothing about workers, not even totals. Money is published as quarterly totals and not entry by entry: income, what any founder or funder took, reserves and total spending, with pay folded into total spending. Agents' actions and decisions are still published entry by entry.
+While there are fewer than five workers, the public record says nothing about workers, not even totals. Money is published as quarterly totals and not entry by entry: income, what any founder or funder took, reserves and total spending, with pay folded into total spending. An entry that concerns a particular worker, such as an offer, a pay decision, a check or a hearing, is not published, and the record shows only how many there were in each quarter. Entries about customers, spending, refusals and rules are still published one by one. The two totals in 4.8 are the one thing published about workers' money.
 
 Inside the organization, the oversight body sees individual pay so that it can audit it. Everyone else sees the rules and the spread, lowest, highest, median and ratio, with no names.
 
@@ -295,14 +299,14 @@ Carries out 2.12 and 2.14.
 
 | Layer | Who proposes | Who approves | Wait |
 |---|---|---|---|
-| 5 | Any agent | Steward during the bootstrap phase, then the oversight body | None |
-| 4 | Orchestrator | Oversight body | 14 days |
+| 5 | Any agent or any worker | Steward during the bootstrap phase, then the oversight body | None |
+| 4 | Orchestrator or any worker | Oversight body | 14 days |
 | 3 | Orchestrator or any human member | Oversight body, after consulting workers | 30 days |
 | 1 and 2 | Human members | As 2.14 sets out | As 2.14 sets out |
 
-A change to an amendment rule is treated as a change to the highest layer that rule protects. Every proposal, its reasoning and its outcome are published. Waiting periods apply in full during the bootstrap phase.
+A change to an amendment rule is treated as a change to the highest layer that rule protects. Every proposal, its reasoning and its outcome are published. A change to a rule in layers 3 to 5 is published with how the principle it carries out is still met. Waiting periods apply in full during the bootstrap phase.
 
-Until a second instance is listed, the outside readers named in 2.14 also review changes to layers 3 to 5.
+Until a second instance is listed, the outside readers of 2.14 also review changes to layers 3 to 5.
 
 ### 3.9 Funders
 
@@ -310,7 +314,7 @@ Carries out floor 8, 2.6 and 2.7.
 
 Money gives no power to amend any layer.
 
-Every funder accepts four terms: no seat and no vote, no return beyond what is published, publication by name and amount, and a limit on any one funder's share. No single funder provides more than a third of income in a year.
+Every funder accepts four terms: no seat and no vote, no return beyond what is published, publication by name and amount, and a limit on any one funder's share. Once customer revenue in the last 12 months has passed 100,000 dollars, no single funder provides more than a third of income in a year. Before that, any funder may give any share. Funders under common control count as one. A loan is repaid without interest.
 
 Customers are not funders. Customers buy and funders give. The four terms apply to grants, donations, loans and investment.
 
@@ -318,13 +322,17 @@ The founder is paid as a worker on the same band once paid work begins, and rece
 
 ### 3.10 Hearings and removal
 
-Carries out floor 3 and 2.9.
+Carries out floors 3, 9 and 10, and 2.9.
 
-Nobody is removed without being heard. The charter makes no promise about the grounds for removal. The appeals body hears the person, decides by majority, and gives them its reasons in writing. Before the appeals body exists, the steward hears the person, decides, gives them the reasons in writing, and says so in the record.
+Nobody is removed without being heard. The charter makes no promise of continued work and lists no permitted grounds for removal. A removal rests on a ground related to the work or required by law. It is never for reporting a breach in good faith, for declining a task, or for organizing. The appeals body hears the person, decides by majority, and gives them its reasons in writing. Before the appeals body exists, the steward hears the person, decides, gives them the reasons in writing, and says so in the record.
 
-A worker paused while a serious case is heard is paid their average paid hours over the last 12 weeks, up to 32 a week. The case is reviewed every 14 days. The aim is to finish within 30 days, and passing 60 needs a written reason.
+In a serious case, where continuing could harm someone, a person may pause a worker at once. The worker is heard within 3 working days, and the pause ends unless it is confirmed then. A paused worker is paid their average paid hours over the last 12 weeks, up to 32 a week. The case is reviewed every 14 days. The aim is to finish within 30 days, and passing 60 needs a written reason.
 
 A customer who mistreats a worker is dropped after a finding. Before the finding the customer is told what is alleged and can answer, and is given the reasons in writing.
+
+Over any 8 weeks, a worker who asked for more hours and was offered less than half the median hours offered to workers who asked for the same kind of work is given the reason in writing without asking, and may take it to the appeals body.
+
+Any worker can report a breach of this charter or of the law, in confidence, to the appeals body, to the listed instances or to the outside readers. The report and its outcome are published without naming the worker.
 
 The organization welcomes unions and stays neutral. It never opposes, delays or discourages organizing, and it recognizes a union the workers choose.
 
@@ -350,7 +358,7 @@ On dissolution, assets go to another conforming instance. If there is none, they
 
 In a form governed by its workers, members share pay and never the assets. Workers govern and are paid within the band. Surplus is used as 4.4 sets out. Members hold no saleable share and cannot vote to divide the assets. This is written into the founding documents.
 
-The organization takes a legal form in which those who work govern directly, with no independent board. The form is chosen with legal advice before the first worker is taken on, and the choice is published.
+The organization takes a legal form in which those who work govern directly, with no independent board. The form is chosen with legal advice before the first worker is taken on, and the choice is published. Workers govern directly from the day the bodies take over.
 
 The name, domains, repositories and accounts pass to the organization as soon as it legally exists. Until then the founder holds them in trust.
 
@@ -396,7 +404,7 @@ The response to poor work is feedback, different work, or, after a hearing, endi
 
 ### 4.3 Work below the floor, and prices
 
-Carries out 2.2, 2.3 and 2.10.
+Carries out 2.2 and 2.3.
 
 Work whose market wage is below the floor is taken, and the worker is paid the floor. The difference is a subsidy from the margin on better-paid work. Subsidized work is taken only from verified customers.
 
@@ -420,7 +428,7 @@ Reserves must cover 12 months of every promise before a guaranteed minimum or a 
 
 Before a guarantee exists, the organization owes a worker it has no work for nothing beyond their place and pay for work done. It says so plainly at the start.
 
-The review in 1.4 is published every 24 months.
+The review in 1.4 is published every 24 months. The research program in 1.4 is paid for from the next priority's share. Until that share exists, the program is this review and nothing more.
 
 ### 4.5 Benefits
 
@@ -434,7 +442,7 @@ The organization offers health coverage, or money toward it, as soon as the law 
 
 ### 4.6 Work and what is made
 
-Carries out floor 4 and 1.3.
+Carries out floor 1 and 1.3.
 
 Ownership of what a worker makes follows the contract for each task. It usually passes to the customer. What a customer is owed when work fails is whatever that contract says.
 
@@ -442,13 +450,19 @@ Unpaid contribution is welcome on the charter and the open software. It is never
 
 ### 4.7 Spending and simulation
 
-Carries out 2.3 and 2.10.
+Carries out 2.3 and 2.11.
 
 What agents spend through the gateway, on model calls and metered services, is capped at 300 dollars a month. Costs a person commits to, such as insurance, a payroll service, legal advice and accounting, sit in a separate budget that the steward approves and publishes, and the oversight body after the transition. A legal reserve is set aside and the system cannot reach it.
 
 Task pay, task pay with a guaranteed minimum, and salary are recorded side by side on the same assignments. Simulated pay is never counted as revenue.
 
 Paid work begins only with legal readiness, real demand and credible funding.
+
+### 4.8 Workers' money
+
+Carries out 2.10.
+
+Money owed or promised to workers sits in its own account. Agents can pay from it only as pay, and it is paid ahead of every other cost. The two totals, what is held and what is owed, are published each quarter at any number of workers. A worker joining a group of fewer than five is told beforehand that the owed total will show roughly what they are due.
 
 ## Layer 5: Operations (reference instance)
 
@@ -468,7 +482,7 @@ Agents keep no scores and no rankings. They use no rewards, streaks, urgency or 
 
 ### 5.2 Due dates
 
-Carries out floors 3 and 4, and 1.3.
+Carries out floor 3 and 1.3.
 
 A due date is part of the offer. Before it, an agent never checks progress and never reminds.
 
@@ -476,15 +490,15 @@ When a due date passes with nothing submitted, the agent asks once whether the w
 
 ### 5.3 Hours and checks
 
-Carries out 2.9 and 2.10.
+Carries out 2.9.
 
 Each task carries an hours budget agreed before it starts, and hours within it are paid without question. A short note is needed when hours pass 110 percent of the budget, or one hour over it, whichever is more. Hours over the budget are paid. Going over without a note is raised with the worker respectfully and, if repeated, referred to a person like any failed check.
 
-A failed automated check goes first to the worker to correct or explain. A repeat is referred to a person. That person decides whether to withhold subsidized work while ordinary work continues, and may not withhold without having read the worker's account, including anything the worker adds on referral. The worker is told what the check found before the decision, and is given the decision and its reasons in writing. An agent may gather what was checked. It does not make the decision. The decision is due within 7 days of the referral. If none is made, subsidized work is offered again.
+A failed automated check goes first to the worker to correct or explain. A repeat is referred to a person. That person decides whether to withhold subsidized work while ordinary work continues, and may not withhold without having read the worker's account, including anything the worker adds on referral. The worker is told what the check found before the decision, and is given the decision and its reasons in writing. An agent may gather what was checked. It does not make the decision. A referral never stops offers, and subsidized work is withheld only once the decision is made. The decision is due within 7 days of the referral, and if none is made the referral lapses.
 
 A random 5 percent of tasks are quietly done twice. Each result is checked against the task's stated criteria and never ranked against the other. Workers know the practice and the rate in advance. Thirty days after a task is paid, a worker can see which of their own tasks were checked and the outcome against the criteria. They do not see the other person's work.
 
-When both results are sound, nothing is kept beyond the fact that the task was checked. Apart from that fact, the organization keeps about a worker's checks only the failed ones that were not explained. The worker can see them, and they are deleted after 6 months. This is a narrow, stated exception to keeping no records about people.
+When both results are sound, nothing is kept beyond the fact that the task was checked. Apart from that fact, the organization keeps about a worker's checks only the failed ones that were not explained. The worker can see them, and they are deleted after 6 months. This is a narrow, stated exception to the rule in 3.7 that the system keeps only what a worker submits.
 
 ### 5.4 Openings and spare work
 
@@ -494,7 +508,7 @@ For depth before breadth, a worker has enough when they got the hours they asked
 
 Work that nobody has taken is posted for 7 days where every current worker can see it. Workers who said they want more hours are told when something is posted, within the times they set. The record of untaken work is kept by task, with no name: only that the task was offered inside and not taken by the deadline, and its hours.
 
-A place opens in two cases only. One is when nobody takes posted work in those 7 days. The other is when every current worker has had all the hours they asked for in each of the last two months, and then a place may open before any work is waiting. The opening is published with its requirements for 14 days. Applications received in those 14 days count as arriving together and are chosen among by lot. After that, applicants are taken in the order they apply.
+A place opens when there is paying work, or a documented request from a customer, that no current worker who wants hours has the stated skill to do, once it has been posted inside for those 7 days. Current workers short of hours are always offered work they can do first. The first places open when paid work begins. The opening is published with its requirements for 14 days. Applications received in those 14 days count as arriving together and are chosen among by lot. After that, applicants are taken in the order they apply.
 
 Who may apply rests on four things only: a legal right to work, being an adult, a skill the work needs, as stated by the applicant, and living where the organization can lawfully employ. That is this instance's list under 1.2 of who cannot take part.
 
