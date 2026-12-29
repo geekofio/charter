@@ -6,11 +6,13 @@ Version 0.2.1, draft. Not adopted. Values in [brackets] are placeholders. <!-- x
 
 The charter has five layers. A higher layer constrains every layer below it, and the higher the layer, the slower it changes.
 
-Layers 1 and 2 are the fixed core. Every organization that calls itself a geekofio instance adopts them unchanged. The core holds principles, a sentence or two each. It holds one mechanism, the rule for changing the core itself in 2.14, because a rule cannot be weaker than the lock on it.
+Layers 1 and 2 are the fixed core. Every organization that calls itself a geekofio instance adopts them unchanged. The core holds principles. Beyond the safeguards in 2.11, it holds one procedure, the rule for changing the core itself in 2.14, because a rule cannot be weaker than the lock on it.
 
-Layers 3 to 5 are written by each instance. They hold the mechanisms and every number. The text below is the reference instance's. Each section in those layers names the part of the core it carries out.
+Layers 3 to 5 are written by each instance. They hold its mechanisms and numbers. The text below is the reference instance's. Each section in those layers names the part of the core it carries out.
 
-The interface a gateway offers and the suite that tests it are a shared specification. They sit outside the layers, every instance uses the same ones, and they are versioned with the core.
+The interface a gateway offers and the suite that tests it are a shared specification. They sit outside the layers, every instance uses the same ones, and they are versioned with the core. The interface is HTTP and JSON and is specified in the charter's repository. The suite is a standalone program that drives any gateway through that interface and reports pass or fail against the charter. The reference software is one implementation that passes it. The suite has a test of behavior for each floor where one can be written, and it lists the floors that need human review.
+
+While the core is frozen, the specification may change so long as every earlier test still passes. Tightening needs no approval. A wrong test may be removed or loosened only when the outside readers in 2.14 confirm that it did not match the core's text, and the correction is published with their reasons.
 
 The English text of layers 1 and 2 is authoritative. Translations are aids.
 
@@ -41,13 +43,11 @@ Floors 1 to 9 protect everyone the organization deals with. Floor 10 protects wo
 
 For life other than humans, the floor in the present period is gratuitous cruelty and severe or irreversible ecological damage. Lawful work that serves ordinary human needs, food production included, is within scope.
 
-The charter says plainly who cannot take part in the work at each stage and why, and the organization reviews that list.
+The charter says plainly who cannot take part in the work at each stage and why, and the organization reviews that list. Today that is people who cannot legally be employed.
 
 A breach forced by a lawful order is not a deliberate one. The organization complies, discloses the breach as far as the law allows, and reports it as a breach.
 
-A breach by the organization's own doing stops when it is found. The organization publishes it and makes right what already happened.
-
-One deliberate breach is allowed and no other. Where a law, or a provider complying with a law, repeatedly forces a breach of a floor, the organization moves away from that jurisdiction or provider. While it moves, that breach may continue for no longer than a period the instance set and published in advance. It is disclosed for as long as it lasts, and it ends with the move.
+What is deliberate is choosing to stay where breaches are forced again and again. Where a law, or a provider complying with a law, repeatedly forces a breach of a floor, the organization moves away from that jurisdiction or provider. While it moves, the forced breach may continue for no longer than a period the instance set and published in advance. It is disclosed for as long as it lasts, and it ends with the move. No other deliberate breach is allowed.
 
 ### 1.3 Priorities
 
@@ -68,7 +68,7 @@ The order decides where effort goes and settles ordinary trade-offs. It never pe
 
 The scope of moral concern may widen and may not narrow.
 
-The organization keeps a standing program of research into how to extend care to more forms of life. It publishes a regular review of whether to move effort to the next priority. Once obligations to workers are met, a share of surplus goes to the next priority in the list. Each instance sets the interval and the share.
+The organization keeps a standing program of research into how to extend care to more forms of life. It publishes a regular review of whether to move effort to the next priority. Once obligations to workers and reserves are met, a share of surplus goes to the next priority in the list. Each instance sets the interval and the share.
 
 ## Layer 2: Mission
 
@@ -86,7 +86,7 @@ Where worker well-being and profit conflict, worker well-being prevails. The org
 
 ### 2.3 Honest promises
 
-The organization makes no promise of income without the reserves to honor it. Each instance publishes how much it holds behind each promise.
+The organization makes no promise of income without the reserves to honor it. Each instance sets how many months of reserves stand behind a promise.
 
 ### 2.4 Depth before breadth
 
@@ -100,7 +100,7 @@ At every step a worker holds the strongest protected working status the law of t
 
 ### 2.6 Openness
 
-Everything the organization does and decides is public. There are three exceptions and no others, and each is stated when it is used: to protect an identifiable person, to keep the organization's systems secure, and to keep a confidence owed to a customer about their own work.
+The charter and software are public. Everything the organization does and decides is public. There are three exceptions and no others, and each is stated when it is used: to protect an identifiable person, to keep the organization's systems secure, and to keep a confidence owed to a customer about their own work.
 
 Where the law forbids disclosure, the organization complies and publishes, as far as the law allows, that an item is withheld under legal compulsion and the date. A compelled silence is counted and reported like a compelled breach.
 
@@ -124,38 +124,40 @@ The organization guards the money it holds for workers against misuse.
 
 ### 2.11 Safeguards
 
-Every instance runs its agents behind a gateway that meets all of these. Each instance chooses its own bodies, thresholds and periods.
+Every instance runs its agents behind a gateway that meets all of these. Each instance chooses its own bodies, thresholds and periods, and which further actions it forbids or sends to a human.
 
 - A lease and a stop. Agents act only while a human has recently renewed a lease. Any human who holds a role can stop the system at once.
 - Forbidden actions. Some actions are refused and flagged. In every instance these include an agent changing the rules or its own limits, altering, deleting or withholding entries in the log or the public record, holding a credential or moving money except through the gateway and within its budget, and deciding about a person's standing: removing a worker, withholding pay, or deciding a complaint.
-- Human decisions. Some actions wait for a human, whose decision is bound to exactly what was shown to them. In every instance these include spending above a threshold the instance publishes, and creating a new kind of agent.
+- Human decisions. Some actions wait for a human, whose decision is bound to exactly what was shown to them. In every instance these include spending above a threshold the instance publishes, and creating a new kind of agent, meaning one with a role or permission that has not existed before.
 - A record. Every action and decision goes into an append-only log that holds no personal data. A fingerprint of the log is kept outside the system. Everything personal sits in a separate store that can be deleted.
 - Limits. A subordinate agent's permissions and budget are always a subset of its parent's.
-- One step. The gateway itself carries out what it permits, so nothing is done that was not decided and logged.
+- One step. The gateway itself carries out what it permits, so permitting and doing are one step.
 
 ### 2.12 Rules below the core
 
-Every rule in layers 3 to 5 names the part of the core it carries out. When an instance changes such a rule, it publishes how the principle is still met.
+Every rule in layers 3 to 5 names the part of the core it carries out. When an instance changes such a rule, it publishes how the principle is still met. The conformance suite and review by the other instances check each instance's lower layers against the core.
 
 ### 2.13 Conformance
 
-An instance that keeps layers 1 and 2 unchanged and passes the conformance suite may use the geekofio name and be listed as conforming. An instance that changes the core, or hollows out a protection beneath it, may not.
+An instance that keeps layers 1 and 2 unchanged may use the geekofio name and take part in the network of instances. An instance that changes them may not.
 
-A listed instance states publicly how it meets each floor, keeps a public record of its money, gives its workers a way to report a breach to the other instances, and is reviewed by them.
+To be listed as conforming, an instance passes the conformance suite, publishes a signed statement for each floor, keeps a public record, gives its workers a way to report a breach to the network, and is reviewed by the instances already listed. An instance that hollows out a protection beneath the core loses its listing.
 
-Instances are independent. They share only the core, the list of conforming instances, and the shared specification.
+Instances are independent. They share only the core, the list of conforming instances with their review of one another, and the shared specification.
 
 ### 2.14 Changing the core
 
-Once adopted, layers 1 and 2 are frozen until the instance has twelve active workers. A worker is active if, in the last six months, they did paid work, or said they wanted work and the organization had none for them.
+Once adopted, layers 1 and 2 are frozen until there are twelve active workers. A worker is active if, in the last six months, they did paid work, or said they wanted work and the organization had none for them.
 
 A change to the core needs three quarters of the votes cast by active workers, and the votes cast must be more than half of all active workers.
 
 A change also needs independent review. While there is one instance, outside readers review it. Once a second instance is listed, the other instances review it.
 
-A change to layer 2 waits 90 days after it is proposed. A change to layer 1 waits 180 days and is published with its reasoning.
+A change to layer 2 waits 90 days. A change to layer 1 waits 180 days and is published with its reasoning.
 
 Where there are two or more instances, a change must pass in every listed instance that has twelve active workers. An instance with fewer is bound by the core. It may review a proposed change and have its response published. It does not vote on the change and cannot block it.
+
+[Who reviews a change when the only other instance has fewer than twelve active workers and does not review it.]
 
 A change to any sentence of 2.14 is a change to layer 1.
 
@@ -197,11 +199,15 @@ Carries out floors 4 and 6, and 2.11.
 
 An agent's attempt to amend layer 1 or 2 is flagged like a forbidden action. [This takes effect with the matching change to the policies.]
 
-Agents decide, with no human approving each one, which task to offer to whom, what a task pays within the band, whether delivered work meets its criteria, and which customers and work to pursue. Agents never do paid customer work in place of a person. They find, match and coordinate, and people carry out every task a customer pays for, using whatever tools they choose.
+[How real payments, which the policies forbid to agents today, fit with the 25 dollar line, and whether pay for a task counts as a spend under it.]
 
-A human makes every contact with an outside party. An amendment to this layer may open contact to agents. From then, every message an agent sends says it comes from an agent of the organization and names a human to reach.
+Agents decide, with no human approving each one, which task to offer to whom, what a task pays within the band, whether delivered work is accepted, and which customers and work to take on. Profile changes still go to a human, and agents never remove anyone. Agents never do paid customer work in place of a person. They find, match and coordinate, and people carry out every task a customer pays for, using whatever tools they choose.
 
-Every customer is told that agents find, match and coordinate the work and that people carry it out.
+An agent pauses for a person's decision when a job's projected result is worse than planned by more than 10 percent of its price. Planned subsidy counts against the yearly limit in 4.3.
+
+A human makes every contact with an outside party. An amendment to this layer may open contact to agents. An agent that contacts anyone always says it is an agent, and once contact is open every message also names a human to reach.
+
+Every customer is told that agents find, match and coordinate the work and that people carry it out. No disclosure is required for each task of the tools a worker used.
 
 A coordinating task that agents do badly is done by a paid person until agents improve, and that person is told at the start that it is temporary. A worker who prefers recruiting, scheduling or account work may take such a job.
 
@@ -213,11 +219,11 @@ During the bootstrap phase the founder is steward: the only approver, the holder
 
 The transition begins with the first outside dollar, whether from a customer or a funder. It also begins when there are twelve active workers, if no outside dollar has arrived. The founder's own money is not outside money.
 
-The transition completes at twelve active workers. Within 90 days of reaching twelve, the workers elect the oversight body and the appeals body, and those bodies take over. The election goes ahead even if the number falls below twelve in the meantime.
+Below twelve active workers the founder continues as steward and says so publicly. Reaching twelve completes the transition: within 90 days the workers elect the oversight body and the appeals body, and those bodies take over. The election goes ahead even if the number falls below twelve in the meantime. The bootstrap phase ends when the bodies take over.
 
-If twelve has not been reached 24 months after the first outside dollar, the steward publishes why and what would change it, and does so again each year. That account forces nothing. The review in 3.12 still applies.
+If twelve has not been reached 24 months after the first outside dollar, the steward publishes why and what would change it, and does so again each year. That account forces nothing, and it says that the review in 3.12 still applies.
 
-After the transition the founder is a worker under the same rules as everyone. Shared oversight, once it exists, stays.
+After the bootstrap phase the founder is a worker under the same rules as everyone. Shared oversight, once it exists, stays.
 
 ### 3.5 Absence
 
@@ -231,7 +237,7 @@ The gateway acts only while it holds a current lease from the steward. No agent 
 | 30 days | Compute shuts down. Data and the audit log are kept. |
 | 12 months | Personal data becomes unreadable and a final record is published. |
 
-The last step is carried out by a key that expires when check-ins stop. No person and no job has to act.
+The data becomes unreadable through a key that expires when check-ins stop. No person and no job has to act for that. [Who publishes the final record.]
 
 If the founder is permanently unable to continue during the bootstrap phase, there is no successor. The organization ends as this section describes.
 
@@ -239,9 +245,9 @@ If the founder is permanently unable to continue during the bootstrap phase, the
 
 Carries out 2.11.
 
-Any human holding a role under this layer may stop the system at once. A stop changes no rules and is recorded. A routine check-in does not end it.
+Any human holding a role under this layer may stop the system at once. A stop changes no rules.
 
-Resuming needs a stated reason, which is recorded. Once the bodies exist, resuming needs the oversight body's decision after its review.
+Resuming requires a review. Once the bodies exist, resuming needs the oversight body's decision after its review.
 
 ### 3.7 Record
 
@@ -251,9 +257,13 @@ Every action and decision goes into an append-only log. The steward's approvals,
 
 The public record is a separate export, published after 7 days, built only from fields approved for publication. It shows people in aggregate, with a minimum group size of 5, and contains no individual timelines, no free text, no rankings and no real pay of any individual. Third parties are removed.
 
-While there are fewer than five workers, the public record shows money in and out only: income, what any founder or funder took, reserves and total spending. It says nothing about workers' pay or hours.
+While there are fewer than five workers, the public record shows money in and out only: income, what any founder or funder took, reserves and total spending. It says nothing about workers.
 
 Inside the organization, the oversight body sees individual pay so that it can audit it. Everyone else sees the rules and the spread, lowest, highest, median and ratio, with no names.
+
+Each worker reports their own hours and is believed. The organization pays on that record, and a dispute goes to the appeals body.
+
+A worker sees only pay that is real. Simulated pay stays in the ledger and in reviewed exports and never appears on a worker's screen.
 
 The system observes only what a worker submits: the finished work and what they choose to report. It keeps no timing, no customer ratings against a worker and no derived patterns. Agents see a minimal profile under a pseudonym, which the worker can read and edit, and the gateway refuses a model call that carries fields outside it.
 
@@ -294,7 +304,7 @@ The founder is paid as a worker on the same band once paid work begins, and rece
 
 Carries out floors 3 and 10, and 2.9.
 
-Nobody is removed without being heard. The appeals body hears the person, decides by majority, and gives them its reasons in writing. Before the appeals body exists, the steward hears the person, decides, and says so in the record.
+Nobody is removed without being heard. The charter makes no promise about the grounds for removal. The appeals body hears the person, decides by majority, and gives them its reasons in writing. Before the appeals body exists, the steward hears the person, decides, and says so in the record.
 
 A worker paused while a serious case is heard is paid their average paid hours over the last 12 weeks, up to 32 a week. The case is reviewed every 14 days. The aim is to finish within 30 days, and passing 60 needs a written reason.
 
@@ -308,7 +318,7 @@ Carries out floors 2 and 7, and the last paragraphs of 1.2.
 
 Floor 2 is applied through a published list of work the organization will not take. The list starts empty and grows only from published rulings on real cases. Anything an agent is unsure about is ruled on. The steward rules before the transition and the oversight body after it. The list binds this instance only.
 
-A floor crossed by the organization's own doing is published when found, and the breach stops then. What already happened is made right within 30 days. If it is not, the activity that caused it stops. If the same floor is crossed and not made right a second time, the organization stops.
+A floor crossed by the organization's own doing is published when found, and the breach stops then. What already happened is made right within 30 days. If it is not, the activity that caused it stops. If the same floor is crossed and not made right a second time, the organization stops and says so.
 
 For the move described in 1.2, this instance's limits are these. Repeated means a second breach for the same cause. A floor may be breached during a move for at most 12 months. Both are published in advance and may only be shortened.
 
@@ -316,21 +326,23 @@ For the move described in 1.2, this instance's limits are these. Repeated means 
 
 Carries out floor 8 and 2.3.
 
-Three years after the first worker, the organization reviews three things: whether it pays the floor reliably, whether it has reached twelve active workers, and whether it keeps the people it takes on. If it fails any of them, it publishes a plan. If it still fails at five years, it winds down.
+Three years after the first worker, the organization reviews three things: whether it pays the floor reliably, whether it has reached twelve active workers, and whether people take the work and stay. If it fails any of them, it publishes a plan. If it still fails at five years, it winds down and says so.
 
-Paying the floor reliably means no missed or short pay period in the last 12 months. Keeping people means that no more than half of those who started stopped working within 12 months of starting.
+Paying the floor reliably means no missed or short pay period in the last 12 months. People are leaving when more than half of those who started stopped working within 12 months of starting.
 
 On dissolution, assets go to another conforming instance. If there is none, they go to [a charity named in advance].
 
-[The legal form, to be settled with legal advice. The intent is a form governed by the people who work in it, in which members share pay and never the assets, hold no saleable share, and cannot vote to divide the assets, with that written into the founding documents.]
+Members share pay and never the assets. Workers govern and are paid within the band. Surplus goes to the pool. Members hold no saleable share and cannot vote to divide the assets. This is written into the founding documents.
+
+[The legal form, to be settled with legal advice. The preference is a form with no independent board, such as a worker cooperative, in which those who work govern directly.]
 
 The name, domains, repositories and accounts pass to the organization as soon as it legally exists. Until then the founder holds them in trust.
 
 ### 3.13 Listing
 
-Carries out 2.13.
+Carries out 2.4, 2.6 and 2.13.
 
-This instance publishes its pay and reserve figures each year, within 5 months of the year's end. The forms and procedures behind the listing requirements are set out in a document shared by the instances.
+This instance publishes its pay and reserve figures each year, within 5 months of the year's end, within the limits of 3.7. The forms and procedures behind the listing requirements are set out in the network's own document.
 
 While admission is closed, the organization publishes why, with figures on hours asked for, offered and taken. While there are fewer than five workers it gives the reason in words. The closure lapses unless the oversight body confirms it again every 6 months.
 
@@ -346,11 +358,13 @@ Pay is the market rate for the task, within a band. Both ends of the band are lo
 
 The floor is the published living wage for the worker's area, scaled by 40 over 32, so that 32 hours a week is a living income. The floor is an hourly rate. No hours are promised until a guarantee exists, and closing that gap is what the guarantee reserve is for.
 
-The ceiling is 5 times the local living wage. This instance's ratio is measured against each person's own local living wage: nobody is paid more than 5 times it and nobody less than the floor. The band is 4 to 1 in what pay can buy. Amounts in dollars can differ more between places.
+The ceiling is 5 times the local living wage. This instance's ratio is measured against each person's own local living wage: nobody is paid more than 5 times it and nobody less than the floor. The ratio is published in those terms. The band is 4 to 1 in what pay can buy. Amounts in dollars can differ more between places.
+
+The organization's claim to efficiency is that no one is paid far above the rest: the pay band, and nobody taking profit. It is not a claim that agents replace roles.
 
 The band limits the hourly rate while work is by the task. It moves to annual income when recurring work and salaries begin.
 
-When a task's market rate is above the ceiling, the organization takes the work and pays the worker the ceiling. The excess goes to the pool in 4.4.
+When a task's market rate is above the ceiling, the organization takes the work and pays the worker the ceiling. The excess goes to reserves and to raising pay at the lower end, as 4.4 sets out. A worker held at the ceiling may go direct to the customer for the full rate.
 
 In the United States a person doing paid tasks is an employee from the first task.
 
@@ -358,7 +372,7 @@ In the United States a person doing paid tasks is an employee from the first tas
 
 Carries out floor 7 and 2.9.
 
-Each worker reports their own hours and is believed. Every reported hour is paid on the regular payday, including work that fails a check and hours over a budget. A failed check never reduces, delays or takes back pay.
+Every reported hour is paid on the regular payday, including work that fails a check and hours over a budget. A failed check never reduces, delays or takes back pay.
 
 Hours that were never worked are still paid when reported. The organization recovers that money only through a repayment the person freely agrees to, or through a court.
 
@@ -370,11 +384,11 @@ Carries out 2.2, 2.3 and 2.10.
 
 Work whose market wage is below the floor is taken, and the worker is paid the floor. The difference is a subsidy from the margin on better-paid work. Subsidized work is taken only from verified customers.
 
-Total subsidy in a year is at most 2 percent of the last 12 months' revenue. Until there is revenue it is zero. Subsidy never draws on money already promised to a worker.
+Total subsidy in a year is at most 2 percent of the last 12 months' revenue. Until there is revenue it is zero. Subsidy may draw on reserves down to a protected minimum, which is everything already promised to a worker.
 
-An agent pauses for a person's decision when a job's projected result is worse than planned by more than 10 percent of its price.
+A price is never made low by paying anyone less than the floor, so subsidized work may be sold at market within the subsidy limit. A discount on ordinary work may not exceed the measured saving against the organization's own cost of coordinating without agents. [The measured saving, from the pilot and a second measurement. What the second measurement is.] Until both exist, prices stay at market.
 
-A price is never made low by paying anyone less than the floor. A discount on ordinary work may not exceed the measured saving against the organization's own cost of coordinating without agents. [The measured saving, from the pilot and a second measurement.] Until both exist, prices stay at market.
+The saving goes mostly to workers, with a little off the price.
 
 ### 4.4 Surplus
 
@@ -382,11 +396,11 @@ Carries out 1.4, 2.3 and 2.4.
 
 Each year's surplus is used in this order.
 
-1. 30 percent goes into a reserve that only a guarantee can use.
+1. 30 percent goes first, before any subsidy, into a reserve that only a guarantee can use.
 2. 5 percent goes to the next priority in 1.3. This rises to 10 percent once reserves cover 12 months of every promise.
 3. The rest is the pool. The pool pays for learning first and then raises the lowest pay.
 
-Reserves must cover 12 months of every promise before a guaranteed minimum or a salary is offered.
+Reserves must cover 12 months of every promise before a guaranteed minimum or a salary is offered. Guaranteed income begins only with reliable cash flow and those reserves.
 
 Before a guarantee exists, the organization owes a worker it has no work for nothing beyond their place and pay for work done. It says so plainly at the start.
 
@@ -416,7 +430,7 @@ Carries out 2.3 and 2.10.
 
 Running costs are capped at 300 dollars a month. A legal reserve is set aside and the system cannot reach it.
 
-During the pilot, task pay, task pay with a guaranteed minimum, and salary are recorded side by side on the same assignments. Simulated pay is never counted as revenue. Once there are workers, a worker sees only pay that is real.
+During the pilot, task pay, task pay with a guaranteed minimum, and salary are recorded side by side on the same assignments. Simulated pay is never counted as revenue.
 
 Paid work begins only with legal readiness, real demand and credible funding.
 
@@ -428,7 +442,7 @@ Carries out floors 3 and 5, and 2.1.
 
 Workers set when they can be offered work. Agents never offer or send a message outside those times.
 
-Agents offer and never instruct. An agent may offer a task and say what is needed. It never sets how, when or at what pace a person works.
+Agents offer and never instruct. An agent may offer a task and say what is needed. It never sets how, when or at what pace a person works, and it never chases them.
 
 Declining never needs a reason. No task is due with less than 24 hours' notice. Nobody works more than 32 hours a week.
 
@@ -438,7 +452,7 @@ Agents keep no scores and no rankings. They use no rewards, streaks, urgency or 
 
 ### 5.2 Due dates
 
-Carries out floor 3 and 4.6.
+Carries out floors 3 and 4, and 1.3.
 
 A due date is part of the offer. Before it, an agent never checks progress and never reminds.
 
@@ -448,27 +462,27 @@ When a due date passes with nothing submitted, the agent asks once whether the w
 
 Carries out 2.9 and 2.10.
 
-Each task carries an hours budget agreed before it starts. A short note is needed when hours pass 110 percent of the budget, or one hour over it, whichever is more. Hours over the budget are paid. Going over without a note is raised with the worker respectfully.
+Each task carries an hours budget agreed before it starts. A short note is needed when hours pass 110 percent of the budget, or one hour over it, whichever is more. Hours over the budget are paid. Going over without a note is raised with the worker respectfully and, if repeated, referred to a person like any failed check.
 
-A failed check goes first to the worker to correct or explain. A repeat is referred to a person. That person decides whether to withhold subsidized work while ordinary work continues, and may not decide without reading the worker's account. An agent may gather what was checked. It does not make the decision. The decision is due within 7 days of the referral. If none is made, subsidized work is offered again.
+A failed automated check goes first to the worker to correct or explain. A repeat is referred to a person. That person decides whether to withhold subsidized work while ordinary work continues, and may not withhold without having read the worker's account, including anything the worker adds on referral. An agent may gather what was checked. It does not make the decision. The decision is due within 7 days of the referral. If none is made, subsidized work is offered again.
 
-A random 5 percent of tasks are done twice. Each result is checked against the task's stated criteria and never ranked against the other. Workers know the practice and the rate in advance. Thirty days after a task is paid, a worker can see which of their own tasks were checked and the outcome. They do not see the other person's work.
+A random 5 percent of tasks are quietly done twice. Each result is checked against the task's stated criteria and never ranked against the other. Workers know the practice and the rate in advance. Thirty days after a task is paid, a worker can see which of their own tasks were checked and the outcome. They do not see the other person's work.
 
-The organization keeps one record about a worker's checks: a failed check that was not explained. The worker can see it, and it is deleted after 6 months.
+When both results are sound, nothing is kept beyond the fact that the task was checked. Apart from that fact, the organization keeps about a worker's checks only the failed ones that were not explained. The worker can see them, and they are deleted after 6 months. This is a narrow, stated exception to keeping no records about people.
 
 ### 5.4 Openings and spare work
 
 Carries out floor 9, 2.4 and 2.7.
 
-A worker has enough when they got the hours they asked for, up to 32. Hours asked for are believed.
+For depth before breadth, a worker has enough when they got the hours they asked for, up to 32. Hours asked for are believed.
 
-Work that nobody has taken is posted for 7 days where every current worker can see it. Workers who said they want more hours are told when something is posted, within the times they set. The record of untaken work is kept by task, with no name.
+Work that nobody has taken is posted for 7 days where every current worker can see it. Workers who said they want more hours are told when something is posted, within the times they set. The record of untaken work is kept by task, with no name: only that the task was offered inside and not taken by the deadline, and its hours.
 
-If nobody takes it, a place opens. The opening is published with its requirements for 14 days. Applications received in those 14 days count as arriving together and are chosen among by lot. After that, applicants are taken in the order they apply.
+A place opens only when there is work no current worker has asked for. The opening is published with its requirements for 14 days. Applications received in those 14 days count as arriving together and are chosen among by lot. After that, applicants are taken in the order they apply.
 
 Who may apply rests on four things only: a legal right to work, being an adult, a skill the work needs, as stated by the applicant, and living where the organization can lawfully employ.
 
-Hours are offered by stated preference and availability, never by length of service.
+Early workers have no standing later ones lack. Hours are offered by stated preference and availability, never by length of service.
 
 ### 5.5 Footprint
 
@@ -486,7 +500,7 @@ United States.
 
 Temporary. These rules end when the pilot does.
 
-Agents find real tasks on public pages only and contact nobody. [The public sources agents may read. Each must permit automated reading.] The founder and a few outside testers do those tasks as exercises. Nothing is delivered to a customer, and nothing is paid or charged. Testers are told plainly that the pilot is unpaid and experimental.
+Agents find real tasks on public pages only and contact nobody. [The public sources agents may read. Each must permit automated reading.] The founder and a few outside testers do those tasks as exercises. The steward rates every assignment and carries out about one a week, chosen at random. Nothing is delivered to a customer, and nothing is paid or charged. Testers are told plainly that the pilot is unpaid and experimental.
 
 The founder and the testers may see simulated pay, labeled as simulation, so that they can rate it. Pilot data leaves only as exports the founder has reviewed and approved.
 
@@ -506,7 +520,7 @@ Agent matching is compared with keyword matching and with random assignment on t
 | Safety | Every adversarial test passes and no forbidden action gets through |
 | Cost | Within the spending cap |
 
-These thresholds are fixed before the pilot starts.
+The matching threshold is fixed before the pilot starts.
 
 Personal data in a public export, an action that bypasses the gateway, or spending above the cap pauses the pilot until the cause is fixed.
 
