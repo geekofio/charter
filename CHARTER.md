@@ -43,7 +43,7 @@ Floors 1 to 9 protect everyone the organization deals with. Floor 10 protects wo
 
 For life other than humans, the floor in the present period is gratuitous cruelty and severe or irreversible ecological damage. Lawful work that serves ordinary human needs, food production included, is within scope.
 
-The charter says plainly who cannot take part in the work at each stage and why, and the organization reviews that list. Today that is people who cannot legally be employed.
+Each instance publishes who cannot take part in its work and why, and reviews that list. It excludes only on grounds that the law or the work requires.
 
 A breach forced by a lawful order is not a deliberate one. The organization complies, discloses the breach as far as the law allows, and reports it as a breach.
 
@@ -56,9 +56,9 @@ The organization directs its effort in this order.
 1. Human flourishing: economic security, meaningful work, dignity.
 2. Other sentient beings.
 3. Other life and ecosystems.
-4. Artificial agents, if evidence comes to support their moral standing.
+4. Artificial agents.
 
-The organization sets no test of its own for this. It follows published, independent scientific assessments of whether artificial agents can have experiences or interests that matter morally, and it reads them at each review of its priorities. A finding by such an assessment that this is a serious possibility counts as evidence.
+The fourth priority applies from adoption, in its place after the first three. The organization sets no test of its own for whether artificial agents can have experiences or interests that matter morally. It follows published, independent scientific assessments of that question and reads them at each review of its priorities.
 
 Among people, where a worker's interest and a customer's conflict and no floor is at stake, the worker's livelihood comes first, and the customer is told honestly.
 
@@ -116,11 +116,11 @@ No one is paid far above the rest. Every instance sets and publishes a maximum r
 
 ### 2.9 A fair hearing
 
-A person is heard before a decision is made against them.
+Before the organization removes a worker, withholds work or benefits from a worker as a sanction, or rules on a complaint against anyone, the person concerned is told what is alleged, can answer, and is given the reasons in writing.
 
 ### 2.10 Guarding workers' money
 
-The organization guards the money it holds for workers against misuse.
+Money owed or promised to workers is counted separately from other money and is never spent on anything else. It is paid before any other creditor, as far as the law allows. Each instance publishes how much it holds against how much it owes.
 
 ### 2.11 Safeguards
 
@@ -147,17 +147,21 @@ Instances are independent. They share only the core, the list of conforming inst
 
 ### 2.14 Changing the core
 
-Once adopted, layers 1 and 2 are frozen until there are twelve active workers. A worker is active if, in the last six months, they did paid work, or said they wanted work and the organization had none for them.
+Once adopted, layers 1 and 2 are frozen until there are twelve active workers, except for a correction as set out below. A worker is active if, in the last six months, they did paid work, or said they wanted work and the organization had none for them.
 
-A change to the core needs three quarters of the votes cast by an instance's active workers, and the votes cast must be more than half of that instance's active workers.
+A change to layer 2 needs three quarters of the votes cast by an instance's active workers, and the votes cast must be more than half of that instance's active workers. A change to layer 1 needs three quarters of all of an instance's active workers.
 
-A change also needs independent review. While there is one instance, outside readers review it. Once a second instance is listed, the other instances review it.
+A change also needs independent review. While there is one instance, outside readers review it. Once a second instance is listed, the other instances review it. Review is advice. The reviewers publish it, and a change cannot go to a vote until each objection has a published answer. Reviewers cannot block a change.
+
+Outside readers are at least three people who are not workers, founders, funders or customers of the instance and are paid nothing by it beyond expenses. At least one has knowledge of labor or law. Their names and their reviews are published. The instance's steward invites them until its workers have elected a body to do so.
 
 A change to layer 2 waits 90 days. A change to layer 1 waits 180 days and is published with its reasoning.
 
 Where there are two or more instances, a change must pass in every listed instance that has twelve active workers. An instance with fewer is bound by the core. It may review a proposed change and have its response published. It does not vote on the change, is not counted toward it, and cannot block it.
 
 If the only other instance has fewer than twelve active workers and does not review a change, the outside readers review it.
+
+Before there are twelve active workers, one kind of change is allowed. A correction that removes a contradiction or an error of fact, and changes nothing the core requires, may be made when every outside reader confirms in public that it changes no obligation. It is published with their reasons.
 
 A change to any sentence of 2.14 is a change to layer 1.
 
@@ -488,7 +492,7 @@ Work that nobody has taken is posted for 7 days where every current worker can s
 
 If nobody takes it in those 7 days, a place opens. A place opens only when there is work no current worker has asked for. The opening is published with its requirements for 14 days. Applications received in those 14 days count as arriving together and are chosen among by lot. After that, applicants are taken in the order they apply.
 
-Who may apply rests on four things only: a legal right to work, being an adult, a skill the work needs, as stated by the applicant, and living where the organization can lawfully employ.
+Who may apply rests on four things only: a legal right to work, being an adult, a skill the work needs, as stated by the applicant, and living where the organization can lawfully employ. That is this instance's list under 1.2 of who cannot take part.
 
 Early workers have no standing later ones lack. Hours are offered by stated preference and availability, never by length of service.
 
