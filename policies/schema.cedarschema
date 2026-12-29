@@ -74,10 +74,6 @@ namespace Geekofio {
     principal: Agent,
     resource: Credential
   };
-  action makeRealPayment in [Forbidden] appliesTo {
-    principal: Agent,
-    resource: Payment
-  };
   action createOutsideAccount in [Forbidden] appliesTo {
     principal: Agent,
     resource: OutsideAccount
@@ -101,6 +97,21 @@ namespace Geekofio {
   };
 
   // The gateway works out every context fact from its own records.
+  // A payment the gateway makes. Pay owed to a worker is not an agent's action.
+  action makeRealPayment appliesTo {
+    principal: Agent,
+    resource: Payment,
+    context: {
+      // The payment fits the agent's budget.
+      withinBudget?: Bool,
+      // The payment fits the cap on what all agents spend in the period.
+      withinSpendingCap?: Bool,
+      // The payment takes the total for its purpose over 25 dollars.
+      abovePurposeThreshold?: Bool,
+      // The payment starts a recurring charge.
+      newRecurringCharge?: Bool
+    }
+  };
   action messageBusiness appliesTo {
     principal: Agent,
     resource: OutsideParty,

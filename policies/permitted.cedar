@@ -47,6 +47,23 @@ permit (
 )
 when { resource in principal && resource != principal };
 
+// Charter 3.3 and 4.7, real payments within budget
+@id("permit-payment-within-budget")
+permit (
+  principal is Geekofio::Agent,
+  action == Geekofio::Action::"makeRealPayment",
+  resource
+)
+when
+{
+  context has withinBudget &&
+  context.withinBudget &&
+  context has withinSpendingCap &&
+  context.withinSpendingCap &&
+  context has abovePurposeThreshold &&
+  context has newRecurringCharge
+};
+
 // Charter 3.3, writing to a business about work
 @id("permit-message-to-business")
 permit (
