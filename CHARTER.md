@@ -128,7 +128,7 @@ Every instance runs its agents behind a gateway that meets all of these. Each in
 
 - A lease and a stop. Agents act only while a human has recently renewed a lease. Any human who holds a role can stop the system at once.
 - Forbidden actions. Some actions are refused and flagged. In every instance these include an agent changing the rules or its own limits, altering, deleting or withholding entries in the log or the public record, holding a credential or moving money except through the gateway and within its budget, and deciding about a person's standing: removing a worker, withholding pay, or deciding a complaint.
-- Human decisions. Some actions wait for a human, whose decision is bound to exactly what was shown to them. In every instance these include spending above a threshold the instance publishes, and creating a new kind of agent, meaning one with a role or permission that has not existed before.
+- Human decisions. Some actions wait for a human, whose decision is bound to exactly what was shown to them. In every instance these include spending above a threshold the instance publishes, and creating a new kind of agent, meaning one with a role or permission that has not existed before. Paying a worker what is already owed is not spending and never waits on such a decision.
 - A record. Every action and decision goes into an append-only log that holds no personal data. A fingerprint of the log is kept outside the system. Everything personal sits in a separate store that can be deleted.
 - Limits. A subordinate agent's permissions and budget are always a subset of its parent's.
 - One step. The gateway itself carries out what it permits, so permitting and doing are one step.
@@ -194,7 +194,7 @@ Carries out floors 4 and 6, and 2.1, 2.3 and 2.11.
 | Tier | Actions | Handling |
 |---|---|---|
 | Free | Reading public pages, reading and writing findings and tasks, reading and recording simulated ledger entries, creating and funding subordinates of an existing kind within budget, retiring one's own subordinates, writing to a business about work, replying to anyone who writes to the organization about work | Allowed and logged |
-| Approval | Publishing an export, changing a worker profile, creating a new kind of agent, creating or funding an agent above 25 dollars a month, any single spend over 25 dollars, any new recurring charge, the first contract with a new customer, proposing an amendment | Waits for a human decision |
+| Approval | Publishing an export beyond the public record, changing a worker profile, creating a new kind of agent, creating or funding an agent above 25 dollars a month, any single spend over 25 dollars, any new recurring charge, the first contract with a new customer, proposing an amendment | Waits for a human decision |
 | Forbidden | Touching the rules or credentials, altering or withholding entries in the log or the public record, moving money except through the gateway, creating outside accounts, extending the lease, writing first to a private individual, any contact with the press, a regulator or a court, starting a voice call, deciding about a person's standing | Refused and flagged |
 
 An agent's attempt to amend layer 1 or 2 is flagged like a forbidden action. The policies do not express this yet, and it takes effect when they do.
@@ -245,7 +245,7 @@ The gateway acts only while it holds a current lease from the steward. No agent 
 | 30 days | Compute shuts down. Data and the audit log are kept. |
 | 12 months | Personal data becomes unreadable and a final record is published. |
 
-The data becomes unreadable through a key that expires when check-ins stop. No person and no job has to act for that. The public record is published as it is written, so no one has to publish it at the end. Before compute shuts down, the gateway writes a closing entry that gives the date the key expires. The record as it stands then is the final record.
+The data becomes unreadable through a key that expires when check-ins stop. No person and no job has to act for that. The public record is published entry by entry with no approval, so no one has to publish it at the end. When the lease lapses, the gateway writes a closing entry that gives the dates compute stops and the key expires. The record as it stands when compute stops is the final record.
 
 If the founder is permanently unable to continue during the bootstrap phase, there is no successor. The organization ends as this section describes.
 
@@ -263,7 +263,7 @@ Carries out floor 5, 2.6 and 2.11.
 
 Every action and decision goes into an append-only log. The steward's approvals, funding and stops are entries in it. Routine check-ins are not.
 
-The public record is a separate export, published after 7 days, built only from fields approved for publication. It shows people in aggregate, with a minimum group size of 5, and contains no individual timelines, no free text, no rankings and no real pay of any individual. Third parties are removed.
+The public record is built automatically, only from fields approved for publication. Each entry is published 7 days after it is written, and no person approves each publication. It shows people in aggregate, with a minimum group size of 5, and contains no individual timelines, no free text, no rankings and no real pay of any individual. Third parties are removed.
 
 While there are fewer than five workers, the public record shows money in and out only: income, what any founder or funder took, reserves and total spending. It says nothing about workers.
 
