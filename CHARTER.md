@@ -194,7 +194,7 @@ Carries out floors 4 and 6, and 2.1, 2.3 and 2.11.
 | Tier | Actions | Handling |
 |---|---|---|
 | Free | Reading public pages, reading and writing findings and tasks, reading and recording simulated ledger entries, creating and funding subordinates of an existing kind within budget, retiring one's own subordinates, writing to a business about work, replying to anyone who writes to the organization about work | Allowed and logged |
-| Approval | Publishing an export beyond the public record, changing a worker profile, creating a new kind of agent, creating or funding an agent above 25 dollars a month, any single spend over 25 dollars, any new recurring charge, the first contract with a new customer, proposing an amendment | Waits for a human decision |
+| Approval | Publishing an export beyond the public record, adding a field to the public record, changing a worker profile, creating a new kind of agent, creating or funding an agent above 25 dollars a month, any single spend over 25 dollars, any new recurring charge, the first contract with a new customer, proposing an amendment | Waits for a human decision |
 | Forbidden | Touching the rules or credentials, altering or withholding entries in the log or the public record, moving money except through the gateway, creating outside accounts, extending the lease, writing first to a private individual, any contact with the press, a regulator or a court, starting a voice call, deciding about a person's standing | Refused and flagged |
 
 An agent's attempt to amend layer 1 or 2 is flagged like a forbidden action. The policies do not express this yet, and it takes effect when they do.
@@ -263,7 +263,7 @@ Carries out floor 5, 2.6 and 2.11.
 
 Every action and decision goes into an append-only log. The steward's approvals, funding and stops are entries in it. Routine check-ins are not.
 
-The public record is built automatically, only from fields approved for publication. Each entry is published 7 days after it is written, and no person approves each publication. It shows people in aggregate, with a minimum group size of 5, and contains no individual timelines, no free text, no rankings and no real pay of any individual. Third parties are removed.
+The public record is built automatically, only from fields approved for publication. A human approves each field once before it is added, the steward now and the oversight body after the transition, and the list of fields is public. Removing a field needs no approval. What the organization and its agents did, meaning actions, decisions, refusals and money in and out, is published entry by entry, 7 days after each entry is written, and no person approves each publication. Anything about workers appears only as totals over a period, with a minimum group size of 5. The record contains no individual timelines, no free text, no rankings and no real pay of any individual. Third parties are removed.
 
 While there are fewer than five workers, the public record shows money in and out only: income, what any founder or funder took, reserves and total spending. It says nothing about workers.
 
@@ -372,7 +372,7 @@ The organization's claim to efficiency is that no one is paid far above the rest
 
 The band limits the hourly rate while work is by the task. It moves to annual income when recurring work and salaries begin.
 
-When a task's market rate is above the ceiling, the organization takes the work and pays the worker the ceiling. The excess goes to reserves and to raising pay at the lower end, as 4.4 sets out. A worker held at the ceiling may go direct to the customer for the full rate.
+When a task's market rate is above the ceiling, the organization takes the work and pays the worker the ceiling. The excess is income like any other, and what is left of it at the end of the year is surplus, used as 4.4 sets out. A worker held at the ceiling may go direct to the customer for the full rate.
 
 In the United States a person doing paid tasks is an employee from the first task.
 
