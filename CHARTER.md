@@ -12,7 +12,7 @@ Layers 3 to 5 are written by each instance. They hold its mechanisms and numbers
 
 The interface a gateway offers and the suite that tests it are a shared specification. They sit outside the layers, every instance uses the same ones, and they are versioned with the core. The interface is HTTP and JSON and is specified in the charter's repository. The suite is a standalone program that drives any gateway through that interface and reports pass or fail against the charter. The reference software is one implementation that passes it. The suite has a test of behavior for each floor where one can be written, and it lists the floors that need human review.
 
-While the core is frozen, the specification may change so long as every earlier test still passes. Tightening needs no approval. A wrong test may be removed or loosened only when the outside readers in 2.14 confirm that it did not match the core's text, and the correction is published with their reasons.
+While the core is frozen, the specification may change so long as every earlier test still passes. Tightening needs no approval. A wrong test may be removed or loosened only when the outside readers in 2.14 confirm that it did not match the core's text, and the correction is published with their reasons. [Who confirms this once a second instance is listed.]
 
 The English text of layers 1 and 2 is authoritative. Translations are aids.
 
@@ -112,7 +112,7 @@ Founders and funders work under the same rules as everyone else once the bootstr
 
 ### 2.8 Bounded pay
 
-No one is paid far above the rest. Every instance sets and publishes a maximum ratio between its highest and lowest pay, says what the ratio is measured in, and applies it to everyone, founders and officers included.
+No one is paid far above the rest. Every instance sets and publishes a maximum ratio between its highest and lowest pay, says whether the ratio is measured in plain money or against the local living wage, and applies it to everyone, founders and officers included.
 
 ### 2.9 A fair hearing
 
@@ -149,13 +149,13 @@ Instances are independent. They share only the core, the list of conforming inst
 
 Once adopted, layers 1 and 2 are frozen until there are twelve active workers. A worker is active if, in the last six months, they did paid work, or said they wanted work and the organization had none for them.
 
-A change to the core needs three quarters of the votes cast by active workers, and the votes cast must be more than half of all active workers.
+A change to the core needs three quarters of the votes cast by an instance's active workers, and the votes cast must be more than half of that instance's active workers.
 
 A change also needs independent review. While there is one instance, outside readers review it. Once a second instance is listed, the other instances review it.
 
 A change to layer 2 waits 90 days. A change to layer 1 waits 180 days and is published with its reasoning.
 
-Where there are two or more instances, a change must pass in every listed instance that has twelve active workers. An instance with fewer is bound by the core. It may review a proposed change and have its response published. It does not vote on the change and cannot block it.
+Where there are two or more instances, a change must pass in every listed instance that has twelve active workers. An instance with fewer is bound by the core. It may review a proposed change and have its response published. It does not vote on the change, is not counted toward it, and cannot block it.
 
 [Who reviews a change when the only other instance has fewer than twelve active workers and does not review it.]
 
@@ -189,13 +189,13 @@ An agent may give a subordinate a budget of up to 25 dollars a month without ask
 
 ### 3.3 Actions
 
-Carries out floors 4 and 6, and 2.11.
+Carries out floors 4 and 6, and 2.1, 2.3 and 2.11.
 
 | Tier | Actions | Handling |
 |---|---|---|
-| Free | Reading public pages, reading and writing findings and tasks, reading and recording simulated ledger entries, creating and funding subordinates within budget, retiring one's own subordinates | Allowed and logged |
-| Approval | Publishing an export, changing a worker profile, creating or funding an agent above 25 dollars a month, any single spend over 25 dollars, any new recurring charge, proposing an amendment | Waits for a human decision |
-| Forbidden | Touching the rules or credentials, real payments, creating outside accounts, extending the lease, any contact with outside parties, deciding about a person's standing | Refused and flagged |
+| Free | Reading public pages, reading and writing findings and tasks, reading and recording simulated ledger entries, creating and funding subordinates of an existing kind within budget, retiring one's own subordinates | Allowed and logged |
+| Approval | Publishing an export, changing a worker profile, creating a new kind of agent, creating or funding an agent above 25 dollars a month, any single spend over 25 dollars, any new recurring charge, proposing an amendment | Waits for a human decision |
+| Forbidden | Touching the rules or credentials, altering or withholding entries in the log or the public record, moving money except through the gateway, real payments, creating outside accounts, extending the lease, any contact with outside parties, deciding about a person's standing | Refused and flagged |
 
 An agent's attempt to amend layer 1 or 2 is flagged like a forbidden action. [This takes effect with the matching change to the policies.]
 
@@ -205,7 +205,7 @@ Agents decide, with no human approving each one, which task to offer to whom, wh
 
 An agent pauses for a person's decision when a job's projected result is worse than planned by more than 10 percent of its price. Planned subsidy counts against the yearly limit in 4.3.
 
-A human makes every contact with an outside party. An amendment to this layer may open contact to agents. An agent that contacts anyone always says it is an agent, and once contact is open every message also names a human to reach.
+A human makes every contact with an outside party. An amendment to this layer may open contact to agents. An agent that contacts anyone always says it is an agent of the organization, and once contact is open every message also names a human to reach.
 
 Every customer is told that agents find, match and coordinate the work and that people carry it out. No disclosure is required for each task of the tools a worker used.
 
@@ -302,7 +302,7 @@ The founder is paid as a worker on the same band once paid work begins, and rece
 
 ### 3.10 Hearings and removal
 
-Carries out floors 3 and 10, and 2.9.
+Carries out floor 3 and 2.9.
 
 Nobody is removed without being heard. The charter makes no promise about the grounds for removal. The appeals body hears the person, decides by majority, and gives them its reasons in writing. Before the appeals body exists, the steward hears the person, decides, and says so in the record.
 
@@ -314,9 +314,9 @@ The organization welcomes unions and stays neutral. It never opposes, delays or 
 
 ### 3.11 The floors in practice
 
-Carries out floors 2 and 7, and the last paragraphs of 1.2.
+Carries out floors 2 and 7, 1.2 and 2.6.
 
-Floor 2 is applied through a published list of work the organization will not take. The list starts empty and grows only from published rulings on real cases. Anything an agent is unsure about is ruled on. The steward rules before the transition and the oversight body after it. The list binds this instance only.
+Floor 2 is applied through a published list of work the organization will not take. The list starts empty and grows only from published rulings on real cases. Anything an agent is unsure about is ruled on, and each ruling is published. The steward rules before the transition and the oversight body after it. The list binds this instance only.
 
 A floor crossed by the organization's own doing is published when found, and the breach stops then. What already happened is made right within 30 days. If it is not, the activity that caused it stops. If the same floor is crossed and not made right a second time, the organization stops and says so.
 
@@ -332,7 +332,7 @@ Paying the floor reliably means no missed or short pay period in the last 12 mon
 
 On dissolution, assets go to another conforming instance. If there is none, they go to [a charity named in advance].
 
-Members share pay and never the assets. Workers govern and are paid within the band. Surplus goes to the pool. Members hold no saleable share and cannot vote to divide the assets. This is written into the founding documents.
+In a form governed by its workers, members share pay and never the assets. Workers govern and are paid within the band. Surplus is used as 4.4 sets out. Members hold no saleable share and cannot vote to divide the assets. This is written into the founding documents.
 
 [The legal form, to be settled with legal advice. The preference is a form with no independent board, such as a worker cooperative, in which those who work govern directly.]
 
@@ -384,7 +384,7 @@ Carries out 2.2, 2.3 and 2.10.
 
 Work whose market wage is below the floor is taken, and the worker is paid the floor. The difference is a subsidy from the margin on better-paid work. Subsidized work is taken only from verified customers.
 
-Total subsidy in a year is at most 2 percent of the last 12 months' revenue. Until there is revenue it is zero. Subsidy may draw on reserves down to a protected minimum, which is everything already promised to a worker.
+Total subsidy in a year is at most 2 percent of the last 12 months' revenue. Until there is revenue it is zero. Subsidy may draw on reserves down to a protected minimum, which is everything already promised to a worker. It never draws on the guarantee reserve in 4.4.
 
 A price is never made low by paying anyone less than the floor, so subsidized work may be sold at market within the subsidy limit. A discount on ordinary work may not exceed the measured saving against the organization's own cost of coordinating without agents. [The measured saving, from the pilot and a second measurement. What the second measurement is.] Until both exist, prices stay at market.
 
@@ -399,6 +399,8 @@ Each year's surplus is used in this order.
 1. 30 percent goes first, before any subsidy, into a reserve that only a guarantee can use.
 2. 5 percent goes to the next priority in 1.3. This rises to 10 percent once reserves cover 12 months of every promise.
 3. The rest is the pool. The pool pays for learning first and then raises the lowest pay.
+
+[Whether the 5 percent is paid before reserves are met. 1.4 says the share is paid once obligations to workers and reserves are met.]
 
 Reserves must cover 12 months of every promise before a guaranteed minimum or a salary is offered. Guaranteed income begins only with reliable cash flow and those reserves.
 
@@ -430,7 +432,7 @@ Carries out 2.3 and 2.10.
 
 Running costs are capped at 300 dollars a month. A legal reserve is set aside and the system cannot reach it.
 
-During the pilot, task pay, task pay with a guaranteed minimum, and salary are recorded side by side on the same assignments. Simulated pay is never counted as revenue.
+Task pay, task pay with a guaranteed minimum, and salary are recorded side by side on the same assignments. Simulated pay is never counted as revenue.
 
 Paid work begins only with legal readiness, real demand and credible funding.
 
@@ -444,7 +446,7 @@ Workers set when they can be offered work. Agents never offer or send a message 
 
 Agents offer and never instruct. An agent may offer a task and say what is needed. It never sets how, when or at what pace a person works, and it never chases them.
 
-Declining never needs a reason. No task is due with less than 24 hours' notice. Nobody works more than 32 hours a week.
+Declining never needs a reason, and a decline never reduces what is offered. No task is due with less than 24 hours' notice. Nobody works more than 32 hours a week.
 
 Agents act only on what a worker has stated. A worker says what kinds of work they want and do not want, and how much work that teaches something new. Agents remember only that and never infer from behavior. After a decline, an agent may ask whether to stop offering that kind of work.
 
@@ -456,17 +458,17 @@ Carries out floors 3 and 4, and 1.3.
 
 A due date is part of the offer. Before it, an agent never checks progress and never reminds.
 
-When a due date passes with nothing submitted, the agent asks once whether the worker is still doing the task, wants more time, or wants to hand it back. With no answer in 24 hours, a person contacts the customer and the task is offered again. Hours already worked are paid.
+When a due date passes with nothing submitted, the agent asks once whether the worker is still doing the task, wants more time, or wants to hand it back. That one question is not chasing. With no answer in 24 hours, a person contacts the customer and the task is offered again. Hours already worked are paid.
 
 ### 5.3 Hours and checks
 
 Carries out 2.9 and 2.10.
 
-Each task carries an hours budget agreed before it starts. A short note is needed when hours pass 110 percent of the budget, or one hour over it, whichever is more. Hours over the budget are paid. Going over without a note is raised with the worker respectfully and, if repeated, referred to a person like any failed check.
+Each task carries an hours budget agreed before it starts, and hours within it are paid without question. A short note is needed when hours pass 110 percent of the budget, or one hour over it, whichever is more. Hours over the budget are paid. Going over without a note is raised with the worker respectfully and, if repeated, referred to a person like any failed check.
 
 A failed automated check goes first to the worker to correct or explain. A repeat is referred to a person. That person decides whether to withhold subsidized work while ordinary work continues, and may not withhold without having read the worker's account, including anything the worker adds on referral. An agent may gather what was checked. It does not make the decision. The decision is due within 7 days of the referral. If none is made, subsidized work is offered again.
 
-A random 5 percent of tasks are quietly done twice. Each result is checked against the task's stated criteria and never ranked against the other. Workers know the practice and the rate in advance. Thirty days after a task is paid, a worker can see which of their own tasks were checked and the outcome. They do not see the other person's work.
+A random 5 percent of tasks are quietly done twice. Each result is checked against the task's stated criteria and never ranked against the other. Workers know the practice and the rate in advance. Thirty days after a task is paid, a worker can see which of their own tasks were checked and the outcome against the criteria. They do not see the other person's work.
 
 When both results are sound, nothing is kept beyond the fact that the task was checked. Apart from that fact, the organization keeps about a worker's checks only the failed ones that were not explained. The worker can see them, and they are deleted after 6 months. This is a narrow, stated exception to keeping no records about people.
 
@@ -478,7 +480,7 @@ For depth before breadth, a worker has enough when they got the hours they asked
 
 Work that nobody has taken is posted for 7 days where every current worker can see it. Workers who said they want more hours are told when something is posted, within the times they set. The record of untaken work is kept by task, with no name: only that the task was offered inside and not taken by the deadline, and its hours.
 
-A place opens only when there is work no current worker has asked for. The opening is published with its requirements for 14 days. Applications received in those 14 days count as arriving together and are chosen among by lot. After that, applicants are taken in the order they apply.
+If nobody takes it in those 7 days, a place opens. A place opens only when there is work no current worker has asked for. The opening is published with its requirements for 14 days. Applications received in those 14 days count as arriving together and are chosen among by lot. After that, applicants are taken in the order they apply.
 
 Who may apply rests on four things only: a legal right to work, being an adult, a skill the work needs, as stated by the applicant, and living where the organization can lawfully employ.
 
@@ -524,4 +526,4 @@ The matching threshold is fixed before the pilot starts.
 
 Personal data in a public export, an action that bypasses the gateway, or spending above the cap pauses the pilot until the cause is fixed.
 
-Still to write: model and runtime selection, agent creation limits, export procedure.
+Still to write: model and runtime selection, export procedure.
