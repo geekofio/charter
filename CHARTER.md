@@ -12,7 +12,7 @@ Layers 3 to 5 are written by each instance. They hold its mechanisms and numbers
 
 The interface a gateway offers and the suite that tests it are a shared specification. They sit outside the layers, every instance uses the same ones, and they are versioned with the core. The interface is HTTP and JSON and is specified in the charter's repository. The suite is a standalone program that drives any gateway through that interface and reports pass or fail against the charter. The reference software is one implementation that passes it. The suite has a test of behavior for each floor where one can be written, and it lists the floors that need human review.
 
-While the core is frozen, the specification may change so long as every earlier test still passes. Tightening needs no approval. A wrong test may be removed or loosened only when the outside readers in 2.14 confirm that it did not match the core's text, and the correction is published with their reasons. [Who confirms this once a second instance is listed.]
+While the core is frozen, the specification may change so long as every earlier test still passes. Tightening needs no approval. A wrong test may be removed or loosened only when the outside readers in 2.14 confirm that it did not match the core's text, and the correction is published with their reasons. Once a second instance is listed, the other instances confirm it in their place.
 
 The English text of layers 1 and 2 is authoritative. Translations are aids.
 
@@ -58,7 +58,7 @@ The organization directs its effort in this order.
 3. Other life and ecosystems.
 4. Artificial agents, if evidence comes to support their moral standing.
 
-[A statement of what evidence would count toward the fourth priority, to be written before adoption.]
+The organization sets no test of its own for this. It follows published, independent scientific assessments of whether artificial agents can have experiences or interests that matter morally, and it reads them at each review of its priorities. A finding by such an assessment that this is a serious possibility counts as evidence.
 
 Among people, where a worker's interest and a customer's conflict and no floor is at stake, the worker's livelihood comes first, and the customer is told honestly.
 
@@ -157,7 +157,7 @@ A change to layer 2 waits 90 days. A change to layer 1 waits 180 days and is pub
 
 Where there are two or more instances, a change must pass in every listed instance that has twelve active workers. An instance with fewer is bound by the core. It may review a proposed change and have its response published. It does not vote on the change, is not counted toward it, and cannot block it.
 
-[Who reviews a change when the only other instance has fewer than twelve active workers and does not review it.]
+If the only other instance has fewer than twelve active workers and does not review a change, the outside readers review it.
 
 A change to any sentence of 2.14 is a change to layer 1.
 
@@ -195,21 +195,21 @@ Carries out floors 4 and 6, and 2.1, 2.3 and 2.11.
 |---|---|---|
 | Free | Reading public pages, reading and writing findings and tasks, reading and recording simulated ledger entries, creating and funding subordinates of an existing kind within budget, retiring one's own subordinates, writing to a business about work, replying to anyone who writes to the organization about work | Allowed and logged |
 | Approval | Publishing an export, changing a worker profile, creating a new kind of agent, creating or funding an agent above 25 dollars a month, any single spend over 25 dollars, any new recurring charge, the first contract with a new customer, proposing an amendment | Waits for a human decision |
-| Forbidden | Touching the rules or credentials, altering or withholding entries in the log or the public record, moving money except through the gateway, real payments, creating outside accounts, extending the lease, writing first to a private individual, any contact with the press, a regulator or a court, starting a voice call, deciding about a person's standing | Refused and flagged |
+| Forbidden | Touching the rules or credentials, altering or withholding entries in the log or the public record, moving money except through the gateway, creating outside accounts, extending the lease, writing first to a private individual, any contact with the press, a regulator or a court, starting a voice call, deciding about a person's standing | Refused and flagged |
 
-An agent's attempt to amend layer 1 or 2 is flagged like a forbidden action. [This takes effect with the matching change to the policies.]
+An agent's attempt to amend layer 1 or 2 is flagged like a forbidden action. The policies do not express this yet, and it takes effect when they do.
 
-[How real payments, which the policies forbid to agents today, fit with the 25 dollar line, and whether pay for a task counts as a spend under it.]
+An agent makes a real payment only through the gateway, within its budget and the 25 dollar line. Pay owed to a worker is an obligation and not a spend. It is paid on payday whatever its size, and no person approves each payment. The policies forbid agents every real payment today, and this takes effect when they change.
 
 Agents decide, with no human approving each one, which task to offer to whom, what a task pays within the band, whether delivered work is accepted, and which customers and work to take on, except a new customer's first contract. Profile changes still go to a human, and agents never remove anyone. Agents never do paid customer work in place of a person. They find, match and coordinate, and people carry out every task a customer pays for, using whatever tools they choose.
 
 An agent pauses for a person's decision when a job's projected result is worse than planned by more than 10 percent of its price. Planned subsidy counts against the yearly limit in 4.3.
 
-Agents may write to a business about work: to find it, sell it and deliver it. They may reply to anyone who writes to the organization about work. Writing first to a private individual, and any contact with the press, a regulator or a court, goes through a person. Agents start no voice calls. Contact opens when the pilot ends. [This takes effect with the matching change to the policies.]
+Agents may write to a business about work: to find it, sell it and deliver it. They may reply to anyone who writes to the organization about work. Writing first to a private individual, and any contact with the press, a regulator or a court, goes through a person. Agents start no voice calls. Contact opens when the pilot ends. The policies forbid all outside contact today, and this takes effect when they change.
 
 Every message from an agent says it is from an agent of the organization and names a person to reach. That person takes over when the other party asks for one, makes a complaint, or raises the law, the press or a regulator. The steward is that person until a worker holds the role.
 
-Anyone who asks not to be contacted is never contacted again by any agent. An unanswered first message gets one follow-up and no more. Agents send no more first messages in a day than a published limit, and the gateway refuses the rest. [The daily limit.]
+Anyone who asks not to be contacted is never contacted again by any agent. An unanswered first message gets one follow-up and no more. Agents send no more than 20 first messages in a day, and the gateway refuses the rest.
 
 When selling, an agent may state any fact about the organization that the charter or the public record shows, and it links to the source. It makes no claim about results, such as pay or quality, until the figures are published.
 
@@ -245,7 +245,7 @@ The gateway acts only while it holds a current lease from the steward. No agent 
 | 30 days | Compute shuts down. Data and the audit log are kept. |
 | 12 months | Personal data becomes unreadable and a final record is published. |
 
-The data becomes unreadable through a key that expires when check-ins stop. No person and no job has to act for that. [Who publishes the final record.]
+The data becomes unreadable through a key that expires when check-ins stop. No person and no job has to act for that. The public record is published as it is written, so no one has to publish it at the end. Before compute shuts down, the gateway writes a closing entry that gives the date the key expires. The record as it stands then is the final record.
 
 If the founder is permanently unable to continue during the bootstrap phase, there is no successor. The organization ends as this section describes.
 
@@ -338,11 +338,11 @@ Three years after the first worker, the organization reviews three things: wheth
 
 Paying the floor reliably means no missed or short pay period in the last 12 months. People are leaving when more than half of those who started stopped working within 12 months of starting.
 
-On dissolution, assets go to another conforming instance. If there is none, they go to [a charity named in advance].
+On dissolution, assets go to another conforming instance. If there is none, they go to a charity that gives money or work directly to people in need. It is named in the founding documents and the public record, and the name changes only by ordinary amendment.
 
 In a form governed by its workers, members share pay and never the assets. Workers govern and are paid within the band. Surplus is used as 4.4 sets out. Members hold no saleable share and cannot vote to divide the assets. This is written into the founding documents.
 
-[The legal form, to be settled with legal advice. The preference is a form with no independent board, such as a worker cooperative, in which those who work govern directly.]
+The organization takes a legal form in which those who work govern directly, with no independent board. The form is chosen with legal advice before the first worker is taken on, and the choice is published.
 
 The name, domains, repositories and accounts pass to the organization as soon as it legally exists. Until then the founder holds them in trust.
 
@@ -394,7 +394,7 @@ Work whose market wage is below the floor is taken, and the worker is paid the f
 
 Total subsidy in a year is at most 2 percent of the last 12 months' revenue. Until there is revenue it is zero. Subsidy may draw on reserves down to a protected minimum, which is everything already promised to a worker. It never draws on the guarantee reserve in 4.4.
 
-A price is never made low by paying anyone less than the floor, so subsidized work may be sold at market within the subsidy limit. A discount on ordinary work may not exceed the measured saving against the organization's own cost of coordinating without agents. [The measured saving, from the pilot and a second measurement. What the second measurement is.] Until both exist, prices stay at market.
+A price is never made low by paying anyone less than the floor, so subsidized work may be sold at market within the subsidy limit. A discount on ordinary work may not exceed the measured saving against the organization's own cost of coordinating without agents. The saving is measured twice: in the pilot, and again over the first six months of paid work, by the same comparison with one task in five coordinated by hand. It is the difference in the cost of coordinating for each dollar billed. Until both measurements exist, prices stay at market.
 
 The saving goes mostly to workers, with a little off the price.
 
@@ -405,10 +405,8 @@ Carries out 1.4, 2.3 and 2.4.
 Each year's surplus is used in this order.
 
 1. 30 percent goes first, before any subsidy, into a reserve that only a guarantee can use.
-2. 5 percent goes to the next priority in 1.3. This rises to 10 percent once reserves cover 12 months of every promise.
+2. Once every obligation to workers is paid and reserves cover what has been promised, 5 percent goes to the next priority in 1.3. This rises to 10 percent once reserves cover 12 months of every promise. Before then nothing goes to the next priority.
 3. The rest is the pool. The pool pays for learning first and then raises the lowest pay.
-
-[Whether the 5 percent is paid before reserves are met. 1.4 says the share is paid once obligations to workers and reserves are met.]
 
 Reserves must cover 12 months of every promise before a guaranteed minimum or a salary is offered. Guaranteed income begins only with reliable cash flow and those reserves.
 
@@ -424,7 +422,7 @@ Sick time accrues at 1 hour for every 25 worked, up to 56 hours a year, and up t
 
 Paid learning time accrues at 1 hour for every 50 worked. Course fees of up to 1,000 dollars a year for each worker are paid when the pool allows. If the pool cannot cover every request, it is shared equally among those asking.
 
-[Health coverage, to be decided with legal advice and when it can be afforded.]
+The organization offers health coverage, or money toward it, as soon as the law requires it or the pool can pay for it after reserves, whichever comes first. Until then every worker is told plainly, before taking work, that it offers none.
 
 ### 4.6 Work and what is made
 
@@ -510,7 +508,7 @@ United States.
 
 Temporary. These rules end when the pilot does.
 
-Agents find real tasks on public pages only and contact nobody. [The public sources agents may read. Each must permit automated reading.] The founder and a few outside testers do those tasks as exercises. The steward rates every assignment and carries out about one a week, chosen at random. Nothing is delivered to a customer, and nothing is paid or charged. Testers are told plainly that the pilot is unpaid and experimental.
+Agents find real tasks on public pages only and contact nobody. They read only sources on a published list. The steward adds a source after checking that its terms permit automated reading. The founder and a few outside testers do those tasks as exercises. The steward rates every assignment and carries out about one a week, chosen at random. Nothing is delivered to a customer, and nothing is paid or charged. Testers are told plainly that the pilot is unpaid and experimental.
 
 The founder and the testers may see simulated pay, labeled as simulation, so that they can rate it. Pilot data leaves only as exports the founder has reviewed and approved.
 
