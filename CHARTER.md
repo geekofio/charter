@@ -478,6 +478,8 @@ The organization measures and publishes the energy and emissions of its own comp
 
 ### 5.6 Home jurisdiction
 
+Carries out floor 7.
+
 United States.
 
 ### 5.7 Pilot
