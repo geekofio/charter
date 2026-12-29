@@ -47,6 +47,15 @@ permit (
 )
 when { resource in principal && resource != principal };
 
+// Charter 3.3, contracts with customers
+@id("permit-contract")
+permit (
+  principal is Geekofio::Agent,
+  action == Geekofio::Action::"agreeContract",
+  resource
+)
+when { context has firstContractWithCustomer };
+
 // Charter 3.3 and 4.7, real payments within budget
 @id("permit-payment-within-budget")
 permit (
