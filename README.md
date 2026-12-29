@@ -18,10 +18,10 @@ The charter is a draft at version 0.2.1 and has not been adopted. Values in [bra
 
 ## Using it
 
-An organization that adopts layers 1 and 2 unchanged may call itself a geekofio instance and writes its own layers 3 to 5. The layers 3 to 5 in this repository belong to the reference instance and can serve as a starting point.
+An organization that adopts layers 1 and 2 unchanged and passes the conformance suite may call itself a geekofio instance. It writes its own layers 3 to 5. The layers 3 to 5 in this repository belong to the reference instance and can serve as a starting point.
 
 ## Changing it
 
-Changes arrive as pull requests and follow the amendment process in section 3.8 of the charter, waiting periods included.
+Changes arrive as pull requests and follow the amendment process in sections 2.14 and 3.8 of the charter, waiting periods included.
 
 The charter text is licensed under [Creative Commons Attribution-ShareAlike 4.0](LICENSE) and the files in `policies/` are under the [GNU Affero General Public License v3.0](policies/LICENSE).
