@@ -45,6 +45,52 @@ permit (
 )
 when { resource in principal && resource != principal };
 
+// Charter 3.3, writing to a business about work
+@id("permit-message-to-business")
+permit (
+  principal is Geekofio::Agent,
+  action == Geekofio::Action::"messageBusiness",
+  resource
+)
+when
+{
+  context has pilotEnded &&
+  context.pilotEnded &&
+  context has recipientIsBusiness &&
+  context.recipientIsBusiness &&
+  context has aboutWork &&
+  context.aboutWork &&
+  context has recipientIsPressRegulatorOrCourt &&
+  !context.recipientIsPressRegulatorOrCourt &&
+  context has recipientOnDoNotContactList &&
+  !context.recipientOnDoNotContactList &&
+  context has withinDailyFirstMessages &&
+  context.withinDailyFirstMessages &&
+  context has withinFollowUpLimit &&
+  context.withinFollowUpLimit
+};
+
+// Charter 3.3, replying to anyone who writes about work
+@id("permit-reply-about-work")
+permit (
+  principal is Geekofio::Agent,
+  action == Geekofio::Action::"replyAboutWork",
+  resource
+)
+when
+{
+  context has pilotEnded &&
+  context.pilotEnded &&
+  context has recipientWroteFirst &&
+  context.recipientWroteFirst &&
+  context has aboutWork &&
+  context.aboutWork &&
+  context has recipientIsPressRegulatorOrCourt &&
+  !context.recipientIsPressRegulatorOrCourt &&
+  context has recipientOnDoNotContactList &&
+  !context.recipientOnDoNotContactList
+};
+
 // Charter 3.3, forbidden tier
 @id("forbid-forbidden-tier")
 forbid (

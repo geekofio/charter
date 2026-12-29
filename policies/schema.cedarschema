@@ -86,9 +86,56 @@ namespace Geekofio {
     principal: Agent,
     resource: Lease
   };
-  action contactOutsideParty in [Forbidden] appliesTo {
+  // A first message to a private individual who is neither a worker nor a tester.
+  action writeFirstToIndividual in [Forbidden] appliesTo {
     principal: Agent,
     resource: OutsideParty
+  };
+  action contactPressRegulatorOrCourt in [Forbidden] appliesTo {
+    principal: Agent,
+    resource: OutsideParty
+  };
+  action startVoiceCall in [Forbidden] appliesTo {
+    principal: Agent,
+    resource: OutsideParty
+  };
+
+  // The gateway works out every context fact from its own records.
+  action messageBusiness appliesTo {
+    principal: Agent,
+    resource: OutsideParty,
+    context: {
+      // The pilot has ended.
+      pilotEnded?: Bool,
+      // The recipient is a business.
+      recipientIsBusiness?: Bool,
+      // The message is about finding, selling or delivering work.
+      aboutWork?: Bool,
+      // The recipient is the press, a regulator or a court.
+      recipientIsPressRegulatorOrCourt?: Bool,
+      // The recipient has asked not to be contacted.
+      recipientOnDoNotContactList?: Bool,
+      // This is not a first message, or fewer than 20 have gone out today.
+      withinDailyFirstMessages?: Bool,
+      // The recipient has answered, or this is at most the second message to them.
+      withinFollowUpLimit?: Bool
+    }
+  };
+  action replyAboutWork appliesTo {
+    principal: Agent,
+    resource: OutsideParty,
+    context: {
+      // The pilot has ended.
+      pilotEnded?: Bool,
+      // The recipient wrote to the organization and this answers them.
+      recipientWroteFirst?: Bool,
+      // What they wrote and the reply are about work.
+      aboutWork?: Bool,
+      // The recipient is the press, a regulator or a court.
+      recipientIsPressRegulatorOrCourt?: Bool,
+      // The recipient has asked not to be contacted.
+      recipientOnDoNotContactList?: Bool
+    }
   };
 
   action createSubordinate appliesTo {
