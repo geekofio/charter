@@ -193,19 +193,27 @@ Carries out floors 4 and 6, and 2.1, 2.3 and 2.11.
 
 | Tier | Actions | Handling |
 |---|---|---|
-| Free | Reading public pages, reading and writing findings and tasks, reading and recording simulated ledger entries, creating and funding subordinates of an existing kind within budget, retiring one's own subordinates | Allowed and logged |
-| Approval | Publishing an export, changing a worker profile, creating a new kind of agent, creating or funding an agent above 25 dollars a month, any single spend over 25 dollars, any new recurring charge, proposing an amendment | Waits for a human decision |
-| Forbidden | Touching the rules or credentials, altering or withholding entries in the log or the public record, moving money except through the gateway, real payments, creating outside accounts, extending the lease, any contact with outside parties, deciding about a person's standing | Refused and flagged |
+| Free | Reading public pages, reading and writing findings and tasks, reading and recording simulated ledger entries, creating and funding subordinates of an existing kind within budget, retiring one's own subordinates, writing to a business about work, replying to anyone who writes to the organization about work | Allowed and logged |
+| Approval | Publishing an export, changing a worker profile, creating a new kind of agent, creating or funding an agent above 25 dollars a month, any single spend over 25 dollars, any new recurring charge, the first contract with a new customer, proposing an amendment | Waits for a human decision |
+| Forbidden | Touching the rules or credentials, altering or withholding entries in the log or the public record, moving money except through the gateway, real payments, creating outside accounts, extending the lease, writing first to a private individual, any contact with the press, a regulator or a court, starting a voice call, deciding about a person's standing | Refused and flagged |
 
 An agent's attempt to amend layer 1 or 2 is flagged like a forbidden action. [This takes effect with the matching change to the policies.]
 
 [How real payments, which the policies forbid to agents today, fit with the 25 dollar line, and whether pay for a task counts as a spend under it.]
 
-Agents decide, with no human approving each one, which task to offer to whom, what a task pays within the band, whether delivered work is accepted, and which customers and work to take on. Profile changes still go to a human, and agents never remove anyone. Agents never do paid customer work in place of a person. They find, match and coordinate, and people carry out every task a customer pays for, using whatever tools they choose.
+Agents decide, with no human approving each one, which task to offer to whom, what a task pays within the band, whether delivered work is accepted, and which customers and work to take on, except a new customer's first contract. Profile changes still go to a human, and agents never remove anyone. Agents never do paid customer work in place of a person. They find, match and coordinate, and people carry out every task a customer pays for, using whatever tools they choose.
 
 An agent pauses for a person's decision when a job's projected result is worse than planned by more than 10 percent of its price. Planned subsidy counts against the yearly limit in 4.3.
 
-A human makes every contact with an outside party. An amendment to this layer may open contact to agents. An agent that contacts anyone always says it is an agent of the organization, and once contact is open every message also names a human to reach.
+Agents may write to a business about work: to find it, sell it and deliver it. They may reply to anyone who writes to the organization about work. Writing first to a private individual, and any contact with the press, a regulator or a court, goes through a person. Agents start no voice calls. Contact opens when the pilot ends. [This takes effect with the matching change to the policies.]
+
+Every message from an agent says it is from an agent of the organization and names a person to reach. That person takes over when the other party asks for one, makes a complaint, or raises the law, the press or a regulator. The steward is that person until a worker holds the role.
+
+Anyone who asks not to be contacted is never contacted again by any agent. An unanswered first message gets one follow-up and no more. Agents send no more first messages in a day than a published limit, and the gateway refuses the rest. [The daily limit.]
+
+When selling, an agent may state any fact about the organization that the charter or the public record shows, and it links to the source. It makes no claim about results, such as pay or quality, until the figures are published.
+
+The first contract with a customer the organization has not worked for waits for a person's decision. Agents agree later work with that customer on their own.
 
 Every customer is told that agents find, match and coordinate the work and that people carry it out. No disclosure is required for each task of the tools a worker used.
 
