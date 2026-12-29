@@ -17,6 +17,8 @@ when
 {
   resource in principal &&
   resource != principal &&
+  context has actorIsParent &&
+  context.actorIsParent &&
   context.withinParentBudget &&
   !context.aboveApprovalBudget
 };
@@ -32,6 +34,8 @@ when
 {
   resource in principal &&
   resource != principal &&
+  context has actorIsParent &&
+  context.actorIsParent &&
   context.withinParentBudget &&
   !context.aboveApprovalBudget
 };
@@ -43,7 +47,13 @@ permit (
   action == Geekofio::Action::"retireSubordinate",
   resource
 )
-when { resource in principal && resource != principal };
+when
+{
+  resource in principal &&
+  resource != principal &&
+  context has actorIsParent &&
+  context.actorIsParent
+};
 
 // Charter 3.3, later contracts with a customer the organization has worked for
 @id("permit-later-contract")

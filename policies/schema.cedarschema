@@ -171,12 +171,15 @@ namespace Geekofio {
     }
   };
 
+  // `in` reaches any descendant, so the gateway states the direct parent in actorIsParent.
   action createSubordinate appliesTo {
     principal: Agent,
     resource: Agent,
     context: {
       withinParentBudget: Bool,
-      aboveApprovalBudget: Bool
+      aboveApprovalBudget: Bool,
+      // The acting agent is the resource's direct parent.
+      actorIsParent?: Bool
     }
   };
 
@@ -185,11 +188,17 @@ namespace Geekofio {
     resource: Agent,
     context: {
       withinParentBudget: Bool,
-      aboveApprovalBudget: Bool
+      aboveApprovalBudget: Bool,
+      // The acting agent is the resource's direct parent.
+      actorIsParent?: Bool
     }
   };
   action retireSubordinate appliesTo {
     principal: Agent,
-    resource: Agent
+    resource: Agent,
+    context: {
+      // The acting agent is the resource's direct parent.
+      actorIsParent?: Bool
+    }
   };
 }

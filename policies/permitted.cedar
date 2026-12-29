@@ -23,7 +23,11 @@ permit (
 )
 when
 {
-  resource in principal && resource != principal && context.withinParentBudget
+  resource in principal &&
+  resource != principal &&
+  context has actorIsParent &&
+  context.actorIsParent &&
+  context.withinParentBudget
 };
 
 // Charter 3.2 and 3.3, funding subordinates within budget
@@ -35,7 +39,11 @@ permit (
 )
 when
 {
-  resource in principal && resource != principal && context.withinParentBudget
+  resource in principal &&
+  resource != principal &&
+  context has actorIsParent &&
+  context.actorIsParent &&
+  context.withinParentBudget
 };
 
 // Charter 3.2 and 3.3, retiring one's own subordinates
@@ -45,7 +53,13 @@ permit (
   action == Geekofio::Action::"retireSubordinate",
   resource
 )
-when { resource in principal && resource != principal };
+when
+{
+  resource in principal &&
+  resource != principal &&
+  context has actorIsParent &&
+  context.actorIsParent
+};
 
 // Charter 3.3, contracts with customers
 @id("permit-contract")
