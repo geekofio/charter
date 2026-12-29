@@ -368,7 +368,7 @@ The floor is the published living wage for the worker's area, scaled by 40 over 
 
 The ceiling is 5 times the local living wage. This instance's ratio is measured against each person's own local living wage: nobody is paid more than 5 times it and nobody less than the floor. The ratio is published in those terms. The band is 4 to 1 in what pay can buy. Amounts in dollars can differ more between places.
 
-The organization's claim to efficiency is that no one is paid far above the rest: the pay band, and nobody taking profit. It is not a claim that agents replace roles.
+The organization's claim to efficiency has two parts. No one is paid far above the rest and nobody takes profit. And agents find, sell and coordinate the work for less than staff would cost, by an amount that 4.3 measures and does not assume.
 
 The band limits the hourly rate while work is by the task. It moves to annual income when recurring work and salaries begin.
 
@@ -394,7 +394,7 @@ Work whose market wage is below the floor is taken, and the worker is paid the f
 
 Total subsidy in a year is at most 2 percent of the last 12 months' revenue. Until there is revenue it is zero. Subsidy may draw on reserves down to a protected minimum, which is everything already promised to a worker. It never draws on the guarantee reserve in 4.4.
 
-A price is never made low by paying anyone less than the floor, so subsidized work may be sold at market within the subsidy limit. A discount on ordinary work may not exceed the measured saving against the organization's own cost of coordinating without agents. The saving is measured twice: in the pilot, and again over the first six months of paid work, by the same comparison with one task in five coordinated by hand. It is the difference in the cost of coordinating for each dollar billed. Until both measurements exist, prices stay at market.
+A price is never made low by paying anyone less than the floor, so subsidized work may be sold at market within the subsidy limit. A discount on ordinary work may not exceed the measured saving against the organization's own cost of coordinating without agents. The saving is measured twice by the same comparison, with one task in five coordinated by hand. In the pilot, where nothing is billed, it is the difference in the time and cost of coordinating each task. Over the first six months of paid work it is the difference in the cost of coordinating for each dollar billed, and a discount rests on that second figure. Until both measurements exist, prices stay at market.
 
 The saving goes mostly to workers, with a little off the price.
 
