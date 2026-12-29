@@ -6,7 +6,7 @@ permit (
   resource
 );
 
-// Charter 3.2 and 3.3, subordinates within both budgets
+// Charter 2.11, 3.2 and 3.3, subordinates of an approved kind within both budgets
 @id("permit-small-subordinate")
 permit (
   principal is Geekofio::Agent,
@@ -20,7 +20,11 @@ when
   context has actorIsParent &&
   context.actorIsParent &&
   context.withinParentBudget &&
-  !context.aboveApprovalBudget
+  !context.aboveApprovalBudget &&
+  context has kindApproved &&
+  context.kindApproved &&
+  context has kindWithinParentKind &&
+  context.kindWithinParentKind
 };
 
 // Charter 3.2 and 3.3, funding subordinates within both budgets

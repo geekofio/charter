@@ -185,6 +185,14 @@ namespace Geekofio {
   };
 
   // `in` reaches any descendant, so the gateway states the direct parent in actorIsParent.
+  // The gateway uses this action when the new agent's kind allows an action its parent's kind
+  // does not. Only a person creates a more capable agent, as a new top-level agent.
+  action createWiderSubordinate in [Forbidden] appliesTo {
+    principal: Agent,
+    resource: Agent
+  };
+
+  // A kind is a name and a list of actions that a person approves once.
   action createSubordinate appliesTo {
     principal: Agent,
     resource: Agent,
@@ -192,7 +200,11 @@ namespace Geekofio {
       withinParentBudget: Bool,
       aboveApprovalBudget: Bool,
       // The acting agent is the resource's direct parent.
-      actorIsParent?: Bool
+      actorIsParent?: Bool,
+      // A person has approved the new agent's kind with the list of actions it has now.
+      kindApproved?: Bool,
+      // Every action the new agent's kind allows is also allowed by its parent's kind.
+      kindWithinParentKind?: Bool
     }
   };
 
