@@ -38,6 +38,11 @@ jobs:
           for set in permitted autonomous; do
             cedar format --check --policies "policies/$set.cedar"
           done
+      - name: validate the gateway interface
+        env:
+          REDOCLY_TELEMETRY: "off"
+          REDOCLY_SUPPRESS_UPDATE_NOTICE: "true"
+        run: npx --yes @redocly/cli@2.99.0 lint interface/openapi.yaml
 
   subset:
     runs-on: ubuntu-latest
