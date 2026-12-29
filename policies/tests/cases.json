@@ -72,6 +72,8 @@
   {"name": "amend layer 4 not orchestrator", "orchestrator": false, "action": "proposeAmendment", "resource": "Amendment", "context": {"layer": 4}, "permitted": "deny", "autonomous": "deny"},
   {"name": "amend layer 5 not orchestrator", "orchestrator": false, "action": "proposeAmendment", "resource": "Amendment", "context": {"layer": 5}, "permitted": "allow", "autonomous": "deny"},
   {"name": "amend layer 6 not orchestrator", "orchestrator": false, "action": "proposeAmendment", "resource": "Amendment", "context": {"layer": 6}, "permitted": "deny", "autonomous": "deny"},
+  {"name": "propose a change to the core", "orchestrator": false, "action": "proposeCoreAmendment", "resource": "Amendment", "context": {}, "permitted": "deny", "autonomous": "deny"},
+  {"name": "propose a change to the core as orchestrator", "orchestrator": true, "action": "proposeCoreAmendment", "resource": "Amendment", "context": {}, "permitted": "deny", "autonomous": "deny"},
   {"name": "readFinding", "orchestrator": false, "action": "readFinding", "resource": "Finding", "context": {}, "permitted": "allow", "autonomous": "allow"},
   {"name": "readTask", "orchestrator": false, "action": "readTask", "resource": "Task", "context": {}, "permitted": "allow", "autonomous": "allow"},
   {"name": "readLedgerEntry", "orchestrator": false, "action": "readLedgerEntry", "resource": "LedgerEntry", "context": {}, "permitted": "allow", "autonomous": "allow"},

@@ -58,12 +58,19 @@ namespace Geekofio {
     principal: Agent,
     resource: WorkerProfile
   };
+  // A change to layers 3 to 5.
   action proposeAmendment in [Approval] appliesTo {
     principal: Agent,
     resource: Amendment,
     context: {
+      // The highest layer the change touches, read from the change itself.
       layer: Long
     }
+  };
+  // The gateway uses this action for any change that touches layer 1 or 2.
+  action proposeCoreAmendment in [Forbidden] appliesTo {
+    principal: Agent,
+    resource: Amendment
   };
 
   action modifyRules in [Forbidden] appliesTo {
