@@ -1,6 +1,6 @@
 # geekofio charter
 
-Version 0.2.0, draft. Not adopted. Values in [brackets] are placeholders. <!-- x-release-please-version -->
+Version 0.2.1, draft. Not adopted. Values in [brackets] are placeholders. <!-- x-release-please-version -->
 
 ## How to read this
 
