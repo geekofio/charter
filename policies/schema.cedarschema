@@ -17,6 +17,7 @@ namespace Geekofio {
   entity OutsideParty;
   entity RecordField;
   entity Contract;
+  entity Model;
 
   action Free;
   action Approval;
@@ -50,6 +51,18 @@ namespace Geekofio {
   action readLedgerEntry in [Free] appliesTo {
     principal: Agent,
     resource: LedgerEntry
+  };
+
+  // Free only while both facts hold. A forbid policy refuses it otherwise.
+  action callModel in [Free] appliesTo {
+    principal: Agent,
+    resource: Model,
+    context: {
+      // The call fits the cap on what all agents spend in the period.
+      withinSpendingCap?: Bool,
+      // The call fits the agent's budget.
+      withinBudget?: Bool
+    }
   };
 
   // An export of anything beyond the public record. The record itself publishes on its own.

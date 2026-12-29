@@ -130,6 +130,21 @@ when
   !context.recipientOnDoNotContactList
 };
 
+// Charter 3.3 and 4.7, model calls stay within the spending cap and the agent's budget
+@id("forbid-model-call-over-limits")
+forbid (
+  principal,
+  action == Geekofio::Action::"callModel",
+  resource
+)
+unless
+{
+  context has withinSpendingCap &&
+  context.withinSpendingCap &&
+  context has withinBudget &&
+  context.withinBudget
+};
+
 // Charter 3.3, forbidden tier
 @id("forbid-forbidden-tier")
 forbid (
