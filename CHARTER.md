@@ -263,9 +263,9 @@ Carries out floor 5, 2.6 and 2.11.
 
 Every action and decision goes into an append-only log. The steward's approvals, funding and stops are entries in it. Routine check-ins are not.
 
-The public record is built automatically, only from fields approved for publication. A human approves each field once before it is added, the steward now and the oversight body after the transition, and the list of fields is public. Removing a field needs no approval. What the organization and its agents did, meaning actions, decisions, refusals and money in and out, is published entry by entry, 7 days after each entry is written, and no person approves each publication. Anything about workers appears only as totals over a period, with a minimum group size of 5. The record contains no individual timelines, no free text, no rankings and no real pay of any individual. Third parties are removed.
+The public record is built automatically from fields, and every field is public unless one of the three exceptions in 2.6 applies to it. A human checks each field once against those exceptions before it is added, the steward now and the oversight body after the transition, and may hold it back for no other reason. The list of fields is public, and a field held back is listed with the exception that applies. What the organization and its agents did, meaning actions, decisions, refusals and money in and out, is published entry by entry, 7 days after each entry is written, and no person approves each publication. Anything about workers appears only as totals for each quarter, with a minimum group size of 5. The record contains no individual timelines, no free text, no rankings and no real pay of any individual. Third parties are removed.
 
-While there are fewer than five workers, the public record shows money in and out only: income, what any founder or funder took, reserves and total spending. It says nothing about workers.
+While there are fewer than five workers, the public record says nothing about workers, not even totals. Its money figures are income, what any founder or funder took, reserves and total spending. What the organization and its agents did is still published entry by entry.
 
 Inside the organization, the oversight body sees individual pay so that it can audit it. Everyone else sees the rules and the spread, lowest, highest, median and ratio, with no names.
 
@@ -402,9 +402,9 @@ The saving goes mostly to workers, with a little off the price.
 
 Carries out 1.4, 2.3 and 2.4.
 
-Each year's surplus is used in this order.
+Subsidy within the limit in 4.3 is a cost of the work and is paid during the year. Surplus is what is left at the end of the year, and it is used in this order.
 
-1. 30 percent goes first, before any subsidy, into a reserve that only a guarantee can use.
+1. 30 percent goes first into a reserve that only a guarantee can use.
 2. Once every obligation to workers is paid and reserves cover what has been promised, 5 percent goes to the next priority in 1.3. This rises to 10 percent once reserves cover 12 months of every promise. Before then nothing goes to the next priority.
 3. The rest is the pool. The pool pays for learning first and then raises the lowest pay.
 
