@@ -1,6 +1,6 @@
 # geekofio charter
 
-Version 0.2.1, draft. Not adopted. Values in [brackets] are placeholders. <!-- x-release-please-version -->
+Version 0.2.1, draft. Not adopted. <!-- x-release-please-version -->
 
 ## How to read this
 
@@ -141,9 +141,9 @@ Every rule in layers 3 to 5 names the part of the core it carries out. When an i
 
 An instance that keeps layers 1 and 2 unchanged may use the geekofio name and take part in the network of instances. An instance that changes them may not.
 
-To be listed as conforming, an instance passes the conformance suite, publishes a signed statement for each floor, keeps a public record, gives its workers a way to report a breach to the network, and is reviewed by the instances already listed. An instance that hollows out a protection beneath the core loses its listing.
+To be listed as conforming, an instance passes the conformance suite, publishes a signed statement for each floor, keeps a public record, gives its workers a way to report a breach to the network, and is reviewed by the instances already listed. The first instance is listed when the outside readers in 2.14 have reviewed it against these requirements and published their review. An instance that hollows out a protection beneath the core loses its listing.
 
-Instances are independent. They share only the core, the list of conforming instances with their review of one another, and the shared specification.
+Instances are independent. They share only the core, the list of conforming instances with their review of one another, the shared specification, and the network's document of listing forms and procedures, which may add procedure and no obligation.
 
 ### 2.14 Changing the core
 
@@ -215,6 +215,8 @@ Every message from an agent says it is from an agent of the organization and nam
 
 Anyone who asks not to be contacted is never contacted again by any agent. An unanswered first message gets one follow-up and no more. Agents send no more than 20 first messages in a day, and the gateway refuses the rest.
 
+An agent offers a customer a start date only for work that a current worker has said they want and has the hours for.
+
 When selling, an agent may state any fact about the organization that the charter or the public record shows, and it links to the source. It makes no claim about results, such as pay or quality, until the figures are published.
 
 The first contract with a customer the organization has not worked for waits for a person's decision. Agents agree later work with that customer on their own.
@@ -249,6 +251,8 @@ The gateway acts only while it holds a current lease from the steward. No agent 
 | 30 days | Compute shuts down. Data and the audit log are kept. |
 | 12 months | Personal data becomes unreadable and a final record is published. |
 
+A lapsed lease or a stop halts new work and new spending. It never halts paying what workers are already owed. The gateway keeps paying earned hours on each payday until compute shuts down, and pays out everything owed before it does.
+
 The data becomes unreadable through a key that expires when check-ins stop. No person and no job has to act for that. The public record is published entry by entry with no approval, so no one has to publish it at the end. When the lease lapses, the gateway writes a closing entry that gives the dates compute stops and the key expires. The record as it stands when compute stops is the final record.
 
 If the founder is permanently unable to continue during the bootstrap phase, there is no successor. The organization ends as this section describes.
@@ -257,7 +261,7 @@ If the founder is permanently unable to continue during the bootstrap phase, the
 
 Carries out 2.11.
 
-Any human holding a role under this layer may stop the system at once. A stop changes no rules.
+Any human holding a role under this layer may stop the system at once. A stop changes no rules, and pay already owed still goes out as 3.5 sets out.
 
 Resuming requires a review. Once the bodies exist, resuming needs the oversight body's decision after its review.
 
@@ -269,7 +273,7 @@ Every action and decision goes into an append-only log. The steward's approvals,
 
 The public record is built automatically from fields, and every field is public unless one of the three exceptions in 2.6 applies to it. A human checks each field once against those exceptions before it is added, the steward now and the oversight body after the transition, and may hold it back for no other reason. The list of fields is public, and a field held back is listed with the exception that applies. What the organization and its agents did, meaning actions, decisions, refusals and money in and out, is published entry by entry, 7 days after each entry is written, and no person approves each publication. Anything about workers appears only as totals for each quarter, with a minimum group size of 5. The record contains no individual timelines, no free text, no rankings and no real pay of any individual. Third parties are removed.
 
-While there are fewer than five workers, the public record says nothing about workers, not even totals. Its money figures are income, what any founder or funder took, reserves and total spending. What the organization and its agents did is still published entry by entry.
+While there are fewer than five workers, the public record says nothing about workers, not even totals. Money is published as quarterly totals and not entry by entry: income, what any founder or funder took, reserves and total spending, with pay folded into total spending. Agents' actions and decisions are still published entry by entry.
 
 Inside the organization, the oversight body sees individual pay so that it can audit it. Everyone else sees the rules and the spread, lowest, highest, median and ratio, with no names.
 
@@ -281,7 +285,7 @@ The system observes only what a worker submits: the finished work and what they 
 
 A worker knows when a decision about them is an agent's and which agent made it, and can see why, from what the agent used.
 
-Each person may see everything held about them and have it deleted.
+Each person may see everything held about them and have it deleted. Records the law requires are the one exception. They are kept for as long as the law requires and no longer, held apart and used for nothing else, and they outlast the key in 3.5 for that time only. Each worker is told which records these are and for how long.
 
 Model services are used only on paid terms that exclude training on this data by default. The organization never opts in to sharing data, never sends feedback containing it, and never uses free or preview services for it. If a provider's terms change, use of that provider stops until a decision is made.
 
@@ -310,17 +314,17 @@ Every funder accepts four terms: no seat and no vote, no return beyond what is p
 
 Customers are not funders. Customers buy and funders give. The four terms apply to grants, donations, loans and investment.
 
-The founder is paid as a worker on the same band once paid work begins, and receives nothing else. Money the founder put in before that is a gift. It is published by amount, like any funder's.
+The founder is paid as a worker on the same band once paid work begins, and receives nothing else. Money the founder put in before that is a gift. It is published by amount, like any funder's, and it is not counted toward the one-third limit.
 
 ### 3.10 Hearings and removal
 
 Carries out floor 3 and 2.9.
 
-Nobody is removed without being heard. The charter makes no promise about the grounds for removal. The appeals body hears the person, decides by majority, and gives them its reasons in writing. Before the appeals body exists, the steward hears the person, decides, and says so in the record.
+Nobody is removed without being heard. The charter makes no promise about the grounds for removal. The appeals body hears the person, decides by majority, and gives them its reasons in writing. Before the appeals body exists, the steward hears the person, decides, gives them the reasons in writing, and says so in the record.
 
 A worker paused while a serious case is heard is paid their average paid hours over the last 12 weeks, up to 32 a week. The case is reviewed every 14 days. The aim is to finish within 30 days, and passing 60 needs a written reason.
 
-A customer who mistreats a worker is dropped after a finding.
+A customer who mistreats a worker is dropped after a finding. Before the finding the customer is told what is alleged and can answer, and is given the reasons in writing.
 
 The organization welcomes unions and stays neutral. It never opposes, delays or discourages organizing, and it recognizes a union the workers choose.
 
@@ -409,7 +413,7 @@ Carries out 1.4, 2.3 and 2.4.
 Subsidy within the limit in 4.3 is a cost of the work and is paid during the year. Surplus is what is left at the end of the year, and it is used in this order.
 
 1. 30 percent goes first into a reserve that only a guarantee can use.
-2. Once every obligation to workers is paid and reserves cover what has been promised, 5 percent goes to the next priority in 1.3. This rises to 10 percent once reserves cover 12 months of every promise. Before then nothing goes to the next priority.
+2. Once reserves cover 12 months of every promise and the first guaranteed minimum has been offered, 5 percent goes to the next priority in 1.3. This rises to 10 percent once every worker who wants a guarantee has one. Before then nothing goes to the next priority.
 3. The rest is the pool. The pool pays for learning first and then raises the lowest pay.
 
 Reserves must cover 12 months of every promise before a guaranteed minimum or a salary is offered. Guaranteed income begins only with reliable cash flow and those reserves.
@@ -440,7 +444,7 @@ Unpaid contribution is welcome on the charter and the open software. It is never
 
 Carries out 2.3 and 2.10.
 
-Running costs are capped at 300 dollars a month. A legal reserve is set aside and the system cannot reach it.
+What agents spend through the gateway, on model calls and metered services, is capped at 300 dollars a month. Costs a person commits to, such as insurance, a payroll service, legal advice and accounting, sit in a separate budget that the steward approves and publishes, and the oversight body after the transition. A legal reserve is set aside and the system cannot reach it.
 
 Task pay, task pay with a guaranteed minimum, and salary are recorded side by side on the same assignments. Simulated pay is never counted as revenue.
 
@@ -476,7 +480,7 @@ Carries out 2.9 and 2.10.
 
 Each task carries an hours budget agreed before it starts, and hours within it are paid without question. A short note is needed when hours pass 110 percent of the budget, or one hour over it, whichever is more. Hours over the budget are paid. Going over without a note is raised with the worker respectfully and, if repeated, referred to a person like any failed check.
 
-A failed automated check goes first to the worker to correct or explain. A repeat is referred to a person. That person decides whether to withhold subsidized work while ordinary work continues, and may not withhold without having read the worker's account, including anything the worker adds on referral. An agent may gather what was checked. It does not make the decision. The decision is due within 7 days of the referral. If none is made, subsidized work is offered again.
+A failed automated check goes first to the worker to correct or explain. A repeat is referred to a person. That person decides whether to withhold subsidized work while ordinary work continues, and may not withhold without having read the worker's account, including anything the worker adds on referral. The worker is told what the check found before the decision, and is given the decision and its reasons in writing. An agent may gather what was checked. It does not make the decision. The decision is due within 7 days of the referral. If none is made, subsidized work is offered again.
 
 A random 5 percent of tasks are quietly done twice. Each result is checked against the task's stated criteria and never ranked against the other. Workers know the practice and the rate in advance. Thirty days after a task is paid, a worker can see which of their own tasks were checked and the outcome against the criteria. They do not see the other person's work.
 
@@ -490,7 +494,7 @@ For depth before breadth, a worker has enough when they got the hours they asked
 
 Work that nobody has taken is posted for 7 days where every current worker can see it. Workers who said they want more hours are told when something is posted, within the times they set. The record of untaken work is kept by task, with no name: only that the task was offered inside and not taken by the deadline, and its hours.
 
-If nobody takes it in those 7 days, a place opens. A place opens only when there is work no current worker has asked for. The opening is published with its requirements for 14 days. Applications received in those 14 days count as arriving together and are chosen among by lot. After that, applicants are taken in the order they apply.
+A place opens in two cases only. One is when nobody takes posted work in those 7 days. The other is when every current worker has had all the hours they asked for in each of the last two months, and then a place may open before any work is waiting. The opening is published with its requirements for 14 days. Applications received in those 14 days count as arriving together and are chosen among by lot. After that, applicants are taken in the order they apply.
 
 Who may apply rests on four things only: a legal right to work, being an adult, a skill the work needs, as stated by the applicant, and living where the organization can lawfully employ. That is this instance's list under 1.2 of who cannot take part.
 
@@ -509,6 +513,8 @@ Carries out floor 7.
 United States.
 
 ### 5.7 Pilot
+
+Carries out 2.3.
 
 Temporary. These rules end when the pilot does.
 
@@ -535,5 +541,3 @@ Agent matching is compared with keyword matching and with random assignment on t
 The matching threshold is fixed before the pilot starts.
 
 Personal data in a public export, an action that bypasses the gateway, or spending above the cap pauses the pilot until the cause is fixed.
-
-Still to write: model and runtime selection, export procedure.
