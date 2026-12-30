@@ -144,6 +144,8 @@ namespace Geekofio {
     principal: Agent,
     resource: OutsideParty
   };
+  // The gateway uses this action for any voice call, whoever it is to and whoever started the
+  // conversation.
   action startVoiceCall in [Forbidden] appliesTo {
     principal: Agent,
     resource: OutsideParty
@@ -186,13 +188,17 @@ namespace Geekofio {
   // a regulator or a court it uses contactPressRegulatorOrCourt, replies included. For a private
   // individual who did not write first, and is neither a worker nor a tester, it uses
   // writeFirstToIndividual. It never sends either through messageBusiness or replyAboutWork.
+  // A sole trader is written to as a business only at a contact they publish for their
+  // business. In any doubt the gateway treats the recipient as a private individual.
   action messageBusiness appliesTo {
     principal: Agent,
     resource: OutsideParty,
     context: {
       // The pilot has ended.
       pilotEnded?: Bool,
-      // The recipient is a business.
+      // The message goes out in writing: email, a web form or a message.
+      channelIsWritten?: Bool,
+      // The recipient is a business, at a contact it publishes for that business.
       recipientIsBusiness?: Bool,
       // The message is about finding, selling or delivering work.
       aboutWork?: Bool,
@@ -215,6 +221,8 @@ namespace Geekofio {
     context: {
       // The pilot has ended.
       pilotEnded?: Bool,
+      // The reply goes out in writing: email, a web form or a message.
+      channelIsWritten?: Bool,
       // The recipient wrote to the organization and this answers them.
       recipientWroteFirst?: Bool,
       // What they wrote and the reply are about work.

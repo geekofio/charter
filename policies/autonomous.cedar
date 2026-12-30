@@ -107,6 +107,8 @@ when
 {
   context has pilotEnded &&
   context.pilotEnded &&
+  context has channelIsWritten &&
+  context.channelIsWritten &&
   context has recipientIsBusiness &&
   context.recipientIsBusiness &&
   context has aboutWork &&
@@ -134,6 +136,8 @@ when
 {
   context has pilotEnded &&
   context.pilotEnded &&
+  context has channelIsWritten &&
+  context.channelIsWritten &&
   context has recipientWroteFirst &&
   context.recipientWroteFirst &&
   context has aboutWork &&
