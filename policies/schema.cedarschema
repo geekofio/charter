@@ -258,6 +258,7 @@ namespace Geekofio {
   // A kind is a name and a list of actions that a person approves once.
   type SubordinateFacts = {
     withinParentBudget: Bool,
+    // The subordinate's monthly budget, once this is added, is more than 25 dollars.
     aboveApprovalBudget: Bool,
     // The acting agent is the resource's direct parent.
     actorIsParent?: Bool,
