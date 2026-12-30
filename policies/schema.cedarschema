@@ -158,6 +158,8 @@ namespace Geekofio {
     principal: Agent,
     resource: Contract,
     context: {
+      // The pilot has ended.
+      pilotEnded?: Bool,
       // The organization has not worked for this customer before.
       firstContractWithCustomer?: Bool
     }
@@ -173,6 +175,8 @@ namespace Geekofio {
     principal: Agent,
     resource: Payment,
     context: {
+      // The pilot has ended.
+      pilotEnded?: Bool,
       // The payment fits the agent's budget.
       withinBudget?: Bool,
       // The payment fits the cap on what all agents spend in the period.

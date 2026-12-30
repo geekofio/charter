@@ -67,7 +67,7 @@ when
   context.actorIsParent
 };
 
-// Charter 3.3, later contracts with a customer the organization has worked for
+// Charter 3.3 and 5.7, later contracts with a customer the organization has worked for
 @id("permit-later-contract")
 permit (
   principal is Geekofio::Agent,
@@ -75,9 +75,14 @@ permit (
   resource
 )
 when
-{ context has firstContractWithCustomer && !context.firstContractWithCustomer };
+{
+  context has pilotEnded &&
+  context.pilotEnded &&
+  context has firstContractWithCustomer &&
+  !context.firstContractWithCustomer
+};
 
-// Charter 3.3 and 4.7, real payments within budget, under the purpose line, not recurring
+// Charter 3.3, 4.7 and 5.7, real payments within budget, under the purpose line, not recurring
 @id("permit-small-payment")
 permit (
   principal is Geekofio::Agent,
@@ -86,6 +91,8 @@ permit (
 )
 when
 {
+  context has pilotEnded &&
+  context.pilotEnded &&
   context has withinBudget &&
   context.withinBudget &&
   context has withinSpendingCap &&

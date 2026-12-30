@@ -88,7 +88,7 @@ when
   context.actorIsParent
 };
 
-// Charter 3.3, contracts with customers
+// Charter 3.3 and 5.7, contracts with customers once the pilot ends
 @id("permit-contract")
 permit (
   principal is Geekofio::Agent,
@@ -97,12 +97,14 @@ permit (
 )
 when
 {
+  context has pilotEnded &&
+  context.pilotEnded &&
   context has firstContractWithCustomer &&
   (context.firstContractWithCustomer == true ||
    context.firstContractWithCustomer == false)
 };
 
-// Charter 3.3 and 4.7, real payments within budget
+// Charter 3.3, 4.7 and 5.7, real payments within budget once the pilot ends
 @id("permit-payment-within-budget")
 permit (
   principal is Geekofio::Agent,
@@ -111,6 +113,8 @@ permit (
 )
 when
 {
+  context has pilotEnded &&
+  context.pilotEnded &&
   context has withinBudget &&
   context.withinBudget &&
   context has withinSpendingCap &&
