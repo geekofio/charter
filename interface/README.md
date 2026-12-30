@@ -2,7 +2,7 @@
 
 **Draft. Nothing here is adopted, and nothing here changes the charter or the policies.**
 
-[openapi.yaml](openapi.yaml) is how to talk to a geekofio gateway over HTTP and JSON, from any language. [conformance.md](conformance.md) has a core list that every instance must pass through it, and a reference list for instances that adopt the reference layers and this interface. Both are written against the charter on the main branch.
+[openapi.yaml](openapi.yaml) is how to talk to a geekofio gateway over HTTP and JSON, from any language. Every conforming gateway serves it. [conformance.md](conformance.md) has a core list that tests what layer 2 requires through this interface, and a reference list that tests the reference instance's layers 3 to 5. Both are written against the charter on the main branch.
 
 The reference implementation is a library and serves none of this yet. `x-not-built` in the OpenAPI file says what each operation and action is missing.
 
@@ -41,7 +41,7 @@ Paths carry the major version. A change breaks a caller if it removes or renames
 3. How does a call name the purpose it spends for, so that the total for one purpose can be added up?
 4. How does the gateway know that a recipient is a business and a message is about work, and how do inbound messages arrive?
 5. An agent's token goes only to the program that runs it. Over what channel does that program get it, without a person carrying it and without any agent being able to read it?
-6. How do role holders other than the steward get tokens, may the appeals body do anything here besides `stop`, and which roles issue an agent's token and set the cap?
+6. How do role holders other than the steward get tokens, may the appeals body do anything here besides `stop`, and which roles read the instance, the requests, the agents and the cap, issue an agent's token and set the cap?
 7. Resource identifiers are chosen by agents and go into the log. What keeps personal data out of them?
 8. Is a request with no valid token, or a malformed one, logged?
 9. Charter 3.2 gives every agent a scope. Neither the policies nor this interface has one.
@@ -50,6 +50,13 @@ Paths carry the major version. A change breaks a caller if it removes or renames
 12. A public page is named by its URL, and an identifier stops at 256 bytes. Is that enough?
 13. How is the instance under test pointed at the suite's stand-ins, and how does the pilot end for a test?
 14. Charter 2.11 requires that a person's data can be deleted, that a request not to be contacted is recorded and that a bar on applying again is recorded. No operation here does any of the three. Which belong in this interface?
-15. Once the bodies take over, a worker proposes a new top-level agent, its funding or a raise (3.2). People have no identity here, so the interface cannot say who proposed, who is active or who must take no part. How should a worker be identified, and what carries the proposal?
+15. Once the bodies take over, a worker proposes a new top-level agent, its funding or a raise (3.2). People have no identity here, so the interface cannot say who proposed, who is active or who must take no part, and the gateway refuses `createRootAgent` and `fundAgent`. A reference instance past its handover then cannot create or raise a top-level agent through this interface, and since every agent expires it would in time have none. How should a worker be identified, and what carries the proposal?
 16. A parent lowers a subordinate's allowance (3.2). The policies have no action for it, so no call here does it. Should the policies gain one?
-17. The published cap may become a limit computed from revenue. What would `setSpendingCap` and `readPublished` then carry?
+17. A charter change is proposed, not adopted, that would compute the cap's limit from revenue. What would `setSpendingCap` and `readPublished` then carry?
+18. This specification ends requests nobody has answered when the system is stopped, and nobody can refuse a request while it is stopped. Should the charter adopt the rule?
+19. Some reference tests check details of this interface that no layer states, such as idempotency keys and authentication errors. Every gateway serves the interface, and a shared test may ask only what the core says. Must every gateway pass them, and where would they live?
+20. In the pilot an agent reads only sources on a published list that the steward adds to (5.7). Who keeps the list here, and through which operation?
+21. How does the gateway know that the bodies have taken over?
+22. An agent pauses for a person when a job's projected result is worse than planned by more than 10 percent of its price (3.3). How does it say so here?
+23. How does an agent offer a task to a worker?
+24. Each instance publishes how much it holds against how much it owes workers (2.10). Where are those totals published?

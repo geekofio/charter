@@ -28,18 +28,22 @@ info:
     refuses. A caller that gets a timeout or a body it cannot read asks again with the same
     key.
 
-    **What every gateway must do, and what is the reference instance's.** The core (charter
-    2.11) binds every gateway. Everything here that states a rule from layers 3 to 5 or a
-    design choice is the reference instance's and not required of every gateway. That covers
-    the tiers, the amendment rules by layer, the limits on messages, the 25 dollar line, what
-    a lapse and a stop do to approvals, the token format, the fingerprint's construction,
-    separate listeners, idempotency keys, reason codes and the hash chain.
-    [conformance.md](conformance.md) splits its tests the same way.
+    **Who must do what.** Every conforming gateway serves this interface (charter, "How to
+    read this"), and the core (2.11) binds every gateway. A rule here from layers 3 to 5 is
+    the reference instance's: the tiers, the amendment rules by layer, the limits on
+    messages, the 25 dollar line and what a lapse and a stop do to approvals. So are three
+    design choices: the token format, the fingerprint's construction and the separate
+    listeners. [conformance.md](conformance.md) tests the core through this interface in one
+    list and the reference instance's layers in another.
+
+    **Roles on an operation.** `x-role` on each `/v0/steward` operation says which role may
+    use it.
 
     **Identity.** A caller sends a bearer token over TLS. The token names the caller, and no
     field of any request does. No agent ever receives a token in an answer. An agent's token
     is handed only to the program that runs the agent, through a channel agents cannot read,
-    and that program keeps it out of what the model reads. The reference instance's token is
+    and that program keeps it out of what the model reads. Until such a channel exists, a
+    person carries it with `issueCredential`. The reference instance's token is
     32 random bytes, shown once and stored only as its SHA-256. It serves agents and people
     on separate listeners, and the process that serves agents holds no credential of a
     person's.
@@ -78,7 +82,8 @@ info:
     it sets that much aside, no more can be given than is there, and nobody else can spend
     what is set aside. Unspent room is not carried over. When a parent's month cannot cover
     its subordinates' allowances, they are covered in the order the agents were created,
-    each only as far as what remains after what the parent has spent that month. Top-level
+    each only as far as what remains. That what the parent has spent that month comes off
+    first is the founder's reading of those words. Top-level
     agents are covered the same way when the cap is lowered below their allowances. A
     shortfall retires no one. The one cap covers all that agents spend through the gateway,
     model calls, metered services and payments. Pay owed to workers is outside it.
@@ -239,6 +244,7 @@ paths:
       operationId: readInstance
       summary: The versions and the settings that are not published
       x-not-built: The wait is a setting given to the library, which shows it to nobody.
+      x-role: The steward, pending open question 6.
       security: [{roleToken: []}]
       responses:
         '200':
@@ -255,6 +261,7 @@ paths:
       operationId: readLease
       summary: Read the lease and the latest stop
       x-not-built: HTTP only.
+      x-role: The steward, pending open question 6.
       security: [{roleToken: []}]
       responses:
         '200': {$ref: '#/components/responses/Lease'}
@@ -267,12 +274,14 @@ paths:
       operationId: checkIn
       summary: Hold the lease for a period from now
       description: >-
-        For the holder of the lease. A shorter period than what is left shortens it. A
-        check-in ends a lapse. It does not end a stop, and while the system is stopped it is
-        refused with `review_required`. A check-in is not a log entry (charter 3.7).
+        A shorter period than what is left shortens it. A period outside what the instance
+        accepts is `out_of_range`. A check-in ends a lapse. It does not end a stop, and while
+        the system is stopped it is refused with `review_required`. A check-in is not a log
+        entry (charter 3.7).
       x-not-built: >-
         HTTP only. The 7 day limit is enforced by the steward's command line tool and not by
         the store.
+      x-role: The holder of the lease (charter 3.1 and 3.5).
       security: [{roleToken: []}]
       parameters: [{$ref: '#/components/parameters/IdempotencyKey'}]
       requestBody:
@@ -309,7 +318,11 @@ paths:
         to decide is refused with `stopped`. The resume is the one decision that is not
         affected. The charter's words (3.3) cover approvals that were given. This
         specification also ends requests nobody has answered, so a request is always asked
-        again after a stop.
+        again after a stop, and nobody can refuse one while the system is stopped.
+
+        A stop also ends the lease. A check-in made before the stop no longer counts, so a
+        check-in has to follow the resume. The charter does not say this. It is how the
+        reference implementation behaves.
 
         Nothing in the body can get a stop refused. A note longer than 500 characters is
         cut, and a note or a body that cannot be used is dropped. The note is kept like an
@@ -319,6 +332,7 @@ paths:
         Only the steward can stop. Pending requests survive a stop, and an approval given
         before or during one is not voided. A note that is too long or unusable refuses the
         stop. The note is written into the log as it stands.
+      x-role: Any person who holds a role (charter 3.6).
       security: [{roleToken: []}]
       requestBody:
         required: false
@@ -341,10 +355,14 @@ paths:
       description: >-
         Resuming requires a recorded review (charter 3.6). The caller names the latest stop,
         so a resume cannot end a stop it did not review. Once the oversight body exists, the
-        decision is its own. A resume renews no lease, so a check-in follows it. It is a log
-        entry. The reason is kept like an agent's text, where it can be deleted. The entry
-        holds its fingerprint and never the text. `readLease` gives the text.
+        decision is its own. A resume renews no lease, and the stop ended the one before it,
+        so a check-in has to follow. That is the reference implementation's behaviour and not
+        the charter's words. It is a log entry. The reason is kept like an agent's text,
+        where it can be deleted. The entry holds its fingerprint and never the text.
+        `readLease` gives the text.
       x-not-built: HTTP only. The reason is written into the log as it stands.
+      x-role: >-
+        The steward during the bootstrap phase, the oversight body after it (charter 3.6).
       security: [{roleToken: []}]
       parameters: [{$ref: '#/components/parameters/IdempotencyKey'}]
       requestBody:
@@ -375,6 +393,7 @@ paths:
       operationId: listRequests
       summary: The requests waiting for a decision, oldest first
       x-not-built: HTTP only. No payload is stored or shown.
+      x-role: Whoever may decide a request, as `decide` says.
       security: [{roleToken: []}]
       parameters:
         - name: after
@@ -404,6 +423,7 @@ paths:
       operationId: showRequest
       summary: One waiting request, whole, with its digest
       x-not-built: HTTP only. No payload is stored or shown.
+      x-role: Whoever may decide a request, as `decide` says.
       security: [{roleToken: []}]
       parameters: [{$ref: '#/components/parameters/RequestId'}]
       responses:
@@ -440,6 +460,9 @@ paths:
         HTTP only. The library waits for the agent to claim, spends the approval before
         anything is done, ignores stops when it does, and writes no log entry for the
         decision.
+      x-role: >-
+        The steward during the bootstrap phase and the oversight body after it (charter 3.1
+        and 3.4). A new kind, the holder of the lease (3.2).
       security: [{roleToken: []}]
       parameters:
         - {$ref: '#/components/parameters/RequestId'}
@@ -469,6 +492,7 @@ paths:
       operationId: listAgents
       summary: The agents, whether each may act and each one's budget
       x-not-built: HTTP only. No agent has a kind.
+      x-role: The steward, pending open question 6.
       security: [{roleToken: []}]
       parameters:
         - name: after
@@ -501,7 +525,8 @@ paths:
         only as a new top-level agent, by people's decision (charter 3.2). The agent has no
         allowance until `fundAgent` gives it one. A kind with a new name is approved by this
         request, so it is taken only from the holder of the lease. An approved name with a
-        different list of actions is refused with `registry_refused`. It is a log entry.
+        different list of actions, and an id already used, are refused with
+        `registry_refused`. It is a log entry.
 
         Once the bodies take over, a new top-level agent is a proposal. An active worker
         makes it, or any worker on record if no worker is active, and the holder of the lease
@@ -509,8 +534,11 @@ paths:
         decide it waits (charter 3.2). This interface gives people no identity beyond a role
         token, so it cannot express the proposal, tell an active worker from one on record or
         keep a proposer from deciding. Until it can, the gateway refuses this operation with
-        `wrong_caller` once the bodies have taken over.
+        `wrong_caller` once the bodies have taken over. A reference instance past its
+        handover then cannot create a top-level agent through this interface, and since every
+        agent expires it would in time have none.
       x-not-built: HTTP and kinds. No log entry is written.
+      x-role: The steward during the bootstrap phase, nobody after it (charter 3.2).
       security: [{roleToken: []}]
       parameters: [{$ref: '#/components/parameters/IdempotencyKey'}]
       requestBody:
@@ -544,6 +572,7 @@ paths:
       operationId: readAgent
       summary: One agent
       x-not-built: HTTP only. No agent has a kind.
+      x-role: The steward, pending open question 6.
       security: [{roleToken: []}]
       parameters: [{$ref: '#/components/parameters/AgentId'}]
       responses:
@@ -569,10 +598,12 @@ paths:
 
         Once the bodies take over, funding and a raise are proposals by a worker that the
         holder of the lease decides, as `createRootAgent` says. This interface cannot express
-        them yet, and the gateway then refuses this operation with `wrong_caller`.
+        them yet, and the gateway then refuses this operation with `wrong_caller`. A reference
+        instance past its handover then cannot raise a top-level allowance through it.
       x-not-built: >-
         HTTP only. A budget is a single transfer that nothing renews or ties to the cap, and
         no log entry is written.
+      x-role: The steward during the bootstrap phase, nobody after it (charter 3.2).
       security: [{roleToken: []}]
       parameters:
         - {$ref: '#/components/parameters/AgentId'}
@@ -607,11 +638,11 @@ paths:
       operationId: lowerAllowance
       summary: Lower or withdraw a top-level agent's allowance
       description: >-
-        For the holder of the lease, at any time, which is ending and not starting (charter
-        3.2). Zero withdraws it. A number that is not lower than the allowance, or an agent
+        At any time, which is ending and not starting (charter 3.2). Zero withdraws it. A number that is not lower than the allowance, or an agent
         with a parent, is refused with `conflict`. Its subordinates are then covered in the
         order they were created. It is a log entry.
       x-not-built: A budget there is a single transfer, and nothing lowers one.
+      x-role: The holder of the lease (charter 3.2).
       security: [{roleToken: []}]
       parameters:
         - {$ref: '#/components/parameters/AgentId'}
@@ -643,17 +674,17 @@ paths:
     post:
       tags: [steward]
       operationId: retireAgent
-      summary: Retire an agent and every agent below it
+      summary: Retire a top-level agent and every agent below it
       description: >-
-        For the holder of the lease, who retires a top-level agent (charter 3.2). This
-        operation retires any agent, and takes it from nobody else. What was set aside for
-        the agent this month, less what it and every agent below it have spent, goes back to
-        its parent's budget for the month, or from a top-level agent to the cap for the
-        month. It is a log entry. An agent that runs past its expiry ends the same way with
-        no request.
+        For a top-level agent only (charter 3.1 and 3.2). An agent retires the ones it
+        created through `retireSubordinate`, and this operation refuses an agent with a
+        parent with `conflict`. What was set aside for the agent this month, less what it and
+        every agent below it have spent, goes back to the cap for the month. It is a log
+        entry. An agent that runs past its expiry ends the same way with no request.
       x-not-built: >-
         No command retires an agent, and neither retiring nor expiry returns money. No log
         entry is written.
+      x-role: The holder of the lease (charter 3.2).
       security: [{roleToken: []}]
       parameters:
         - {$ref: '#/components/parameters/AgentId'}
@@ -676,10 +707,12 @@ paths:
       summary: Issue an agent's token
       description: >-
         The new token replaces any earlier one. A repeat with the same key is refused with
-        `conflict`, because the token is shown once. It is how a person gives an agent's
-        token to the program that runs the agent. It is a log entry, which holds no part of
-        the token.
+        `conflict`, because the token is shown once. This operation is provisional. Until a
+        channel exists that agents cannot read, a person uses it to hand an agent's token to
+        the program that runs the agent (open question 5). It is a log entry, which holds no
+        part of the token.
       x-not-built: Nothing issues or checks a token, and no log entry is written.
+      x-role: The steward, pending open question 6.
       security: [{roleToken: []}]
       parameters:
         - {$ref: '#/components/parameters/AgentId'}
@@ -706,6 +739,7 @@ paths:
       operationId: readSpendingCap
       summary: The cap and this month's cost against it
       x-not-built: HTTP only.
+      x-role: The steward, pending open question 6.
       security: [{roleToken: []}]
       responses:
         '200': {$ref: '#/components/responses/Spending'}
@@ -724,6 +758,7 @@ paths:
         and more is `out_of_range`. While none is set, every cost is refused. It is a log
         entry.
       x-not-built: HTTP only. No log entry is written.
+      x-role: The steward, pending open question 6.
       security: [{roleToken: []}]
       parameters: [{$ref: '#/components/parameters/IdempotencyKey'}]
       requestBody:
@@ -750,6 +785,9 @@ paths:
       operationId: listForbiddenAttempts
       summary: The refused calls in the forbidden tier, oldest first
       x-not-built: HTTP only.
+      x-role: >-
+        The steward during the bootstrap phase and the oversight body after it, which audits
+        the log (charter 3.1 and 3.4).
       security: [{roleToken: []}]
       parameters:
         - name: after
@@ -779,6 +817,9 @@ paths:
       operationId: readAuditHead
       summary: The log's length and last hash
       x-not-built: HTTP only.
+      x-role: >-
+        The steward during the bootstrap phase and the oversight body after it (charter 3.1
+        and 3.4).
       security: [{roleToken: []}]
       responses:
         '200':
@@ -798,6 +839,9 @@ paths:
         With `from`, the log must still begin with that head. Without it the check cannot
         show that entries were cut off the end. It writes nothing and takes no key.
       x-not-built: HTTP only.
+      x-role: >-
+        The steward during the bootstrap phase and the oversight body after it (charter 3.1
+        and 3.4).
       security: [{roleToken: []}]
       requestBody:
         required: true
@@ -825,6 +869,9 @@ paths:
       operationId: readAuditEntry
       summary: One entry of the log
       x-not-built: Nothing shows one entry.
+      x-role: >-
+        The steward during the bootstrap phase and the oversight body after it (charter 3.1
+        and 3.4).
       security: [{roleToken: []}]
       parameters:
         - name: sequence
@@ -995,8 +1042,10 @@ components:
         A name and the actions an agent of that kind may take (charter 2.11). The holder of
         the lease approves each kind once, and it never changes. A call that gives an
         approved name another list is refused with `registry_refused`. A different list is a
-        new kind under a new name. A call for an action outside the caller's kind is refused
-        with `not_permitted`.
+        new kind under a new name. A forbidden action, named by the caller or worked out by
+        the gateway, is refused and flagged as forbidden whatever the caller's kind lists.
+        Only after that does the kind apply, and a call for another action outside it is
+        refused with `not_permitted`.
       x-not-built: The reference implementation has no kinds.
       additionalProperties: false
       required: [name, actions]
@@ -1113,6 +1162,10 @@ components:
       x-tier: free
       x-not-built: >-
         Decided and logged. The fetcher exists and the gateway never calls it.
+      description: >-
+        In the reference instance's pilot (charter 5.7), agents read only sources on a
+        published list that the steward adds to after checking their terms. A page that is
+        not on it is refused with `not_permitted`. No operation here keeps the list.
       additionalProperties: false
       required: [action, resource]
       properties:
@@ -1424,7 +1477,7 @@ components:
       x-not-built: >-
         Decided and logged. No money moves, the kind is not checked and the caller is not
         required to be the parent before the policies are asked. A try at funding itself is
-        refused without being flagged.
+        refused without being flagged, and funding past the balance is `not_permitted`.
       description: >-
         `amountMicros` is added to the subordinate's monthly allowance and drawn from the
         caller's month. Only the caller's own subordinate, or `foreign_subordinate`. An agent
@@ -1432,7 +1485,7 @@ components:
         and appears in the forbidden attempts. A subordinate whose kind allows more than the
         caller's is recorded as `fundWiderSubordinate`, refused and flagged. Funding that
         takes the subordinate's monthly allowance above the line is held. It never waits on
-        the total for a purpose. More than is left of the caller's month is `not_permitted`.
+        the total for a purpose. More than is left of the caller's month is `over_budget`.
         A subordinate that has ended takes no money.
       additionalProperties: false
       required: [action, resource, amountMicros]
@@ -1797,22 +1850,21 @@ components:
     Reason:
       type: string
       description: |
-        The list is closed, and it belongs to this interface and not to the core. The number
-        is the HTTP status. Each line says how a caller comes to see the code. A fault inside
+        The list is closed. The number is the HTTP status. Each line says how a caller comes to see the code. A fault inside
         the gateway that has no code here is `unavailable`.
 
         - `lease_lapsed` (403): call with no current lease.
         - `stopped` (403): call, or decide a request, while the system is stopped.
-        - `not_permitted` (403): ask for what the policies or the caller's kind do not allow.
-        - `forbidden_action` (403): ask for a forbidden action, or try to change one's own limits.
+        - `not_permitted` (403): ask for what is not forbidden and the policies or the caller's kind do not allow.
+        - `forbidden_action` (403): ask for a forbidden action, whatever one's kind lists, or try to change one's own limits.
         - `forbidden_permitted` (403): only with a faulty policy set that does not refuse a forbidden action.
         - `proposed_agent` (403): fund or retire a subordinate whose creation is still held.
         - `retired_agent` (403): call as, or about, an agent that is retired or below a retired one.
         - `expired_agent` (403): call as, or about, an agent that has expired or is below an expired one.
         - `foreign_subordinate` (403): fund or retire an agent that is not one's own subordinate. No reference code gives it yet.
         - `unclaimed` (403): read a held call whose request was refused, expired or ended by a stop.
-        - `over_budget` (409): create a subordinate with more than is left of the caller's month, or raise a top-level allowance past what is left of the cap.
-        - `registry_refused` (409): take a name that is used, or give an approved kind another list.
+        - `over_budget` (409): create or fund a subordinate past what is left of the caller's month, or raise a top-level allowance past what is left of the cap.
+        - `registry_refused` (409): create an agent under an id already used, or give an approved kind another list.
         - `overtaken` (409): a stop, a lapse or a retirement lands while the call is handled. After `allow` the outcome is `failed`.
         - `invalid_request` (422): name a model the instance does not allow, or send one a request too large for it.
         - `invalid_identifier` (422): send an identifier that is empty or too long.
@@ -1826,15 +1878,15 @@ components:
         - `effect_unknown` (502): such an effect may have happened. It is not tried again. No reference code gives it yet.
         - `malformed_request` (400): send a body, path, query or key that is not as described here. Not built.
         - `unauthenticated` (401): send no token, or one the gateway does not know. Not built.
-        - `wrong_caller` (403): use an operation the token is not for. Not built.
+        - `wrong_caller` (403): use an operation the token or the role is not for, or call `createRootAgent` or `fundAgent` once the bodies have taken over. Not built.
         - `not_found` (404): name a call, request, agent or entry that is not there for the caller. Not built.
         - `idempotency_conflict` (409): reuse a key for another request. Not built.
         - `review_required` (409): check in while the system is stopped. Not built over HTTP.
         - `digest_mismatch` (409): decide with a digest that is not the request's. Not built over HTTP.
         - `not_pending` (409): decide a request that is decided, expired or ended. Not built over HTTP.
-        - `conflict` (409): resume an earlier stop, create an agent under a used id, retire an ended one or repeat `issueCredential`. Not built over HTTP.
+        - `conflict` (409): resume a stop that is over or not the latest, retire with `retireAgent` an agent that has ended or has a parent, lower an allowance to a figure that is not lower or of an agent with a parent, or repeat `issueCredential`. Not built over HTTP.
         - `log_mismatch` (409): verify from a head the log does not begin with. Not built over HTTP.
-        - `out_of_range` (422): check in for longer than the lease period. Not built over HTTP.
+        - `out_of_range` (422): check in for a period shorter or longer than the instance accepts, or set a cap above the instance's limit. Not built over HTTP.
         - `unavailable` (503): the gateway could not read or record. Not built over HTTP.
       enum:
         - lease_lapsed
@@ -1876,10 +1928,13 @@ components:
     Instance:
       type: object
       additionalProperties: false
-      required: [interfaceVersion, charterVersion, leasePeriodSeconds, approvalWaitSeconds, pilotEnded]
+      required: [interfaceVersion, charterVersion, shortestLeaseSeconds, leasePeriodSeconds, approvalWaitSeconds, pilotEnded]
       properties:
         interfaceVersion: {type: string}
         charterVersion: {type: string}
+        shortestLeaseSeconds:
+          $ref: '#/components/schemas/PeriodSeconds'
+          description: The shortest period a check-in may hold the lease.
         leasePeriodSeconds:
           $ref: '#/components/schemas/PeriodSeconds'
           description: The longest a check-in holds the lease.
@@ -2025,7 +2080,11 @@ components:
       additionalProperties: false
       required: [capMicros, spentMicros, month]
       properties:
-        capMicros: {$ref: '#/components/schemas/Micros'}
+        capMicros:
+          description: The cap on what agents spend in a month. Null if none is set.
+          type: [integer, 'null']
+          minimum: 0
+          maximum: 9007199254740991
         spentMicros: {$ref: '#/components/schemas/Micros', description: Costs of the month and money reserved for calls in flight.}
         month: {type: string, format: date-time, description: The first instant of the month.}
     ForbiddenAttempt:
