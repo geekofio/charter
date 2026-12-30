@@ -442,7 +442,7 @@ paths:
     get:
       tags: [steward]
       operationId: listAgents
-      summary: The agents, whether each may act and what each holds
+      summary: The agents, whether each may act and each one's budget
       x-not-built: HTTP only. No agent has a kind.
       security: [{roleToken: []}]
       parameters:
