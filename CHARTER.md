@@ -199,7 +199,7 @@ An agent may create subordinate agents. It funds and retires only the ones it cr
 
 Creating an agent of an approved kind is free within budget. Creating one of a kind not yet approved waits for a human. The holder of the lease approves each kind once, whoever that is. It is usually the steward during the bootstrap phase and the oversight body after it. A kind never changes: once it is approved, its list of actions is fixed. A different list is a new kind, with a new name, and the holder of the lease approves it afresh. Agents of the earlier kind keep the earlier list. An agent's request for a subordinate whose kind allows anything its own does not is refused. A more capable agent is created only by a human, as a new top-level agent.
 
-An agent may give a subordinate a budget of up to 25 dollars a month without asking. More needs a human. Budgets given to subordinates for one task count in the total for that task under 3.3.
+An agent may give a subordinate a budget of up to 25 dollars a month without asking. More needs a human. The total for one purpose under 3.3 is the money really spent on it by all the agents working on it, and a task's total runs across months. An allowance is only a ceiling and does not count until it is spent. A person is asked when real spending on one purpose would pass the line in 3.3.
 
 ### 3.3 Actions
 
