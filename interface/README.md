@@ -21,14 +21,6 @@ The charter says what a gateway must do. [policies/](../policies) say which acti
 | 3.7 record | `readAuditHead`, `verifyAuditLog`, `listAuditEntries`, `readAuditEntry`, `listForbiddenAttempts` |
 | 4.7 spending | `readSpendingCap`, `setSpendingCap` |
 
-## Awaiting the charter's text
-
-These rules are in this draft and are not yet sentences of the charter. Their tests are marked [awaiting].
-
-1. A stop ends the lease, so a check-in has to follow the resume. The reference implementation does this today (R4).
-2. A stop ends requests nobody has answered, so each is asked again after the resume (R21).
-3. When a parent's month cannot cover its subordinates, what the parent has already spent comes off first (R42).
-
 ## Changes
 
 The interface and the suite are a shared specification: every instance uses the same ones, and they are versioned with the core. The charter's "How to read this" sets these rules.

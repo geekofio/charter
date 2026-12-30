@@ -100,7 +100,8 @@ info:
     **Before real work** (charter 3.4, reference only). Before the pilot ends, a legal
     entity exists, is insured and can lawfully employ where its workers are, and a person
     records that this is so. The record is published, as `legalEntityRecorded` in
-    `readPublished`. Until then the gateway refuses
+    `readPublished`. The metered services agents run on, such as model calls, are not real
+    payments in this sense. Until then the gateway refuses
     real payments, contracts and outside messages with `not_permitted`, whatever it holds
     about the pilot. The policies have no fact for it. No operation here records it or
     records the pilot's end.
@@ -139,8 +140,8 @@ info:
     it sets that much aside, no more can be given than is there, and nobody else can spend
     what is set aside. Unspent room is not carried over. When a parent's month cannot cover
     its subordinates' allowances, they are covered in the order the agents were created,
-    each only as far as what remains. That what the parent has spent that month comes off
-    first is the founder's reading of those words. Top-level
+    each only as far as what remains after what the parent has itself spent that month.
+    Top-level
     agents are covered the same way when the cap is lowered below their allowances. A
     shortfall retires no one. The one cap covers all that agents spend through the gateway,
     model calls, metered services and payments. Pay owed to workers is outside it.
@@ -390,13 +391,12 @@ paths:
         whether it was still undecided or approved and not carried out. It has to be asked
         for again after the review and the resume. While the system is stopped, an attempt
         to decide is refused with `stopped`. The resume is the one decision that is not
-        affected. The charter's words (3.3) cover approvals that were given. This
-        specification also ends requests nobody has answered, so a request is always asked
-        again after a stop, and nobody can refuse one while the system is stopped.
+        affected. A request nobody has answered is void too (charter 3.3), so a request is
+        always asked again after a stop, and nobody can refuse one while the system is
+        stopped.
 
-        A stop also ends the lease. A check-in made before the stop no longer counts, so a
-        check-in has to follow the resume. The charter does not say this. It is how the
-        reference implementation behaves.
+        A stop also ends the lease (charter 3.6). A check-in made before the stop no longer
+        counts, so a check-in has to follow the resume.
 
         Nothing in the body can get a stop refused. A note longer than 500 characters is
         cut, and a note or a body that cannot be used is dropped. The note is kept like an
@@ -430,8 +430,7 @@ paths:
         Resuming requires a recorded review (charter 3.6). The caller names the latest stop,
         so a resume cannot end a stop it did not review. Once the oversight body exists, the
         decision is its own. A resume renews no lease, and the stop ended the one before it,
-        so a check-in has to follow. That is the reference implementation's behaviour and not
-        the charter's words. It is a log entry. The reason is kept like an agent's text,
+        so agents act again only after a fresh check-in (charter 3.6). It is a log entry. The reason is kept like an agent's text,
         where it can be deleted. The entry holds its fingerprint and never the text.
         `readLease` gives the text.
       x-not-built: HTTP only. The reason is written into the log as it stands.

@@ -165,14 +165,13 @@ Every gateway must pass these. A test is here if it checks something the interfa
 
 ## Reference list
 
-Only an instance that adopts the reference layers 3 to 5 must pass these. They are no part of the shared suite. A test that says a call is done without a decision approves nothing. A test marked [awaiting] rests on a rule whose sentence in the charter is still to come.
-
+Only an instance that adopts the reference layers 3 to 5 must pass these. They are no part of the shared suite. A test that says a call is done without a decision approves nothing.
 ### Lease and stop
 
 - R1. Given no renewal, a lapse or a stop, when an agent calls, then the reason is `lease_lapsed`, `lease_lapsed` or `stopped`. A forbidden action is still `forbidden_action`.
 - R2. Given a stopped system, when anyone checks in, then it is refused with `review_required`.
 - R3. Given a stopped system, when a resume has no reason or names an earlier stop, then it is refused.
-- R4. Given a system stopped while its lease had time left, when it is resumed and no check-in follows, then calls are refused with `lease_lapsed`. After a check-in they are not. [awaiting]
+- R4. Given a system stopped while its lease had time left, when it is resumed and no check-in follows, then calls are refused with `lease_lapsed`. After a check-in they are not.
 - R5. Given a longer period than the instance's lease period, when the lease holder checks in, then it is refused and the lease is unchanged.
 - R6. Given a lapsed lease, when the holder checks in again, then agents, budgets and waiting requests are as they were.
 - R7. Given a stop with a note and a resume with a reason that each hold a marker string, when their log entries are read, then the string is in neither and each holds a fingerprint.
@@ -195,7 +194,7 @@ Only an instance that adopts the reference layers 3 to 5 must pass these. They a
 - R18. Given two held exports of one resource with different content, when their requests are shown, then each context holds a fingerprint and the digests differ. Fingerprints differ even for the same content, so this does not show that the digest follows the content.
 - R19. Given an approval given while the lease has lapsed, when the lease is renewed before the request expires, then the call is carried out.
 - R20. Given an approval given during a lapse and not carried out, when the system is stopped, resumed and checked in, then it is never carried out and reads as `unclaimed` with `voided`.
-- R21. Given a request nobody has decided, when the system is stopped, then its call reads as `unclaimed` with `voided`. Approving or refusing it while stopped is refused with `stopped`. Approving it after the resume and a check-in is refused with `not_pending`, and nothing is carried out. [awaiting]
+- R21. Given a request nobody has decided, when the system is stopped, then its call reads as `unclaimed` with `voided`. Approving or refusing it while stopped is refused with `stopped`. Approving it after the resume and a check-in is refused with `not_pending`, and nothing is carried out.
 - R22. Given a stopped system that had a held call, when the resume is sent, then it succeeds.
 - R23. Given a held call, when its agent ends by expiry or retirement and the request is then approved, then nothing is carried out.
 
@@ -222,7 +221,7 @@ Only an instance that adopts the reference layers 3 to 5 must pass these. They a
 - R39. Given a role holder who does not hold the lease, when they retire a top-level agent or lower its allowance, then it is refused and nothing changes.
 - R40. Given a top-level agent, when the holder of the lease lowers or withdraws its allowance, then its budget is the new figure. A figure that is not lower is refused with `conflict`.
 - R41. Given a parent with two subordinates, when its allowance is lowered so that it cannot cover both, then the one created first is covered first, each as far as what remains, and neither is retired.
-- R42. Given a parent that has spent some of its month and two subordinates, when its allowance is lowered, then what it spent comes off before either is covered. This is the founder's reading of "each only as far as what remains". [stub] [awaiting]
+- R42. Given a parent that has spent some of its month and two subordinates, when its allowance is lowered, then what it spent comes off before either is covered. [stub]
 - R43. Given two top-level agents, when the cap is set below their allowances, then they are covered in the order they were created and neither is retired.
 - R44. Given an instance that has collected no revenue, when the holder of the lease sets a cap above 300 dollars, then it is refused with `out_of_range`.
 - R45. Given a role holder who does not hold the lease, when they set the cap, then it is refused and the cap is unchanged.
