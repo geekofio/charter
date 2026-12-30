@@ -183,7 +183,7 @@ namespace Geekofio {
       withinBudget?: Bool,
       // The payment fits the cap on what all agents spend in the period.
       withinSpendingCap?: Bool,
-      // The payment, added to what all agents have spent for the same task, or to the same
+      // The payment, added to all agents' earlier payments for the same task, or to the same
       // supplier in the calendar month, comes to more than 25 dollars.
       abovePurposeThreshold?: Bool,
       // The payment starts a recurring charge.
@@ -264,9 +264,6 @@ namespace Geekofio {
     aboveApprovalBudget: Bool,
     // The acting agent is the resource's direct parent.
     actorIsParent?: Bool,
-    // What all agents have spent for the same task, or to the same supplier in the calendar
-    // month, comes to more than 25 dollars. This budget does not count until spent.
-    abovePurposeThreshold?: Bool,
     // A person has approved the subordinate's kind.
     kindApproved?: Bool,
     // Every action the subordinate's kind allows is also allowed by its parent's kind.
