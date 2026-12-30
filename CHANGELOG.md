@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.7.0](https://github.com/geekofio/charter/compare/v0.6.0...v0.7.0) (2026-12-30)
+
+
+### Features
+
+* **charter:** say that pay owed to workers is outside the cap ([#25](https://github.com/geekofio/charter/issues/25)) ([7501248](https://github.com/geekofio/charter/commit/75012486834fadb829f43e3d21f03191458d3ba3))
+* **charter:** write in decisions on notes, budgets, the cap and top-level agents ([#23](https://github.com/geekofio/charter/issues/23)) ([be3b9d4](https://github.com/geekofio/charter/commit/be3b9d491e404e296544d2b89eada9d1ec007fec))
+
 ## [0.6.0](https://github.com/geekofio/charter/compare/v0.5.0...v0.6.0) (2026-12-30)
 
 
