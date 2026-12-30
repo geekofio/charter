@@ -2004,7 +2004,7 @@ components:
         - `malformed_request` (400): send a body, path, query or key that is not as described here. Not built.
         - `unauthenticated` (401): send no token, or one the gateway does not know. Not built.
         - `wrong_caller` (403): use an operation the token or the role is not for, or call `createRootAgent` or `fundAgent` once the bodies have taken over. Not built.
-        - `not_found` (404): name a call, request, agent or entry that is not there for the caller. Not built.
+        - `not_found` (404): name a call, request, agent, entry, task or finding that is not there for the caller. Reading a task or finding that was never written gives it. Not built.
         - `idempotency_conflict` (409): reuse a key for another request. Not built.
         - `review_required` (409): check in while the system is stopped. Not built over HTTP.
         - `digest_mismatch` (409): decide with a digest that is not the request's. Not built over HTTP.
