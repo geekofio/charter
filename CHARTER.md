@@ -197,7 +197,7 @@ Carries out 2.11.
 
 An agent may create subordinate agents. It funds and retires only the ones it created itself, and it reaches an agent further down by asking the one in between. Each agent has a kind, a budget, a scope and an expiry, and each subordinate has a parent. What a subordinate may spend, and its permissions, are always within its parent's.
 
-Every agent's budget is a monthly allowance, a ceiling on what it may spend in a calendar month. A subordinate's is drawn from its parent's budget for that month, and a top-level agent's from the monthly cap the instance publishes in 4.7. Unspent room does not carry over to the next month. An allowance, once given, renews each month until it is lowered or withdrawn, or the agent is retired or expires. A parent lowers a subordinate's allowance. The holder of the lease may lower or withdraw a top-level agent's at any time, which is ending and not starting. Giving an agent an allowance sets that much of its parent's budget for the month, or of the cap for a top-level agent, aside for it. No more can be given out than is there, and nobody else can spend what is set aside. When a parent's month cannot cover its subordinates' allowances, they are covered in the order the agents were created, the one created first being covered first, each only as far as what remains. Top-level agents are covered the same way when the cap is lowered below their allowances. A shortfall retires no one: an agent that is not covered has no room to spend that month and is covered again when there is room.
+Every agent's budget is a monthly allowance, a ceiling on what it may spend in a calendar month. A subordinate's is drawn from its parent's budget for that month, and a top-level agent's from the monthly cap the instance publishes in 4.7. Unspent room does not carry over to the next month. An allowance, once given, renews each month until it is lowered or withdrawn, or the agent is retired or expires. A parent lowers a subordinate's allowance. The holder of the lease may lower or withdraw a top-level agent's at any time, which is ending and not starting. Giving an agent an allowance sets that much of its parent's budget for the month, or of the cap for a top-level agent, aside for it. No more can be given out than is there, and nobody else can spend what is set aside. When a parent's month cannot cover its subordinates' allowances, they are covered in the order the agents were created, the one created first being covered first, each only as far as what remains after what the parent has itself spent that month. Top-level agents are covered the same way when the cap is lowered below their allowances. A shortfall retires no one: an agent that is not covered has no room to spend that month and is covered again when there is room.
 
 The holder of the lease retires a top-level agent. Retiring an agent also retires every agent below it, whoever retires it. What was set aside for the retired agent this month, less what it and every agent below it have spent, goes back to its parent's budget for the month. A top-level agent has no parent, so it goes back to the cap for the month. An agent that reaches its expiry without being retired is treated as retired. Every agent below it ends too, and the unused room goes back as it does on retiring.
 
@@ -217,7 +217,7 @@ Carries out floors 4 and 6, and 2.1, 2.3 and 2.11.
 
 Every model call is checked and logged. The metered services agents run on, such as model calls, are counted against the cap in 4.7 and are not a spend under the 25 dollar line.
 
-When a human approves an action and the lease has lapsed before the gateway can carry it out, the approval is kept. The gateway carries the action out when the lease is current again, unless the request has expired by then. A stop is different. An approval of an action that has not been carried out when the system is stopped is void. An approval given while the system is stopped is also void. Each must be asked for again after the review and the resume. The decision to resume is not affected.
+When a human approves an action and the lease has lapsed before the gateway can carry it out, the approval is kept. The gateway carries the action out when the lease is current again, unless the request has expired by then. A stop is different. An approval of an action that has not been carried out when the system is stopped is void. An approval given while the system is stopped is also void, and so is a request nobody has answered. Each must be asked for again after the review and the resume. The decision to resume is not affected.
 
 An agent's attempt to amend layer 1 or 2 is flagged like a forbidden action.
 
@@ -249,7 +249,7 @@ Carries out floor 7, 2.1, 2.3 and 2.7.
 
 During the bootstrap phase the founder is steward: the only approver, the holder of the stop control, and the legally accountable person. The steward fills the oversight and appeals roles until those bodies exist, and says so publicly.
 
-Before the pilot ends, a legal entity exists, is insured and can lawfully employ where its workers are. A person records that this is so, and the record is published. Until then agents are refused real payments, contracts and outside messages, and nobody takes on a worker, charges a customer or takes outside money for the organization.
+Before the pilot ends, a legal entity exists, is insured and can lawfully employ where its workers are. A person records that this is so, and the record is published. Until then agents are refused real payments, contracts and outside messages, and nobody takes on a worker, charges a customer or takes outside money for the organization. The metered services agents run on, such as model calls, are not real payments in this sense.
 
 The transition begins with the first outside dollar, whether from a customer or a funder. It also begins when there are twelve active workers, if no outside dollar has arrived. The founder's own money is not outside money.
 
@@ -283,7 +283,7 @@ Carries out 2.11.
 
 Any human holding a role under this layer may stop the system at once. A stop changes no rules, and pay already owed still goes out as 3.5 sets out.
 
-Resuming requires a review. Once the bodies exist, resuming needs the oversight body's decision after its review.
+A stop ends the lease. Resuming requires a review, and agents act again only after a fresh check-in. Once the bodies exist, resuming needs the oversight body's decision after its review.
 
 ### 3.7 Record
 
