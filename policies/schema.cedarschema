@@ -251,7 +251,7 @@ namespace Geekofio {
     resource: Agent
   };
 
-  // Funding a subordinate whose kind has come to allow more than its parent's is refused too.
+  // Funding a subordinate whose kind allows anything its parent's does not is refused too.
   action fundWiderSubordinate in [Forbidden] appliesTo {
     principal: Agent,
     resource: Agent
@@ -267,7 +267,7 @@ namespace Geekofio {
     // This budget, added to every spend and subordinate budget for the same task, or to the
     // same supplier in the calendar month, comes to more than 25 dollars.
     abovePurposeThreshold?: Bool,
-    // A person has approved the subordinate's kind with the list of actions it has now.
+    // A person has approved the subordinate's kind.
     kindApproved?: Bool,
     // Every action the subordinate's kind allows is also allowed by its parent's kind.
     kindWithinParentKind?: Bool
