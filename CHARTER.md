@@ -470,7 +470,7 @@ Unpaid contribution is welcome on the charter and the open software. It is never
 
 Carries out 2.3 and 2.11.
 
-All money agents spend through the gateway, on model calls, metered services and payments, is capped at 300 dollars a month. Costs a person commits to, such as insurance, a payroll service, legal advice and accounting, sit in a separate budget that the steward approves and publishes, and the oversight body once it takes over. A legal reserve is set aside and the system cannot reach it.
+All money agents spend through the gateway, on model calls, metered services and payments, is capped at 300 dollars a month. Pay owed to workers is not spending and is not counted against the cap. Costs a person commits to, such as insurance, a payroll service, legal advice and accounting, sit in a separate budget that the steward approves and publishes, and the oversight body once it takes over. A legal reserve is set aside and the system cannot reach it.
 
 Task pay, task pay with a guaranteed minimum, and salary are recorded side by side on the same assignments. Simulated pay is never counted as revenue.
 
