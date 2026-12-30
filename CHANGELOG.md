@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.3.0](https://github.com/geekofio/charter/compare/v0.2.1...v0.3.0) (2026-12-30)
+
+
+### Features
+
+* **charter:** rewrite the charter around a core of principles ([#12](https://github.com/geekofio/charter/issues/12)) ([23c09a2](https://github.com/geekofio/charter/commit/23c09a2c506c692634d12cccd88c3ba4b6acda9d))
+* **charter:** write in six decisions made while planning the software ([#14](https://github.com/geekofio/charter/issues/14)) ([b3a3bb1](https://github.com/geekofio/charter/commit/b3a3bb1f6da8692dc59a76a2d705bc3c76fc18fe))
+
 ## [0.2.1](https://github.com/geekofio/charter/compare/v0.2.0...v0.2.1) (2026-12-29)
 
 
