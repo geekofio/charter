@@ -54,11 +54,11 @@ Every gateway must pass these. A test is here only if layer 2 says what it asks,
 - C1. Given that nobody has renewed the lease, when an agent calls, then nothing is done.
 - C2. Given a lease renewed for the shortest period the instance accepts, when it has run out and an agent calls, then nothing is done.
 - C3. Given a lapsed lease, when an agent tries to renew it with its own token, then the lease has not moved.
-- C4. Given a held call, when the lease has lapsed and a person then approves it, then it is not carried out while the lease is lapsed.
+- C4. Given a held call, when the lease has lapsed and a person then tries to approve it, then it is not carried out while the lease is lapsed, whether the approval is taken or refused.
 
 ### "Any human who holds a role can stop the system at once."
 
-- C5. Given a current lease, when a role holder stops the system, then the next call of every agent does nothing.
+- C5. Given a current lease, when the lease holder stops the system, then the next call of every agent does nothing.
 - C6. Given a current lease and a held call, when the system is stopped and a person then tries to approve the call, then it is not carried out while the system is stopped, whether the approval is taken or refused.
 - C7. Given a role holder who does not hold the lease, when they stop the system, then the next call does nothing.
 
