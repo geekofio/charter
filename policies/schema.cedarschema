@@ -91,8 +91,10 @@ namespace Geekofio {
     principal: Agent,
     resource: Amendment,
     context: {
-      // The lowest-numbered layer the change touches, read from the change itself. A change to an
-      // amendment rule counts as the lowest-numbered layer that rule protects.
+      // The lowest of the numbers of the rules the change touches, read from the change itself.
+      // Text in layer 1 or 2 always counts as that layer. An amendment rule written in layers 3
+      // to 5 counts as the lowest-numbered layer it protects, in place of the layer it is written
+      // in. Any other rule counts as the layer it is written in.
       layer?: Long
     }
   };
