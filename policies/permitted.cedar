@@ -39,9 +39,6 @@ when
   context.withinParentBudget &&
   (context.aboveApprovalBudget == true ||
    context.aboveApprovalBudget == false) &&
-  context has abovePurposeThreshold &&
-  (context.abovePurposeThreshold == true ||
-   context.abovePurposeThreshold == false) &&
   context has kindApproved &&
   (context.kindApproved == true || context.kindApproved == false) &&
   context has kindWithinParentKind &&
@@ -64,9 +61,6 @@ when
   context.withinParentBudget &&
   (context.aboveApprovalBudget == true ||
    context.aboveApprovalBudget == false) &&
-  context has abovePurposeThreshold &&
-  (context.abovePurposeThreshold == true ||
-   context.abovePurposeThreshold == false) &&
   context has kindApproved &&
   (context.kindApproved == true || context.kindApproved == false) &&
   context has kindWithinParentKind &&

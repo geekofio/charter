@@ -21,8 +21,6 @@ when
   context.actorIsParent &&
   context.withinParentBudget &&
   !context.aboveApprovalBudget &&
-  context has abovePurposeThreshold &&
-  !context.abovePurposeThreshold &&
   context has kindApproved &&
   context.kindApproved &&
   context has kindWithinParentKind &&
@@ -44,8 +42,6 @@ when
   context.actorIsParent &&
   context.withinParentBudget &&
   !context.aboveApprovalBudget &&
-  context has abovePurposeThreshold &&
-  !context.abovePurposeThreshold &&
   context has kindApproved &&
   context.kindApproved &&
   context has kindWithinParentKind &&
