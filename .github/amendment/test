@@ -50,6 +50,18 @@ Last sentence of layer 2.
 ### 3.1 Roles
 
 Role text.
+
+### 3.8 Amendment
+
+Amendment text.
+
+#### Note
+
+Note text.
+
+### 3.9 Funders
+
+Funder text.
 Last sentence of layer 3.
 
 ## Layer 4: Economic policy
@@ -118,6 +130,7 @@ one="- layer 1: wait 180 days (2.14)"
 core="- section 2.14: counts as layer 1"
 two="- layer 2: wait 90 days (2.14)"
 three="- layer 3: wait 30 days (3.8)"
+amendment="- section 3.8: an amendment rule may have changed, and may carry a higher layer's wait"
 four="- layer 4: wait 14 days (3.8)"
 five="- layer 5: no wait (3.8)"
 preamble="- preamble: no layer, but its rules on adoption and on the specification change as layer 2 does"
@@ -135,6 +148,22 @@ expect "$two"
 start "layer 3"
 edit 's/Role text/Role words/'
 expect "$three"
+
+start "amendment rule"
+edit 's/Amendment text/Amendment words/'
+expect "$three" "$amendment"
+
+start "under a subheading of 3.8"
+edit 's/Note text/Note words/'
+expect "$three" "$amendment"
+
+start "section after 3.8"
+edit 's/Funder text/Funder words/'
+expect "$three"
+
+start "3.8 renumbered"
+edit 's/^### 3\.8 /### 3.7 /'
+expect "$three" "$amendment"
 
 start "layer 4"
 edit 's/Pay text/Pay words/'
@@ -234,10 +263,10 @@ mv README.md interface/README.md
 expect "$shared" "$outside"
 
 start "everything"
-edit 's/Preamble text/x/; s/Floor text/x/; s/Core text/x/; s/Conformance text/x/; s/Role text/x/; s/Pay text/x/; s/Offer text/x/'
+edit 's/Preamble text/x/; s/Floor text/x/; s/Core text/x/; s/Conformance text/x/; s/Role text/x/; s/Amendment text/x/; s/Pay text/x/; s/Offer text/x/'
 echo forbid >policies/permitted.cedar
 echo more >README.md
-expect "$one" "$core" "$two" "$three" "$four" "$five" "$preamble" "$shared" "$outside"
+expect "$one" "$core" "$two" "$three" "$four" "$five" "$amendment" "$preamble" "$shared" "$outside"
 
 start "empty diff"
 expect "- nothing changed"

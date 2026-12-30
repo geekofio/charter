@@ -27,7 +27,7 @@ trap 'rm -rf "$tmp"' EXIT
 
 split_charter() {
   mkdir "$2"
-  for part in preamble 1 2 2.14 3 4 5; do : >"$2/$part"; done
+  for part in preamble 1 2 2.14 3 3.8 4 5; do : >"$2/$part"; done
   git cat-file blob "$1:CHARTER.md" >"$2/whole" || fail "cannot read CHARTER.md in $3"
   awk -v dir="$2" -v where="CHARTER.md in $3" '
     function bad(why) {
@@ -43,7 +43,9 @@ split_charter() {
         text = substr(text, 1, from - 1) substr(text, from + to + 6)
       if (index(text, "<!--") || index(text, "-->")) bad("line " NR ": a comment not closed on its line")
     }
-    /^##?#?[ \t]/ { inside = 0 }
+    /^##?#?[ \t]/ { inside = 0; amending = 0 }
+    /^### 3\.8([ \t]|$)/ { amending = 1 }
+    amending { print > (dir "/3.8") }
     /^##?[ \t]/ {
       if ($0 ~ /^## Layer [0-9]+: /) {
         if ($3 + 0 != layer + 1) bad("line " NR ": layer " $3 + 0 " follows layer " layer + 0)
@@ -97,6 +99,9 @@ layer() {
   for number in 2 3 4 5; do
     if differs "$number"; then layer "$number"; fi
   done
+  if differs 3.8; then
+    echo "- section 3.8: an amendment rule may have changed, and may carry a higher layer's wait"
+  fi
   if differs preamble; then
     echo "- preamble: no layer, but its rules on adoption and on the specification change as layer 2 does"
   fi
