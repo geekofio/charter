@@ -470,7 +470,7 @@ Unpaid contribution is welcome on the charter and the open software. It is never
 
 Carries out 2.3 and 2.11.
 
-All money agents spend through the gateway, on model calls, metered services and payments, is capped at 300 dollars a month. Pay owed to workers is not spending and is not counted against the cap. Costs a person commits to, such as insurance, a payroll service, legal advice and accounting, sit in a separate budget that the steward approves and publishes, and the oversight body once it takes over. A legal reserve is set aside and the system cannot reach it.
+All money agents spend through the gateway, on model calls, metered services and payments, is capped each month. The cap is at most 300 dollars, or 5 percent of the average monthly revenue collected over the last three months, whichever is higher. Collected revenue is money received for work delivered, less refunds and disputed amounts. It leaves out payment in advance for work not yet delivered and money passed on to suppliers. The cap rises by no more than a quarter from one month to the next. The holder of the lease sets the cap at or below that limit and publishes it. Pay owed to workers is not spending and is not counted against the cap. Costs a person commits to, such as insurance, a payroll service, legal advice and accounting, sit in a separate budget that the steward approves and publishes, and the oversight body once it takes over. A legal reserve is set aside and the system cannot reach it.
 
 Task pay, task pay with a guaranteed minimum, and salary are recorded side by side on the same assignments. Simulated pay is never counted as revenue.
 
