@@ -195,7 +195,7 @@ Once the bodies take over, the oversight body holds the lease and the stop contr
 
 Carries out 2.11.
 
-An agent may create subordinate agents. It funds and retires only the ones it created itself, and it reaches an agent further down by asking the one in between. Each agent has a kind, a budget, a scope and an expiry, and each subordinate has a parent. A subordinate's budget and permissions are always a subset of its parent's.
+An agent may create subordinate agents. It funds and retires only the ones it created itself, and it reaches an agent further down by asking the one in between. Retiring an agent retires every agent below it. Their unspent budgets go back up to the parent of the agent retired. Each agent has a kind, a budget, a scope and an expiry, and each subordinate has a parent. A subordinate's budget and permissions are always a subset of its parent's.
 
 Creating an agent of an approved kind is free within budget. Creating one of a kind not yet approved waits for a human. The holder of the lease approves each kind once: the steward during the bootstrap phase, and the oversight body once it holds the lease. An agent's request for a subordinate whose kind allows anything its own does not is refused. A more capable agent is created only by a human, as a new top-level agent.
 
