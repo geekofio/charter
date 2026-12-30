@@ -279,5 +279,11 @@ start "unknown head"
 head=nothing
 rejects "no such commit"
 
+start "extra argument"
+status=0
+"$report" "$base" "$base" "$base" >"$tmp/out" 2>"$tmp/err" || status=$?
+[ "$status" -ne 0 ] || wrong "exit 0"
+grep -qF usage "$tmp/err" || wrong "want 'usage', got '$(cat "$tmp/err")'"
+
 echo "$total cases, $failed failed"
 [ "$failed" -eq 0 ]
