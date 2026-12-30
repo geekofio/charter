@@ -76,9 +76,15 @@ namespace Geekofio {
     principal: Agent,
     resource: RecordField
   };
-  action changeWorkerProfile in [Approval] appliesTo {
+  // In no group, so that nothing permits it unless decidesStanding is false.
+  action changeWorkerProfile appliesTo {
     principal: Agent,
-    resource: WorkerProfile
+    resource: WorkerProfile,
+    context: {
+      // The change would remove a worker, end their future work, withhold pay or decide a
+      // complaint.
+      decidesStanding?: Bool
+    }
   };
   // A change to layers 3 to 5. In no group, so that nothing permits it unless layer is one of them.
   action proposeAmendment appliesTo {
@@ -114,8 +120,9 @@ namespace Geekofio {
     principal: Agent,
     resource: Payment
   };
-  // Removing a worker, withholding pay or deciding a complaint. The gateway uses this action,
-  // never changeWorkerProfile, for a change that would do any of them.
+  // Removing a worker, withholding pay or deciding a complaint. Ending a worker's future work is
+  // a removal (charter 3.10). The gateway uses this action, never changeWorkerProfile, for a
+  // change that would do any of them.
   action decidePersonStanding in [Forbidden] appliesTo {
     principal: Agent,
     resource: Person

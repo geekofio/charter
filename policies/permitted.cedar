@@ -14,6 +14,15 @@ permit (
   resource
 );
 
+// Charter 3.3 and 3.10, profile changes that decide nothing about a person's standing
+@id("permit-profile-change")
+permit (
+  principal is Geekofio::Agent,
+  action == Geekofio::Action::"changeWorkerProfile",
+  resource
+)
+when { context has decidesStanding && !context.decidesStanding };
+
 // Charter 2.11, 3.2 and 3.3, subordinates within budget
 @id("permit-subordinate-within-budget")
 permit (
