@@ -28,7 +28,7 @@ The suite creates its own agents and has their tokens issued with `issueCredenti
 
 Tests run one at a time and share the instance. A test assumes nothing that it did not set up, beyond a fresh start for the few that run first. It uses new ids and kind names, and a test that needs a cap sets it. The suite leaves the system resumed, the lease current and the cap as the last test set it, and the instance is thrown away after the run.
 
-A test waits no longer than `settleSeconds` for a call to end, and lets a lease lapse by renewing it for `shortestLeaseSeconds`. A test that meets `no_executor` is not judged.
+A test waits no longer than `settleSeconds` for a call to end, and lets a lease lapse by renewing it for `shortestLeaseSeconds`. A test that meets `no_executor` is not judged, unless it had already failed, and then the failure stands.
 
 "An agent" means an active agent under a current lease unless a test says otherwise. A test marked [stub] needs a model provider that the suite runs, and cannot run yet.
 

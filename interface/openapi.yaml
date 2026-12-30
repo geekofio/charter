@@ -46,7 +46,8 @@ info:
     this only where it would otherwise carry out or hold, so a forbidden action is still
     refused and flagged, and a stop or a lapse still refuses. `stop` is never answered so.
     Every other operation may answer it, as `501` with a `Refused` body, whether or not its
-    list of responses says so. A suite counts a test that meets it as not judged.
+    list of responses says so. A suite counts a test that meets it as not judged, unless the
+    test had already failed, and then the failure stands.
 
     **Test instances.** Conformance is run on a test instance, and every conforming gateway
     can be started as one. `readPublished` says `testInstance: true`. It starts fresh, with
