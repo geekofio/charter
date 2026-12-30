@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.9.0](https://github.com/geekofio/charter/compare/v0.8.0...v0.9.0) (2026-12-30)
+
+
+### Features
+
+* **charter:** keep what a legal claim needs while it lasts ([#28](https://github.com/geekofio/charter/issues/28)) ([053cbc0](https://github.com/geekofio/charter/commit/053cbc0159b5b9d9188778a3d38e9a883fd5c7aa))
+* **charter:** let the suite test what the shared interface specifies ([#31](https://github.com/geekofio/charter/issues/31)) ([ecb6db0](https://github.com/geekofio/charter/commit/ecb6db0134156ffa1e0fefddeb2e5aaf9b57a6d5))
+
 ## [0.8.0](https://github.com/geekofio/charter/compare/v0.7.0...v0.8.0) (2026-12-30)
 
 
