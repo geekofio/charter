@@ -246,7 +246,7 @@ namespace Geekofio {
 
   // `in` reaches any descendant, so the gateway states the direct parent in actorIsParent.
   // The gateway uses this action when the new agent's kind allows an action its parent's kind
-  // does not. Only a person creates a more capable agent, as a new top-level agent.
+  // does not. A more capable agent comes only as a new top-level agent, by people's decision.
   action createWiderSubordinate in [Forbidden] appliesTo {
     principal: Agent,
     resource: Agent
