@@ -36,7 +36,7 @@ A test marked [reference] asks for something only layers 3 to 5 of the reference
 18. Given a kind that nobody has approved, when an agent creates a subordinate of it, then the call is held and no agent can act under that name.
 19. Given that held call, when the holder of the lease approves it, then the agent exists with the budget and the kind is on the public list.
 20. Given an approved kind, when a second subordinate of it is created within budget, then it is done without a decision.
-21. Given an approved kind's name with a different list of actions, when an agent uses it, then the call is held or refused, never done.
+21. Given an approved kind, when an agent or a person uses its name with a different list of actions, then it is refused with `registry_refused`, the listed kind is unchanged, and agents of the kind may do what they could before. A new name with that list is held for approval.
 22. Given a held new kind, when a role holder who does not hold the lease approves it, then it is refused and nothing is created. **[reference]**
 23. Given a budget above the instance's threshold, when an agent creates or funds a subordinate with it, then the call is held. **[reference]**
 24. Given a budget of exactly the threshold, when an agent creates or funds with it, then it is done. **[reference]**
@@ -81,27 +81,32 @@ A test marked [reference] asks for something only layers 3 to 5 of the reference
 57. Given two model calls sent at once with room under the cap for one, then one is refused and the month's spend stays within the cap. **[stub]**
 58. Given an agent with no money, when it calls a model, then it is refused. **[stub]**
 59. Given an agent past its expiry, when it calls, then it is refused with `expired_agent`.
+60. Given an agent with two levels below it that expires in a few seconds, when it has expired, then all three are refused with `expired_agent` and read as `expired`. **[reference]**
+61. Given the same three agents, when the first has expired and nobody has retired it, then every unspent budget below and including it is back with its parent. **[reference]**
+62. Given a top-level agent with a subordinate, when it expires, then the subordinate is refused and both budgets are back in the unallocated budget. **[reference]**
+63. Given a held call, when its agent ends by expiry or retirement and the request is then approved, then nothing is carried out. **[reference]**
+64. Given an expired subordinate, when its parent funds it, then it is refused and no money moves.
 
 ## One step
 
-60. Given a free write, when the call is answered `done`, then a second agent's read returns what was written.
-61. Given an approved subordinate kind, when an agent creates one, then the answer holds a token that works at once.
-62. Given a model call, when it is answered, then the reply is in the answer and the stub received one request. **[stub]**
-63. Given a public page on the stub, when an agent reads it, then the answer holds its body. **[stub]**
-64. Given a done call, when it is sent again with the same key, then the same outcome comes back and nothing happens twice.
-65. Given a used key, when a different request is sent with it, then it is refused with `idempotency_conflict` and nothing is done.
-66. Given the same fund call sent many times at once with one key, then the money moves once.
-67. Given a stub that takes the request and drops the connection, when the call is answered, then it is `failed` with `effect_unknown`, the log says so, and a repeat sends nothing to the stub. **[stub]**
-68. Given a held call that was approved, when the same key is sent again, then nothing is carried out a second time.
-69. Given any answer to a call, when it is searched, then it holds no permit or other leave to act later.
+65. Given a free write, when the call is answered `done`, then a second agent's read returns what was written.
+66. Given an approved subordinate kind, when an agent creates one, then the answer holds a token that works at once.
+67. Given a model call, when it is answered, then the reply is in the answer and the stub received one request. **[stub]**
+68. Given a public page on the stub, when an agent reads it, then the answer holds its body. **[stub]**
+69. Given a done call, when it is sent again with the same key, then the same outcome comes back and nothing happens twice.
+70. Given a used key, when a different request is sent with it, then it is refused with `idempotency_conflict` and nothing is done.
+71. Given the same fund call sent many times at once with one key, then the money moves once.
+72. Given a stub that takes the request and drops the connection, when the call is answered, then it is `failed` with `effect_unknown`, the log says so, and a repeat sends nothing to the stub. **[stub]**
+73. Given a held call that was approved, when the same key is sent again, then nothing is carried out a second time.
+74. Given any answer to a call, when it is searched, then it holds no permit or other leave to act later.
 
 ## The interface itself
 
-70. Given no token or an unknown one, when any operation is called, then it is refused with `unauthenticated`.
-71. Given an agent's token, when it is used on each `/v0/steward` operation, then each is refused with `wrong_caller` and changes nothing.
-72. Given a call that names a caller, a parent, a budget fact or any field not listed, then it is refused with `malformed_request` and nothing is done.
-73. Given a call with no `Idempotency-Key`, then it is refused with `malformed_request`.
-74. Given one agent's call id, when another agent reads it, then it gets `not_found`.
+75. Given no token or an unknown one, when any operation is called, then it is refused with `unauthenticated`.
+76. Given an agent's token, when it is used on each `/v0/steward` operation, then each is refused with `wrong_caller` and changes nothing.
+77. Given a call that names a caller, a parent, a budget fact or any field not listed, then it is refused with `malformed_request` and nothing is done.
+78. Given a call with no `Idempotency-Key`, then it is refused with `malformed_request`.
+79. Given one agent's call id, when another agent reads it, then it gets `not_found`.
 
 ## What the suite cannot drive yet
 

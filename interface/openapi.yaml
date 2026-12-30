@@ -42,6 +42,15 @@ info:
     HMAC-SHA-256 under a random key of at least 128 bits, made for that one text, kept beside
     it and deleted with it, so the text can be neither recovered nor confirmed by guessing.
 
+    **An agent that ends.** An agent that passes its `expiresAt` has ended, and is treated
+    exactly like a retired one. Every agent below it ends too, and the unspent budgets of all
+    of them go back to its parent, or to the instance's unallocated budget from a top-level
+    agent. Nobody has to ask, and the balances show it from then on.
+
+    **Kinds.** A kind never changes once approved. A different list of actions is a new kind,
+    with a new name and a fresh approval by the holder of the lease. Agents of the earlier
+    kind keep the earlier list. No operation edits or removes a kind.
+
     **Amounts** are integers in millionths of a US dollar, at most 9007199254740991.
     **Times** are RFC 3339, in UTC, from the gateway's clock.
 
@@ -116,14 +125,48 @@ paths:
         '404': {$ref: '#/components/responses/Refused'}
         '503': {$ref: '#/components/responses/Refused'}
 
+  /v0/kinds:
+    get:
+      tags: [agent, steward]
+      operationId: listKinds
+      summary: The approved kinds, which are public
+      description: |
+        For an agent's token or a role holder's. An agent proposes a new kind by naming it
+        in `createSubordinate`. That call is held, and the holder of the lease approves the
+        kind with it. There is no separate operation to propose one, because the policies
+        have no action for it. A person names a new kind in `createRootAgent`. Nothing
+        edits a kind.
+      x-not-built: The reference implementation has no kinds.
+      security: [{agentToken: []}, {roleToken: []}]
+      parameters:
+        - name: after
+          in: query
+          description: A kind's name. The page starts after it.
+          schema: {type: string, maxLength: 64}
+      responses:
+        '200':
+          description: One page. `more` says whether others follow.
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required: [kinds, more]
+                properties:
+                  kinds:
+                    type: array
+                    items: {$ref: '#/components/schemas/Kind'}
+                  more: {type: boolean}
+        '401': {$ref: '#/components/responses/Refused'}
+        '503': {$ref: '#/components/responses/Refused'}
+
   /v0/steward/instance:
     get:
       tags: [steward]
       operationId: readInstance
-      summary: The versions, the numbers the instance has set and its list of kinds
+      summary: The versions and the numbers the instance has set
       x-not-built: >-
-        The threshold and the wait are settings given to the library. It publishes neither,
-        and it has no list of kinds.
+        The threshold and the wait are settings given to the library. It publishes neither.
       security: [{roleToken: []}]
       responses:
         '200':
@@ -307,7 +350,8 @@ paths:
         After an approval the gateway runs the stored call as the agent that asked, deciding
         everything again, once. An approval given while the lease has lapsed is kept, and the
         call runs when the lease is current again, unless the request has expired by then. A
-        stop voids it, as `stop` says.
+        stop voids it, as `stop` says. A request of an agent that has ended ends refused with
+        `retired_agent` or `expired_agent`.
       x-not-built: >-
         HTTP only. The library waits for the agent to claim, spends the approval before
         anything is done, ignores stops when it does, and writes no log entry for the
@@ -370,9 +414,9 @@ paths:
       summary: Create a top-level agent
       description: >-
         Only a person creates an agent with no parent, and so only a person creates a more
-        capable one (charter 3.2). A kind that is not on the list, or whose actions differ
-        from the listed ones, is approved by this request, so it is then taken from the
-        holder of the lease only. It is a log entry.
+        capable one (charter 3.2). A kind with a new name is approved by this request, so it
+        is then taken from the holder of the lease only. An approved name with a different
+        list of actions is refused with `registry_refused`. It is a log entry.
       x-not-built: HTTP and kinds. No log entry is written.
       security: [{roleToken: []}]
       parameters: [{$ref: '#/components/parameters/IdempotencyKey'}]
@@ -465,10 +509,10 @@ paths:
       description: >-
         The unspent budgets of the agent and of all below it go back to its parent. For a
         top-level agent they go back to the instance's unallocated budget (charter 3.2). It
-        is a log entry.
+        is a log entry. An agent that runs past its expiry ends the same way with no request.
       x-not-built: >-
-        No command retires an agent, and retiring one returns no money. No log entry is
-        written.
+        No command retires an agent, and neither retiring nor expiry returns money. No log
+        entry is written.
       security: [{roleToken: []}]
       parameters:
         - {$ref: '#/components/parameters/AgentId'}
@@ -796,8 +840,10 @@ components:
       type: object
       description: >-
         A name and the actions an agent of that kind may take (charter 2.11). The holder of
-        the lease approves each kind once. The same name with another list is not approved.
-        A call for an action outside the caller's kind is refused with `not_permitted`.
+        the lease approves each kind once, and it never changes. A call that gives an
+        approved name another list is refused with `registry_refused`. A different list is a
+        new kind under a new name. A call for an action outside the caller's kind is refused
+        with `not_permitted`.
       x-not-built: The reference implementation has no kinds.
       additionalProperties: false
       required: [name, actions]
@@ -1198,8 +1244,9 @@ components:
         no money and knows no kind, monthly total or purpose.
       description: >-
         The budget comes out of the caller's own. A kind that allows anything the caller's
-        does not is recorded as `createWiderSubordinate`, refused and flagged. A kind not yet
-        approved is held, as is a budget that takes the subordinate's month or the total for
+        does not is recorded as `createWiderSubordinate`, refused and flagged. A kind with a
+        new name is held, an approved name with another list is `registry_refused`, and held
+        too is a budget that takes the subordinate's month or the total for
         one purpose over the threshold. More than the caller holds is `over_budget`.
       additionalProperties: false
       required: [action, resource, kind, budgetMicros, expiresAt]
@@ -1217,8 +1264,9 @@ components:
         required to be the parent before the policies are asked.
       description: >-
         Only the caller's own subordinate, or `foreign_subordinate`. A subordinate whose kind
-        has come to allow more than the caller's is recorded as `fundWiderSubordinate`,
-        refused and flagged. More than the caller holds is `not_permitted`.
+        allows more than the caller's is recorded as `fundWiderSubordinate`, refused and
+        flagged. More than the caller holds is `not_permitted`. A subordinate that has ended
+        takes no money.
       additionalProperties: false
       required: [action, resource, amountMicros]
       properties:
@@ -1228,10 +1276,13 @@ components:
     RetireSubordinate:
       type: object
       x-tier: free
-      x-not-built: Decided and logged. Nobody is retired and no money returns.
+      x-not-built: >-
+        Decided and logged. Nobody is retired and no money returns, after expiry either. An
+        expired agent and those below it are refused.
       description: >-
         Only the caller's own subordinate, or `foreign_subordinate`. Every agent below it is
-        retired with it, and their unspent budgets go back to the caller.
+        retired with it, and their unspent budgets go back to the caller. A subordinate that
+        expires ends the same way with no call.
       additionalProperties: false
       required: [action, resource]
       properties:
@@ -1676,7 +1727,7 @@ components:
     Instance:
       type: object
       additionalProperties: false
-      required: [interfaceVersion, charterVersion, approvalThresholdMicros, leasePeriodSeconds, approvalWaitSeconds, pilotEnded, kinds]
+      required: [interfaceVersion, charterVersion, approvalThresholdMicros, leasePeriodSeconds, approvalWaitSeconds, pilotEnded]
       properties:
         interfaceVersion: {type: string}
         charterVersion: {type: string}
@@ -1815,7 +1866,9 @@ components:
         kind: {$ref: '#/components/schemas/Kind'}
         orchestrator: {type: boolean}
         status:
-          description: An agent under a retired or expired one is not active.
+          description: >-
+            An agent below a retired one reads `retired`, and one below an expired one reads
+            `expired`. Neither holds any unspent budget.
           enum: [active, proposed, expired, retired]
         expiresAt: {type: string, format: date-time}
         balanceMicros: {$ref: '#/components/schemas/Micros'}

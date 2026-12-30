@@ -14,6 +14,7 @@ The charter says what a gateway must do. [policies/](../policies) say which acti
 |---|---|
 | 2.11, one step | `call`, `readCall` |
 | 2.11 and 3.3, human decisions | `listRequests`, `showRequest`, `decide` |
+| 2.11, kinds | `listKinds`, `createSubordinate`, `createRootAgent` |
 | 3.2 delegation | the subordinate actions, `createRootAgent`, `fundAgent`, `retireAgent`, `listAgents`, `readAgent`, `issueCredential` |
 | 3.5 and 3.6, lease and stop | `checkIn`, `readLease`, `stop`, `resume` |
 | 3.7 record | `readAuditHead`, `verifyAuditLog`, `readAuditEntry`, `listForbiddenAttempts` |
@@ -43,7 +44,7 @@ Paths carry the major version. A change breaks a caller if it removes or renames
 7. Resource identifiers are chosen by agents and go into the log. What keeps personal data out of them?
 8. Is a request with no valid token, or a malformed one, logged?
 9. Charter 3.2 gives every agent a scope. Neither the policies nor this interface has one.
-10. Must a subordinate expire no later than its parent?
+10. Is an agent's expiry, and the money that goes back with it, a log entry?
 11. Charter 3.2 limits a subordinate to 25 dollars a month. Is a budget a single transfer or a monthly allowance?
 12. A public page is named by its URL, and an identifier stops at 256 bytes. Is that enough?
 13. How is the instance under test pointed at the suite's stand-ins, and how does the pilot end for a test?
