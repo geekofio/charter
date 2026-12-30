@@ -149,7 +149,8 @@ Only an instance that adopts the reference layers 3 to 5 and this interface must
 - R35. Given a top-level agent, when the holder of the lease retires it, then the agents below it are retired too.
 - R35a. Given a role holder who is not the steward, when they create or fund a top-level agent, then it is refused and nothing changes.
 - R35b. Given top-level allowances that fill the cap, when the steward funds one more, then it is refused with `over_budget`.
-- R36. Given an agent with two levels below it, when it expires, then all three are refused with `expired_agent`, and what they had not spent of the month is its parent's again.- R37. Given allowances that fill the cap, when a top-level agent with a subordinate expires having spent nothing, then the subordinate is refused and the steward can give that room to another agent.
+- R36. Given an agent with two levels below it, when it expires, then all three are refused with `expired_agent`, and what they had not spent of the month is its parent's again.
+- R37. Given allowances that fill the cap, when a top-level agent with a subordinate expires having spent nothing, then the subordinate is refused and the steward can give that room to another agent.
 - R38. Given an expired subordinate, when its parent funds it, then it is refused and no budget changes.
 - R38a. Given a role holder who does not hold the lease, when they retire an agent, then it is refused and the agent may still act.
 
