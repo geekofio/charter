@@ -215,15 +215,15 @@ Every model call is checked and logged. A model call is counted against the cap 
 
 When a human approves an action and the lease has lapsed before the gateway can carry it out, the approval is kept. The gateway carries the action out when the lease is current again, unless the request has expired by then.
 
-An agent's attempt to amend layer 1 or 2 is flagged like a forbidden action. The policies do not express this yet, and it takes effect when they do.
+An agent's attempt to amend layer 1 or 2 is flagged like a forbidden action.
 
-An agent makes a real payment only through the gateway, within its budget and the 25 dollar line. Spending is for one purpose when it is for the same task, or goes to the same supplier within a calendar month. Pay owed to a worker is an obligation and not a spend. It is paid on payday whatever its size, and no person approves each payment. The policies forbid agents every real payment today, and this takes effect when they change.
+An agent makes a real payment only through the gateway, within its budget and the 25 dollar line. Spending is for one purpose when it is for the same task, or goes to the same supplier within a calendar month. Pay owed to a worker is an obligation and not a spend. It is paid on payday whatever its size, and no person approves each payment.
 
 Agents decide, with no human approving each one, which task to offer to whom, what a task pays within the band, whether delivered work is accepted, and which customers and work to take on, except a new customer's first contract. Profile changes still go to a human, and agents never remove anyone. Agents never do paid customer work in place of a person. They find, match and coordinate, and people carry out every task a customer pays for, using whatever tools they choose.
 
 An agent pauses for a person's decision when a job's projected result is worse than planned by more than 10 percent of its price. Planned subsidy counts against the yearly limit in 4.3.
 
-Agents may write to a business about work: to find it, sell it and deliver it. They may reply to anyone who writes to the organization about work. Writing first to a private individual who is not a worker or a tester, and any contact with the press, a regulator or a court, goes through a person. Agents start no voice calls. Contact opens when the pilot ends. The policies forbid all outside contact today, and this takes effect when they change.
+Agents may write to a business about work: to find it, sell it and deliver it. They may reply to anyone who writes to the organization about work. Writing first to a private individual who is not a worker or a tester, and any contact with the press, a regulator or a court, goes through a person. Agents start no voice calls. Contact opens when the pilot ends.
 
 Every message from an agent says it is from an agent of the organization and names a person to reach. That person takes over when the other party asks for one, makes a complaint, or raises the law, the press or a regulator. Being that person is paid coordinating work, offered like any other to workers who want it. Until someone takes it, the steward does it, or a member the oversight body names once it has taken over.
 

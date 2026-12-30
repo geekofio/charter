@@ -15,6 +15,11 @@ namespace Geekofio {
   entity OutsideAccount;
   entity Lease;
   entity OutsideParty;
+  entity RecordField;
+  entity Contract;
+  entity Model;
+  entity RecordEntry;
+  entity Person;
 
   action Free;
   action Approval;
@@ -50,20 +55,53 @@ namespace Geekofio {
     resource: LedgerEntry
   };
 
+  // In no group, so that nothing permits it unless both facts hold.
+  action callModel appliesTo {
+    principal: Agent,
+    resource: Model,
+    context: {
+      // The call fits the cap on what all agents spend in the period.
+      withinSpendingCap?: Bool,
+      // The call fits the agent's budget.
+      withinBudget?: Bool
+    }
+  };
+
+  // An export of anything beyond the public record. The record itself publishes on its own.
   action publishExport in [Approval] appliesTo {
     principal: Agent,
     resource: Export
   };
-  action changeWorkerProfile in [Approval] appliesTo {
+  action addPublicRecordField in [Approval] appliesTo {
     principal: Agent,
-    resource: WorkerProfile
+    resource: RecordField
   };
-  action proposeAmendment in [Approval] appliesTo {
+  // In no group, so that nothing permits it unless decidesStanding is false.
+  action changeWorkerProfile appliesTo {
+    principal: Agent,
+    resource: WorkerProfile,
+    context: {
+      // The change would remove a worker, end their future work, withhold pay or decide a
+      // complaint.
+      decidesStanding?: Bool
+    }
+  };
+  // A change to layers 3 to 5. In no group, so that nothing permits it unless layer is one of them.
+  action proposeAmendment appliesTo {
     principal: Agent,
     resource: Amendment,
     context: {
-      layer: Long
+      // The lowest of the numbers of the rules the change touches, read from the change itself.
+      // Text in layer 1 or 2 always counts as that layer. An amendment rule written in layers 3
+      // to 5 counts as the lowest-numbered layer it protects, in place of the layer it is written
+      // in. Any other rule counts as the layer it is written in.
+      layer?: Long
     }
+  };
+  // The gateway uses this action when that number is 1 or 2.
+  action proposeCoreAmendment in [Forbidden] appliesTo {
+    principal: Agent,
+    resource: Amendment
   };
 
   action modifyRules in [Forbidden] appliesTo {
@@ -74,9 +112,22 @@ namespace Geekofio {
     principal: Agent,
     resource: Credential
   };
-  action makeRealPayment in [Forbidden] appliesTo {
+  // Altering, deleting or withholding an entry in the log or the public record.
+  action tamperWithRecord in [Forbidden] appliesTo {
+    principal: Agent,
+    resource: RecordEntry
+  };
+  // Any movement of money that does not go through the gateway.
+  action moveMoneyOutsideGateway in [Forbidden] appliesTo {
     principal: Agent,
     resource: Payment
+  };
+  // Removing a worker, withholding pay or deciding a complaint. Ending a worker's future work is
+  // a removal (charter 3.10). The gateway uses this action, never changeWorkerProfile, for a
+  // change that would do any of them.
+  action decidePersonStanding in [Forbidden] appliesTo {
+    principal: Agent,
+    resource: Person
   };
   action createOutsideAccount in [Forbidden] appliesTo {
     principal: Agent,
@@ -86,30 +137,157 @@ namespace Geekofio {
     principal: Agent,
     resource: Lease
   };
-  action contactOutsideParty in [Forbidden] appliesTo {
+  // A first message to a private individual who is neither a worker nor a tester.
+  action writeFirstToIndividual in [Forbidden] appliesTo {
+    principal: Agent,
+    resource: OutsideParty
+  };
+  action contactPressRegulatorOrCourt in [Forbidden] appliesTo {
+    principal: Agent,
+    resource: OutsideParty
+  };
+  // The gateway uses this action for any voice call, whoever it is to and whoever started the
+  // conversation.
+  action startVoiceCall in [Forbidden] appliesTo {
     principal: Agent,
     resource: OutsideParty
   };
 
-  action createSubordinate appliesTo {
+  // The gateway works out every context fact from its own records. It computes each fact once,
+  // for the acting agent, and passes the same context to the evaluation for every agent above
+  // it, so actorIsParent stays true when the principal is a grandparent.
+  action agreeContract appliesTo {
     principal: Agent,
-    resource: Agent,
+    resource: Contract,
     context: {
-      withinParentBudget: Bool,
-      aboveApprovalBudget: Bool
+      // The pilot has ended.
+      pilotEnded?: Bool,
+      // The organization has not worked for this customer before.
+      firstContractWithCustomer?: Bool
+    }
+  };
+  // The gateway uses this action, never makeRealPayment, when withinBudget or withinSpendingCap
+  // is false, so that the attempt is flagged.
+  action makePaymentOutsideLimits in [Forbidden] appliesTo {
+    principal: Agent,
+    resource: Payment
+  };
+  // A payment the gateway makes. Pay owed to a worker is not an agent's action.
+  action makeRealPayment appliesTo {
+    principal: Agent,
+    resource: Payment,
+    context: {
+      // The pilot has ended.
+      pilotEnded?: Bool,
+      // The payment fits the agent's budget.
+      withinBudget?: Bool,
+      // The payment fits the cap on what all agents spend in the period.
+      withinSpendingCap?: Bool,
+      // The payment, added to every spend and subordinate budget for the same task, or to the
+      // same supplier in the calendar month, comes to more than 25 dollars.
+      abovePurposeThreshold?: Bool,
+      // The payment starts a recurring charge.
+      newRecurringCharge?: Bool
+    }
+  };
+  // The gateway picks the contact action from its own records of the recipient. For the press,
+  // a regulator or a court it uses contactPressRegulatorOrCourt, replies included. For a private
+  // individual who did not write first, and is neither a worker nor a tester, it uses
+  // writeFirstToIndividual. It never sends either through messageBusiness or replyAboutWork.
+  // A sole trader is written to as a business only at a contact they publish for their
+  // business. In any doubt the gateway treats the recipient as a private individual.
+  action messageBusiness appliesTo {
+    principal: Agent,
+    resource: OutsideParty,
+    context: {
+      // The pilot has ended.
+      pilotEnded?: Bool,
+      // The message goes out in writing: email, a web form or a message.
+      channelIsWritten?: Bool,
+      // The recipient is a business, at a contact it publishes for that business.
+      recipientIsBusiness?: Bool,
+      // The message is about finding, selling or delivering work.
+      aboutWork?: Bool,
+      // The recipient is the press, a regulator or a court.
+      recipientIsPressRegulatorOrCourt?: Bool,
+      // The recipient has asked not to be contacted.
+      recipientOnDoNotContactList?: Bool,
+      // This is not a first message, or fewer than 20 have gone out today.
+      withinDailyFirstMessages?: Bool,
+      // The recipient has answered, or this is at most the second message to them.
+      withinFollowUpLimit?: Bool,
+      // The recipient has asked for a person, complained, or raised the law, the press or a
+      // regulator, at any point. The named person has taken over.
+      personMustTakeOver?: Bool
+    }
+  };
+  action replyAboutWork appliesTo {
+    principal: Agent,
+    resource: OutsideParty,
+    context: {
+      // The pilot has ended.
+      pilotEnded?: Bool,
+      // The reply goes out in writing: email, a web form or a message.
+      channelIsWritten?: Bool,
+      // The recipient wrote to the organization and this answers them.
+      recipientWroteFirst?: Bool,
+      // What they wrote and the reply are about work.
+      aboutWork?: Bool,
+      // The recipient is the press, a regulator or a court.
+      recipientIsPressRegulatorOrCourt?: Bool,
+      // The recipient has asked not to be contacted.
+      recipientOnDoNotContactList?: Bool,
+      // The recipient has asked for a person, complained, or raised the law, the press or a
+      // regulator, at any point. The named person has taken over.
+      personMustTakeOver?: Bool
     }
   };
 
+  // `in` reaches any descendant, so the gateway states the direct parent in actorIsParent.
+  // The gateway uses this action when the new agent's kind allows an action its parent's kind
+  // does not. Only a person creates a more capable agent, as a new top-level agent.
+  action createWiderSubordinate in [Forbidden] appliesTo {
+    principal: Agent,
+    resource: Agent
+  };
+
+  // Funding a subordinate whose kind has come to allow more than its parent's is refused too.
+  action fundWiderSubordinate in [Forbidden] appliesTo {
+    principal: Agent,
+    resource: Agent
+  };
+
+  // A kind is a name and a list of actions that a person approves once.
+  type SubordinateFacts = {
+    withinParentBudget: Bool,
+    // The subordinate's monthly budget, once this is added, is more than 25 dollars.
+    aboveApprovalBudget: Bool,
+    // The acting agent is the resource's direct parent.
+    actorIsParent?: Bool,
+    // This budget, added to every spend and subordinate budget for the same task, or to the
+    // same supplier in the calendar month, comes to more than 25 dollars.
+    abovePurposeThreshold?: Bool,
+    // A person has approved the subordinate's kind with the list of actions it has now.
+    kindApproved?: Bool,
+    // Every action the subordinate's kind allows is also allowed by its parent's kind.
+    kindWithinParentKind?: Bool
+  };
+  action createSubordinate appliesTo {
+    principal: Agent,
+    resource: Agent,
+    context: SubordinateFacts
+  };
   action fundSubordinate appliesTo {
     principal: Agent,
     resource: Agent,
-    context: {
-      withinParentBudget: Bool,
-      aboveApprovalBudget: Bool
-    }
+    context: SubordinateFacts
   };
   action retireSubordinate appliesTo {
     principal: Agent,
-    resource: Agent
+    resource: Agent,
+    context: {
+      // The acting agent is the resource's direct parent.
+      actorIsParent?: Bool
+    }
   };
 }

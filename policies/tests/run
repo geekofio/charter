@@ -1,14 +1,17 @@
 #!/bin/sh
-# Usage: policies/tests/run [cases.json]
+# Usage: policies/tests/run [cases.json ...]
 set -eu
 
 policies=$(cd "$(dirname "$0")/.." && pwd)
-cases=${1:-$policies/tests/cases.json}
+[ "$#" -gt 0 ] || set -- "$policies/tests/cases.json" "$policies/tests/wrong-types.json"
 
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 
-jq -c 'if type == "array" then .[] else error("not an array") end' "$cases" >"$tmp/cases"
+: >"$tmp/cases"
+for file in "$@"; do
+  jq -c 'if type == "array" and length > 0 then .[] else error("not a list of cases") end' "$file" >>"$tmp/cases"
+done
 
 total=0
 failed=0
@@ -35,6 +38,8 @@ while IFS= read -r case <&3; do
     + if .resource == "Agent" then []
       else [{uid: {type: "Geekofio::\(.resource)", id: "r"}, attrs: {}, parents: []}]
       end' >"$tmp/entities.json"
+  # "unvalidated" sends a context the schema would reject, as a faulty gateway might.
+  validate=$(printf '%s\n' "$case" | jq '.unvalidated != true')
 
   wrong=
   for set in permitted autonomous; do
@@ -42,13 +47,15 @@ while IFS= read -r case <&3; do
     status=0
     output=$(cedar authorize \
       --schema "$policies/schema.cedarschema" \
+      --request-validation "$validate" \
       --policies "$policies/$set.cedar" \
       --entities "$tmp/entities.json" \
       --request-json "$tmp/request.json" 2>&1) || status=$?
-    # An evaluation error still exits 0 or 2, so the output must be the bare decision.
-    case "$status:$(printf '%s' "$output" | tr -d '[:space:]')" in
-      0:ALLOW) got=allow ;;
-      2:DENY) got=deny ;;
+    # An evaluation error still exits 0 or 2, so a validated case takes only the bare decision.
+    # An unvalidated one may be denied by the error itself.
+    case "$validate:$status:$(printf '%s' "$output" | tr -d '[:space:]')" in
+      *:0:ALLOW) got=allow ;;
+      *:2:DENY | false:2:DENY*) got=deny ;;
       *) got="error (exit $status: $(printf '%s' "$output" | tr -s '[:space:]' ' '))" ;;
     esac
     [ "$got" = "$want" ] || wrong="$wrong $set: want $want, got $got;"
