@@ -189,7 +189,7 @@ The gateway is ordinary software. It is not an agent.
 
 The oversight body is workers elected by workers. The appeals body is workers elected for that purpose, and is separate from the oversight body. Each has three members elected for two years, and nobody sits on both. An empty seat is filled by election within 30 days. If the oversight body falls below two members, a remaining member holds the lease until the election, and if there is none the longest-serving active worker does. If fewer than six workers will serve, the oversight body is seated first with as many as will serve, at least two, and the outside readers hear appeals until an appeals body can be seated. A body one member short may still decide.
 
-Once the bodies take over, the oversight body holds the lease and the stop control. Ending and approving are not starting: the oversight body may stop the system, retire a top-level agent or lower its allowance, and approve or refuse what is put to it, including a new kind, a new top-level agent and its funding, but it does not originate work, spending or agents. The limit on originating applies to the oversight body once it exists, not to the steward who fills its role before then. It names one of its members to check in, and any member may. From then on, the steward in this charter means the oversight body, and it invites the outside readers. Legal accountability sits where the legal form puts it.
+Once the bodies take over, the oversight body holds the lease and the stop control. Ending and approving are not starting: the oversight body may stop the system, retire a top-level agent or lower its allowance, and approve or refuse what is put to it, including a new kind, a new top-level agent and its funding, but it does not originate work, spending or agents. The limit on originating applies to the oversight body once it exists, not to the steward who fills its role before then. It names one of its members to check in, and any member may. From then on, the steward in this charter means the oversight body, and it invites the outside readers. The steward and the oversight body act through the legal entity once it exists, and the appeals body decides appeals independently of both.
 
 ### 3.2 Delegation
 
@@ -229,9 +229,9 @@ An agent pauses for a person's decision when a job's projected result is worse t
 
 Agents may write to a business about work: to find it, sell it and deliver it. They may reply to anyone who writes to the organization about work. A person who trades alone counts as a business only at a contact they publish for that business. Writing first to a private individual who is not a worker or a tester, and any contact with the press, a regulator or a court, goes through a person. Agents start no voice calls. Contact opens when the pilot ends.
 
-Every message from an agent says it is from an agent of the organization and names a person to reach. That person takes over when the other party asks for one, makes a complaint, or raises the law, the press or a regulator. Being that person is paid coordinating work, offered like any other to workers who want it. Until someone takes it, the steward does it, or a member the oversight body names once it has taken over.
+Every message from an agent says it is from software acting for the organization and names a person to reach. That person takes over when the other party asks for one, makes a complaint, or raises the law, the press or a regulator. Being that person is paid coordinating work, offered like any other to workers who want it. Until someone takes it, the steward does it, or a member the oversight body names once it has taken over.
 
-Anyone who asks not to be contacted is never contacted again by any agent. An unanswered first message gets one follow-up and no more. Agents send no more than 20 first messages in a day, and the gateway refuses the rest.
+A message to someone outside the organization also says how to stop further messages, and it meets the law where the recipient is. Anyone outside the organization who asks not to be contacted is never contacted again by any agent. An unanswered first message gets one follow-up and no more. Agents send no more than 20 first messages in a day, and the gateway refuses the rest.
 
 An agent offers a customer a start date that a current worker can meet, or one that allows for an opening under 5.4.
 
@@ -245,9 +245,11 @@ For each coordinating task agents do, the instance publishes what it measures an
 
 ### 3.4 The steward and the transition
 
-Carries out 2.1 and 2.7.
+Carries out floor 7, 2.1, 2.3 and 2.7.
 
 During the bootstrap phase the founder is steward: the only approver, the holder of the stop control, and the legally accountable person. The steward fills the oversight and appeals roles until those bodies exist, and says so publicly.
+
+Before the pilot ends, a legal entity exists, is insured and can lawfully employ where its workers are. A person records that this is so, and the record is published. Until then agents are refused real payments, contracts and outside messages, and nobody takes on a worker, charges a customer or takes outside money for the organization.
 
 The transition begins with the first outside dollar, whether from a customer or a funder. It also begins when there are twelve active workers, if no outside dollar has arrived. The founder's own money is not outside money.
 
@@ -269,7 +271,7 @@ The gateway acts only while it holds a current lease from the steward, except to
 | 30 days | Compute shuts down. Data and the audit log are kept. |
 | 12 months | Personal data becomes unreadable. The do-not-contact fingerprints are kept and pass with the assets. |
 
-A lapsed lease or a stop halts new work and new spending. It never halts paying what workers are already owed. The gateway keeps paying earned hours on each payday until compute shuts down, and pays out everything owed before it does.
+A lapsed lease or a stop halts new work and new spending. It never halts paying what workers are already owed. The gateway keeps paying earned hours on each payday until compute shuts down, and pays out everything owed before it does. No lapse, stop or shutdown ends a duty the law puts on the organization, and people carry those out whether or not the gateway runs.
 
 The data becomes unreadable through a key that expires when check-ins stop. No person and no job has to act for that. The public record is published entry by entry with no approval, so no one has to publish it at the end. When the lease lapses, the gateway writes a closing entry that gives the dates compute stops and the key expires. Entries not yet published when compute stops are published then, and the record as it stands is the final record.
 
@@ -372,7 +374,7 @@ Three years after the first worker, the organization reviews three things: wheth
 
 Paying the floor reliably means that payroll ran in each of the last 12 months with no pay period missed or short. People are leaving when more than half of those who started went 6 months in a row with no paid hours within a year of starting.
 
-On dissolution, assets go to another conforming instance. If there is none, they go to a charity that gives money or work directly to people in need. It is named in the founding documents and the public record, and the name changes only by ordinary amendment.
+On dissolution, assets go to another conforming instance. If there is none, they go to a charity that gives money or work directly to people in need. It is named in the founding documents and the public record, and the name changes only by ordinary amendment. If the named charity cannot receive the assets or declines them, they go to another charity of the same kind chosen by the oversight body. What is owed is paid before any assets pass, as the law requires, and workers' pay comes before other creditors as far as the law allows. After the bootstrap phase the oversight body winds the organization up.
 
 In a form governed by its workers, members share pay and never the assets. Workers govern and are paid within the band. Surplus is used as 4.4 sets out. Members hold no saleable share and cannot vote to divide the assets. This is written into the founding documents.
 
@@ -404,7 +406,7 @@ The ceiling is 5 times the local living wage. This instance's ratio is measured 
 
 The organization's claim to efficiency has two parts. No one is paid far above the rest and nobody takes profit. And agents find, sell and coordinate the work for less than staff would cost, by an amount that 4.3 measures and does not assume.
 
-The band limits the hourly rate while work is by the task. It moves to annual income when recurring work and salaries begin.
+The band limits the hourly rate while work is by the task. It moves to annual income when recurring work and salaries begin. Where the law gives a worker more than this charter does, the law's terms apply, and the pay ceiling and ratio are measured on the base rate.
 
 When a task's market rate is above the ceiling, the organization takes the work and pays the worker the ceiling. The excess is income like any other, and what is left of it at the end of the year is surplus, used as 4.4 sets out. A worker held at the ceiling may go direct to the customer for the full rate.
 
@@ -550,7 +552,7 @@ Carries out 2.3.
 
 Temporary. These rules end when the pilot does.
 
-Agents find real tasks on public pages only and contact nobody. They read only sources on a published list. The steward adds a source after checking that its terms permit automated reading. The founder and a few outside testers do those tasks as exercises. The steward rates every assignment and carries out about one a week, chosen at random. Nothing is delivered to a customer, and nothing is paid or charged. Testers are told plainly that the pilot is unpaid and experimental.
+Agents find real tasks on public pages only and contact nobody. They read only sources on a published list. The steward adds a source after checking that its terms permit automated reading. The founder and a few outside testers do those tasks as exercises. The steward rates every assignment and carries out about one a week, chosen at random. Nothing is delivered to a customer, and nothing is paid or charged. Testers are told plainly that the pilot is unpaid and experimental. A tester tests without pay, may stop at any time and earns no priority for later paid work. The work a tester produces is used by nobody and sold to nobody, and their ratings and times serve only to measure the pilot.
 
 The founder and the testers may see simulated pay, labeled as simulation, so that they can rate it. Pilot data leaves only as exports the founder has reviewed and approved.
 
