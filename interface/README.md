@@ -23,11 +23,13 @@ The charter says what a gateway must do. [policies/](../policies) say which acti
 
 ## Decided and awaiting the charter's text
 
-Three rules here are decided and not yet in the charter.
+These rules are decided and not yet in the charter.
 
 1. The note on a stop and the reason on a resume are kept like an agent's text: where they can be deleted, with only a fingerprint in the log.
-2. A budget is a monthly allowance, the most an agent may spend in a calendar month, drawn from its parent's month. Unspent room is not carried over.
-3. The holder of the lease retires a top-level agent.
+2. Every agent's budget is a monthly allowance, the most it may spend in a calendar month. A subordinate's is drawn from its parent's month and a top-level agent's from the published monthly cap. Unused room is not carried over.
+3. The total for one purpose counts money actually spent on it, across months and agents. An allowance does not count until it is spent.
+4. The steward creates and funds top-level agents, at every stage, within the cap. The holder of the lease retires them.
+5. The oversight body may stop the system, retire a top-level agent and approve or refuse what is put to it, a new kind included. It originates no work, spending or agents.
 
 ## Changes
 
@@ -49,7 +51,7 @@ Paths carry the major version. A change breaks a caller if it removes or renames
 3. How does a call name the purpose it spends for, so that the total for one purpose can be added up?
 4. How does the gateway know that a recipient is a business and a message is about work, and how do inbound messages arrive?
 5. An agent's token goes only to the program that runs it. Over what channel does that program get it, without a person carrying it and without any agent being able to read it?
-6. How do role holders other than the steward get tokens, and may the appeals body do anything here besides `stop`?
+6. How do role holders other than the steward get tokens, may the appeals body do anything here besides `stop`, and which roles issue an agent's token and set the cap?
 7. Resource identifiers are chosen by agents and go into the log. What keeps personal data out of them?
 8. Is a request with no valid token, or a malformed one, logged?
 9. Charter 3.2 gives every agent a scope. Neither the policies nor this interface has one.
@@ -58,3 +60,6 @@ Paths carry the major version. A change breaks a caller if it removes or renames
 12. A public page is named by its URL, and an identifier stops at 256 bytes. Is that enough?
 13. How is the instance under test pointed at the suite's stand-ins, and how does the pilot end for a test?
 14. Charter 2.11 requires that a person's data can be deleted, that a request not to be contacted is recorded and that a bar on applying again is recorded. No operation here does any of the three. Which belong in this interface?
+15. Charter 3.1 says that once the bodies take over, "steward" means the oversight body, which originates nothing. Who then is the steward who creates and funds top-level agents?
+16. A top-level agent of a new kind needs the lease holder's approval. How does a steward who does not hold the lease put that kind to the holder?
+17. What happens to top-level allowances if the cap is set below their sum?

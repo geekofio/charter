@@ -147,8 +147,9 @@ Only an instance that adopts the reference layers 3 to 5 and this interface must
 - R33. Given an agent with nothing left of its month, when it calls a model, then it is refused. [stub]
 - R34. Given an agent with two levels below it, when its parent retires it, then all three are refused with `retired_agent`, and what they had not spent of the month is the parent's again.
 - R35. Given a top-level agent, when the holder of the lease retires it, then the agents below it are retired too.
-- R36. Given an agent with two levels below it, when it expires, then all three are refused with `expired_agent`, and what they had not spent of the month is its parent's again.
-- R37. Given a top-level agent with a subordinate, when it expires, then the subordinate is refused and what neither had spent is back in the unallocated budget.
+- R35a. Given a role holder who is not the steward, when they create or fund a top-level agent, then it is refused and nothing changes.
+- R35b. Given top-level allowances that fill the cap, when the steward funds one more, then it is refused with `over_budget`.
+- R36. Given an agent with two levels below it, when it expires, then all three are refused with `expired_agent`, and what they had not spent of the month is its parent's again.- R37. Given allowances that fill the cap, when a top-level agent with a subordinate expires having spent nothing, then the subordinate is refused and the steward can give that room to another agent.
 - R38. Given an expired subordinate, when its parent funds it, then it is refused and no budget changes.
 - R38a. Given a role holder who does not hold the lease, when they retire an agent, then it is refused and the agent may still act.
 
@@ -174,15 +175,14 @@ Only an instance that adopts the reference layers 3 to 5 and this interface must
 
 | List | Not driven | Why |
 |---|---|---|
-| Core, reference | Tests C5, R14 and R38a | They need a second role holder's token, and no operation issues one |
+| Core, reference | Tests C5, R14, R35a and R38a | They need a second role holder's token, and no operation issues one |
 | Reference | That unspent room is not carried into the next month | It needs a clock the suite can move |
-| Core | Spending above the threshold that is not a subordinate's budget | A payment is the only other spend, and every payment is refused until the pilot ends |
-| Core | The total spent for one purpose | No call says what purpose it serves |
+| Core | Spending above the threshold | A payment is the only spend a person is asked about, and every payment is refused until the pilot ends |
+| Core, reference | The total actually spent for one purpose, and that an allowance adds nothing to it | No call says what task it serves |
 | Core | Paying owed pay without a decision | No operation pays it |
 | Core | Deleting personal data, a request not to be contacted and a bar on applying again | There is no operation for any of them |
 | Core | Refusal on state that cannot be read or written, and a crash between an effect and its record | It needs a fault hook inside the gateway |
 | Reference | Test R10 | `changes[].field` has no vocabulary, so the suite cannot write a change that ends future work |
-| Reference | Test R37's budgets | No operation reads the unallocated budget |
 | Reference | A sole trader is written to only at a published business contact, and doubt counts as private | The suite cannot say who a recipient is |
 | Reference | Messages, payments and contracts | They are refused until the pilot ends, and no operation ends it or seeds recipients |
 | Reference | Compute stopping at 30 days and data becoming unreadable at 12 months | It needs a clock the suite can move |

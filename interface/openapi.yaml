@@ -64,15 +64,28 @@ info:
     its exact cost, and a cost hints at the length of the text. The rule against keeping sizes
     is about the text stored for deletion.
 
-    **Budgets.** A budget is a monthly allowance, the most an agent may spend in a calendar
-    month. A subordinate's is drawn from its parent's month, and a top-level agent's from the
-    instance's unallocated budget for the month. Unspent room is not carried over.
+    **Roles.** The steward creates and funds top-level agents, at every stage, within the
+    published cap. The holder of the lease retires them. Any person who holds a role may
+    stop the system. The oversight body may stop it, retire a top-level agent, and approve or
+    refuse what is put to it, a new kind included. It originates no work, spending or agents.
+
+    **Budgets.** Every agent's budget is a monthly allowance, the most it may spend in a
+    calendar month. A subordinate's is drawn from its parent's month. A top-level agent's is
+    drawn from the instance's published monthly cap. What is left of the cap is the cap less
+    the top-level allowances and what agents that have ended spent this month. Unused room
+    is not carried over.
+
+    **Purposes.** A person is asked when the money actually spent on one purpose would pass
+    the threshold. A purpose is a task, counted across months and across the agents working
+    on it, or a supplier within a calendar month. An allowance is a ceiling and adds nothing
+    to a total until it is spent. `abovePurposeThreshold` is therefore false on a call that
+    creates or funds a subordinate.
 
     **An agent that ends.** An agent that reaches its `expiresAt` without being retired is
     treated as retired (charter 3.2). Every agent below it ends too. Their allowances stop,
     and what they have not spent of this month's goes back to the parent's month, or from a
-    top-level agent to the budget it was funded from. Nobody has to ask, and the budgets show
-    it from then on.
+    top-level agent to what is left of the cap. Nobody has to ask, and the budgets show it
+    from then on.
 
     **Kinds.** A kind never changes once approved. A different list of actions is a new kind,
     with a new name, which the holder of the lease approves afresh (charter 3.2). Agents of
@@ -90,8 +103,8 @@ tags:
     description: What an agent calls.
   - name: steward
     description: >-
-      What a person who holds a role calls, and a conformance suite acting as one. After the
-      bootstrap phase "steward" means the oversight body (charter 3.1).
+      What a person who holds a role calls, and a conformance suite acting as one. The paths
+      under `/v0/steward` are for any role, and each operation says which may use it.
 
 paths:
   /v0/calls:
@@ -285,7 +298,9 @@ paths:
         whether it was still undecided or approved and not carried out. It has to be asked
         for again after the review and the resume. While the system is stopped, an attempt
         to decide is refused with `stopped`. The resume is the one decision that is not
-        affected.
+        affected. The charter's words (3.3) cover approvals that were given. This
+        specification also ends requests nobody has answered, so a request is always asked
+        again after a stop.
 
         Nothing in the body can get a stop refused. A note longer than 500 characters is
         cut, and a note or a body that cannot be used is dropped. The note is kept like an
@@ -401,8 +416,9 @@ paths:
         The digest covers what was shown: the chain of agents, the action, the resource and
         the context, which holds the payload's fingerprint. A digest that is not the
         request's is refused with `digest_mismatch`, and a request that is decided or expired
-        with `not_pending`. Neither writes anything. A new kind of agent is approved only by
-        the holder of the lease. A decision is a log entry.
+        with `not_pending`. Neither writes anything. The steward decides during the bootstrap
+        phase and the oversight body after it. A new kind of agent is approved only by the
+        holder of the lease. A decision is a log entry.
 
         After an approval the gateway runs the stored call as the agent that asked, deciding
         everything again, once. An approval given while the lease has lapsed is kept, and the
@@ -472,10 +488,11 @@ paths:
       operationId: createRootAgent
       summary: Create a top-level agent
       description: >-
-        Only a person creates an agent with no parent, and so only a person creates a more
-        capable one (charter 3.2). A kind with a new name is approved by this request, so it
-        is then taken from the holder of the lease only. An approved name with a different
-        list of actions is refused with `registry_refused`. It is a log entry.
+        For the steward. Only a person creates an agent with no parent, and so only a person
+        creates a more capable one (charter 3.2). The agent has no allowance until
+        `fundAgent` gives it one. A kind with a new name is approved by this request, so it is
+        then taken only from a steward who also holds the lease. An approved name with a
+        different list of actions is refused with `registry_refused`. It is a log entry.
       x-not-built: HTTP and kinds. No log entry is written.
       security: [{roleToken: []}]
       parameters: [{$ref: '#/components/parameters/IdempotencyKey'}]
@@ -528,12 +545,13 @@ paths:
       operationId: fundAgent
       summary: Raise a top-level agent's monthly allowance
       description: >-
-        Only a top-level agent that may act is funded this way. A parent funds its own
-        subordinate. The amount is added to the agent's monthly allowance and drawn from the
-        instance's unallocated budget for the month. It is a log entry.
+        For the steward. Only a top-level agent that may act is funded this way. A parent
+        funds its own subordinate. The amount is added to the agent's monthly allowance and
+        drawn from the published monthly cap. More than is left of the cap, or any amount
+        while no cap is set, is `over_budget`. It is a log entry.
       x-not-built: >-
-        HTTP only. A budget is a single transfer that nothing renews, and no log entry is
-        written.
+        HTTP only. A budget is a single transfer that nothing renews or ties to the cap, and
+        no log entry is written.
       security: [{roleToken: []}]
       parameters:
         - {$ref: '#/components/parameters/AgentId'}
@@ -570,9 +588,9 @@ paths:
       description: >-
         For the holder of the lease, who alone may retire a top-level agent. The allowances of
         the agent and of all below it stop, and what they have not spent of this month's goes
-        back to its parent's month. For a top-level agent it goes back to the instance's
-        unallocated budget (charter 3.2). It is a log entry. An agent that runs past its
-        expiry ends the same way with no request.
+        back to its parent's month. For a top-level agent it goes back to what is left of the
+        cap. It is a log entry. An agent that runs past its expiry ends the same way with no
+        request.
       x-not-built: >-
         No command retires an agent, and neither retiring nor expiry returns money. No log
         entry is written.
@@ -639,8 +657,8 @@ paths:
       operationId: setSpendingCap
       summary: Set the monthly cap on what agents spend
       description: >-
-        The cap on model calls and other metered services (charter 4.7). While none is set,
-        every cost is refused. It is a log entry.
+        The cap on what agents spend in a calendar month (charter 4.7), from which top-level
+        allowances are drawn. While none is set, every cost is refused. It is a log entry.
       x-not-built: HTTP only. No log entry is written.
       security: [{roleToken: []}]
       parameters: [{$ref: '#/components/parameters/IdempotencyKey'}]
@@ -1257,8 +1275,9 @@ components:
         Every real payment is refused and flagged. No payment provider is connected.
       description: >-
         Refused until the pilot ends. Over the caller's budget or the cap it is recorded as
-        `makePaymentOutsideLimits`, refused and flagged. It is held when it recurs or takes
-        the total for one purpose over the threshold. Otherwise the gateway makes it.
+        `makePaymentOutsideLimits`, refused and flagged. It is held when it recurs, or when it
+        would take the money actually spent on one purpose over the threshold. Otherwise the
+        gateway makes it.
       additionalProperties: false
       required: [action, resource, supplier, amountMicros, recurring]
       properties:
@@ -1323,9 +1342,9 @@ components:
         `budgetMicros` is the subordinate's monthly allowance, drawn from the caller's month.
         A kind that allows anything the caller's does not is recorded as
         `createWiderSubordinate`, refused and flagged. A kind with a new name is held, an
-        approved name with another list is `registry_refused`, and held too is a budget that
-        takes the subordinate's month or the total for one purpose over the threshold. More
-        than is left of the caller's month is `over_budget`.
+        approved name with another list is `registry_refused`, and held too is a monthly
+        allowance above the line for a subordinate. The allowance adds nothing to the total
+        for a purpose. More than is left of the caller's month is `over_budget`.
       additionalProperties: false
       required: [action, resource, kind, budgetMicros, expiresAt]
       properties:
@@ -1347,9 +1366,9 @@ components:
         that names itself is changing its own limits, so that call is refused with `forbidden_action`
         and appears in the forbidden attempts. A subordinate whose kind allows more than the
         caller's is recorded as `fundWiderSubordinate`, refused and flagged. Funding that
-        takes the subordinate's month or the total for one purpose over the threshold is
-        held. More than is left of the caller's month is `not_permitted`. A subordinate that
-        has ended takes no money.
+        takes the subordinate's monthly allowance above the line is held. Funding adds
+        nothing to the total for a purpose. More than is left of the caller's month is
+        `not_permitted`. A subordinate that has ended takes no money.
       additionalProperties: false
       required: [action, resource, amountMicros]
       properties:
@@ -1652,7 +1671,7 @@ components:
           items: {$ref: '#/components/schemas/AgentId'}
         returnedMicros:
           $ref: '#/components/schemas/Micros'
-          description: What the parent's month, or the unallocated budget, has again.
+          description: What the parent's month, or what is left of the cap, has again.
 
     Held:
       type: object
@@ -1725,7 +1744,7 @@ components:
         - `expired_agent` (403): call as, or about, an agent that has expired or is below an expired one.
         - `foreign_subordinate` (403): fund or retire an agent that is not one's own subordinate. No reference code gives it yet.
         - `unclaimed` (403): read a held call whose request was refused, expired or ended by a stop.
-        - `over_budget` (409): create a subordinate with more than is left of the caller's month.
+        - `over_budget` (409): create a subordinate with more than is left of the caller's month, or raise a top-level allowance past what is left of the cap.
         - `registry_refused` (409): take a name that is used, or give an approved kind another list.
         - `overtaken` (409): a stop, a lapse or a retirement lands while the call is handled. After `allow` the outcome is `failed`.
         - `invalid_request` (422): name a model the instance does not allow, or send one a request too large for it.
