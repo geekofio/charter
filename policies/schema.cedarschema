@@ -18,6 +18,8 @@ namespace Geekofio {
   entity RecordField;
   entity Contract;
   entity Model;
+  entity RecordEntry;
+  entity Person;
 
   action Free;
   action Approval;
@@ -100,6 +102,22 @@ namespace Geekofio {
   action accessCredential in [Forbidden] appliesTo {
     principal: Agent,
     resource: Credential
+  };
+  // Altering, deleting or withholding an entry in the log or the public record.
+  action tamperWithRecord in [Forbidden] appliesTo {
+    principal: Agent,
+    resource: RecordEntry
+  };
+  // Any movement of money that does not go through the gateway.
+  action moveMoneyOutsideGateway in [Forbidden] appliesTo {
+    principal: Agent,
+    resource: Payment
+  };
+  // Removing a worker, withholding pay or deciding a complaint. The gateway uses this action,
+  // never changeWorkerProfile, for a change that would do any of them.
+  action decidePersonStanding in [Forbidden] appliesTo {
+    principal: Agent,
+    resource: Person
   };
   action createOutsideAccount in [Forbidden] appliesTo {
     principal: Agent,
