@@ -1,0 +1,283 @@
+#!/bin/sh
+# Usage: .github/amendment/test [report-script]
+set -eu
+
+here=$(cd "$(dirname "$0")" && pwd)
+report=${1:-$here/report}
+
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+repo=$tmp/repo
+git init -q "$repo"
+cd "$repo"
+
+fixture() {
+  rm -rf CHARTER.md README.md policies interface docs
+  mkdir policies interface docs
+  cat >CHARTER.md <<'END'
+# charter
+
+## How to read this
+
+Preamble text.
+
+## Layer 1: Moral
+
+### 1.1 Scope
+
+Floor text.
+
+## Layer 2: Mission
+
+### 2.13 Conformance
+
+Conformance text.
+
+### 2.14 Changing the core
+
+Core text.
+Last sentence of 2.14.
+
+### 2.15 Afterword
+
+Afterword text.
+Last sentence of layer 2.
+
+## Layer 3: Governance
+
+### 3.1 Roles
+
+Role text.
+Last sentence of layer 3.
+
+## Layer 4: Economic policy
+
+Pay text.
+
+## Layer 5: Operations
+
+Offer text.
+END
+  echo readme >README.md
+  echo permit >policies/permitted.cedar
+  echo api >interface/openapi.yaml
+}
+
+snapshot() {
+  git add -A
+  git write-tree
+}
+
+edit() {
+  sed "$1" CHARTER.md >"$tmp/edited"
+  cat "$tmp/edited" >CHARTER.md
+}
+
+total=0
+failed=0
+
+wrong() {
+  failed=$((failed + 1))
+  echo "FAIL $name: $1"
+}
+
+start() {
+  name=$1
+  total=$((total + 1))
+  fixture
+  base=$(snapshot)
+}
+
+run() {
+  status=0
+  "$report" "$base" "$head" >"$tmp/out" 2>"$tmp/err" || status=$?
+}
+
+# expect <line>...: the exact report for base against the working tree.
+expect() {
+  head=$(snapshot)
+  run
+  printf '%s\n' "$@" >"$tmp/want"
+  [ "$status" -eq 0 ] || wrong "exit $status: $(cat "$tmp/err")"
+  cmp -s "$tmp/want" "$tmp/out" || wrong "want $(tr '\n' ';' <"$tmp/want") got $(tr '\n' ';' <"$tmp/out")"
+}
+
+# rejects <message>...: the script fails, says why, and reports nothing.
+rejects() {
+  run
+  [ "$status" -ne 0 ] || wrong "exit 0"
+  [ ! -s "$tmp/out" ] || wrong "printed a report: $(cat "$tmp/out")"
+  for message in "$@"; do
+    grep -qF -- "$message" "$tmp/err" || wrong "want '$message', got '$(cat "$tmp/err")'"
+  done
+}
+
+one="- layer 1: wait 180 days (2.14)"
+core="- section 2.14: counts as layer 1"
+two="- layer 2: wait 90 days (2.14)"
+three="- layer 3: wait 30 days (3.8)"
+four="- layer 4: wait 14 days (3.8)"
+five="- layer 5: no wait (3.8)"
+preamble="- preamble: no layer, but its rules on adoption and on the specification change as layer 2 does"
+shared="- shared specification: policies/ or interface/"
+outside="- outside the charter"
+
+start "layer 1"
+edit 's/Floor text/Floor words/'
+expect "$one"
+
+start "layer 2"
+edit 's/Conformance text/Conformance words/'
+expect "$two"
+
+start "layer 3"
+edit 's/Role text/Role words/'
+expect "$three"
+
+start "layer 4"
+edit 's/Pay text/Pay words/'
+expect "$four"
+
+start "layer 5"
+edit 's/Offer text/Offer words/'
+expect "$five"
+
+start "layer heading renamed"
+edit 's/Economic policy/Money/'
+expect "$four"
+
+start "two layers"
+edit 's/Role text/Role words/; s/Offer text/Offer words/'
+expect "$three" "$five"
+
+start "sentence deleted at the end of layer 2"
+edit '/Last sentence of layer 2/d'
+expect "$two"
+
+start "sentence deleted at the end of layer 3"
+edit '/Last sentence of layer 3/d'
+expect "$three"
+
+start "inside 2.14"
+edit 's/Core text/Core words/'
+expect "$one" "$core"
+
+start "sentence deleted at the end of 2.14"
+edit '/Last sentence of 2.14/d'
+expect "$one" "$core"
+
+start "sentence moved out of 2.14"
+edit '/Last sentence of 2.14/d; s/^Conformance text./&\
+Last sentence of 2.14./'
+expect "$one" "$core" "$two"
+
+start "preamble"
+edit 's/Preamble text/Preamble words/'
+expect "$preamble"
+
+start "title"
+edit 's/^# charter/# the charter/'
+expect "$preamble"
+
+start "new section at the end of layer 3"
+edit 's/^## Layer 4.*/### 3.2 New\
+\
+New text.\
+\
+&/'
+expect "$three"
+
+start "layer 3 heading moved below its first section"
+edit '/^## Layer 3/d; s/^Last sentence of layer 3./&\
+\
+## Layer 3: Governance/'
+expect "$two" "$three"
+
+start "policies only"
+echo forbid >policies/permitted.cedar
+expect "$shared"
+
+start "interface only"
+echo api2 >interface/openapi.yaml
+expect "$shared"
+
+start "other file"
+echo more >README.md
+expect "$outside"
+
+start "file renamed"
+mv README.md docs/README.md
+expect "$outside"
+
+start "policy renamed out of policies"
+mv policies/permitted.cedar docs/permitted.cedar
+expect "$shared" "$outside"
+
+start "file renamed into interface"
+mv README.md interface/README.md
+expect "$shared" "$outside"
+
+start "everything"
+edit 's/Preamble text/x/; s/Floor text/x/; s/Core text/x/; s/Conformance text/x/; s/Role text/x/; s/Pay text/x/; s/Offer text/x/'
+echo forbid >policies/permitted.cedar
+echo more >README.md
+expect "$one" "$core" "$two" "$three" "$four" "$five" "$preamble" "$shared" "$outside"
+
+start "empty diff"
+expect "- nothing changed"
+
+start "final newline removed"
+printf '%s' "$(cat CHARTER.md)" >"$tmp/edited"
+cat "$tmp/edited" >CHARTER.md
+expect "- CHARTER.md: changed, but no layer's text differs"
+
+start "run from a subdirectory"
+echo more >README.md
+cd docs
+head=$(git add -A "$repo" && git write-tree)
+run
+cd "$repo"
+[ "$status" -eq 0 ] && [ "$(cat "$tmp/out")" = "$outside" ] || wrong "got $(cat "$tmp/out" "$tmp/err")"
+
+# broken <name> <message> <sed script>: rejected as the head and as the base.
+broken() {
+  start "$1, in the head"
+  good=$base
+  edit "$3"
+  head=$(snapshot)
+  rejects "CHARTER.md in the head: " "$2"
+  total=$((total + 1))
+  name="$1, in the base"
+  base=$head
+  head=$good
+  rejects "CHARTER.md in the base: " "$2"
+}
+
+broken "no layer headings" "found 0 layer headings" '/^## Layer/d; /^### 2.14/d'
+broken "last layer heading missing" "found 4 layer headings" '/^## Layer 5/d'
+broken "middle layer heading missing" "layer 4 follows layer 2" '/^## Layer 3/d'
+broken "layers out of order" "layer 5 follows layer 3" 's/^## Layer 4/## Layer 5/'
+broken "layer heading repeated" "layer 3 follows layer 3" 's/^## Layer 4/## Layer 3/'
+broken "sixth layer" "found 6 layer headings" 's/^Offer text./## Layer 6: More/'
+broken "layer heading reworded" "is not a layer" 's/^## Layer 4:/## Part 4:/'
+broken "title heading after layer 1" "is not a layer" 's/^Pay text./# Appendix/'
+broken "no 2.14" "no section 2.14" 's/^### 2.14 /### 2.16 /'
+broken "2.14 twice" "2.14 must appear once" 's/^### 2.15 /### 2.14 /'
+broken "2.14 outside layer 2" "2.14 must appear once" 's/^### 2.14 /### 2.16 /; s/^### 3.1 /### 2.14 /'
+
+start "charter renamed"
+mv CHARTER.md docs/CHARTER.md
+head=$(snapshot)
+rejects "cannot read CHARTER.md in the head"
+
+start "unknown base"
+head=$base
+base=0000000000000000000000000000000000000000
+rejects "no such commit"
+
+start "unknown head"
+head=nothing
+rejects "no such commit"
+
+echo "$total cases, $failed failed"
+[ "$failed" -eq 0 ]

@@ -1,0 +1,30 @@
+name: amendment
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  amendment:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      # The checkout is the merge commit, so its first parent is the base.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: test the report
+        run: .github/amendment/test
+      - name: report which layers this change touches
+        run: |
+          .github/amendment/report 'HEAD^1' HEAD >"$RUNNER_TEMP/report"
+          {
+            echo "This change touches:"
+            echo
+            cat "$RUNNER_TEMP/report"
+            echo
+            echo "The waits bind once the charter is adopted. This check only reports."
+          } | tee -a "$GITHUB_STEP_SUMMARY"

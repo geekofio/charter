@@ -1,0 +1,105 @@
+#!/bin/sh
+# Usage: .github/amendment/report <base> <head>
+# Prints which parts of the charter differ between two commits. What it finds never changes the exit status.
+set -eu
+export LC_ALL=C
+
+# layer, days of wait, section of CHARTER.md that sets it
+waits='1 180 2.14
+2 90 2.14
+3 30 3.8
+4 14 3.8
+5 0 3.8'
+
+fail() {
+  echo "amendment: $*" >&2
+  exit 1
+}
+
+[ "$#" -eq 2 ] || fail "usage: report <base> <head>"
+base=$(git rev-parse --verify --quiet "$1^{tree}") || fail "no such commit: $1"
+head=$(git rev-parse --verify --quiet "$2^{tree}") || fail "no such commit: $2"
+root=$(git rev-parse --show-toplevel)
+cd "$root"
+
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+
+split_charter() {
+  mkdir "$2"
+  for part in preamble 1 2 2.14 3 4 5; do : >"$2/$part"; done
+  git cat-file blob "$1:CHARTER.md" >"$2/whole" || fail "cannot read CHARTER.md in $3"
+  awk -v dir="$2" -v where="CHARTER.md in $3" '
+    function bad(why) {
+      print "amendment: " where ": " why > "/dev/stderr"
+      failed = 1
+      exit 1
+    }
+    /^##?#?[ \t]/ { inside = 0 }
+    /^##?[ \t]/ {
+      if ($0 ~ /^## Layer [0-9]+: /) {
+        if ($3 + 0 != layer + 1) bad("line " NR ": layer " $3 + 0 " follows layer " layer + 0)
+        layer++
+      } else if (layer) bad("line " NR ": a heading after layer 1 is not a layer")
+    }
+    /^### 2\.14([ \t]|$)/ {
+      if (layer != 2 || seen++) bad("line " NR ": 2.14 must appear once, in layer 2")
+      inside = 1
+    }
+    { print > (dir "/" (inside ? "2.14" : layer ? layer : "preamble")) }
+    END {
+      if (failed) exit 1
+      if (layer != 5) bad("found " layer + 0 " layer headings, expected 5")
+      if (!seen) bad("no section 2.14")
+    }
+  ' "$2/whole" || exit 1
+}
+
+split_charter "$base" "$tmp/base" "the base"
+split_charter "$head" "$tmp/head" "the head"
+
+differs() {
+  status=0
+  cmp -s "$tmp/base/$1" "$tmp/head/$1" || status=$?
+  [ "$status" -le 1 ] || fail "cannot compare part $1"
+  [ "$status" -eq 1 ]
+}
+
+changed() {
+  status=0
+  git diff --quiet --no-renames --ignore-submodules=none "$base" "$head" -- "$@" || status=$?
+  [ "$status" -le 1 ] || fail "git diff failed"
+  [ "$status" -eq 1 ]
+}
+
+layer() {
+  row=$(printf '%s\n' "$waits" | awk -v layer="$1" '$1 == layer')
+  days=${row#* }
+  days=${days% *}
+  if [ "$days" -eq 0 ]; then wait="no wait"; else wait="wait $days days"; fi
+  echo "- layer $1: $wait (${row##* })"
+}
+
+: >"$tmp/found"
+{
+  if differs 1 || differs 2.14; then layer 1; fi
+  if differs 2.14; then echo "- section 2.14: counts as layer 1"; fi
+  for number in 2 3 4 5; do
+    if differs "$number"; then layer "$number"; fi
+  done
+  if differs preamble; then
+    echo "- preamble: no layer, but its rules on adoption and on the specification change as layer 2 does"
+  fi
+  # A final newline or a file mode can change without any part differing.
+  if changed CHARTER.md && ! { differs preamble || differs 1 || differs 2 || differs 2.14 ||
+    differs 3 || differs 4 || differs 5; }; then
+    echo "- CHARTER.md: changed, but no layer's text differs"
+  fi
+  if changed policies interface; then echo "- shared specification: policies/ or interface/"; fi
+  if changed . ':(exclude)CHARTER.md' ':(exclude)policies' ':(exclude)interface'; then
+    echo "- outside the charter"
+  fi
+} >"$tmp/found"
+
+[ -s "$tmp/found" ] || echo "- nothing changed" >"$tmp/found"
+cat "$tmp/found"
