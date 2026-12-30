@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.4.0](https://github.com/geekofio/charter/compare/v0.3.0...v0.4.0) (2026-12-30)
+
+
+### Features
+
+* **charter:** cap metered running costs instead of holding them for a human ([#16](https://github.com/geekofio/charter/issues/16)) ([4af3dbc](https://github.com/geekofio/charter/commit/4af3dbcc529c260a16ac1fe383e240ec45d02bd0))
+* **policies:** bring the policies up to the rewritten charter ([#15](https://github.com/geekofio/charter/issues/15)) ([3622f34](https://github.com/geekofio/charter/commit/3622f34e11ff4821a019e775c92644896759ef75))
+
 ## [0.3.0](https://github.com/geekofio/charter/compare/v0.2.1...v0.3.0) (2026-12-30)
 
 
