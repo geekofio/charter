@@ -28,8 +28,13 @@ when
   context has actorIsParent &&
   context.actorIsParent &&
   context.withinParentBudget &&
+  (context.aboveApprovalBudget == true ||
+   context.aboveApprovalBudget == false) &&
   context has abovePurposeThreshold &&
+  (context.abovePurposeThreshold == true ||
+   context.abovePurposeThreshold == false) &&
   context has kindApproved &&
+  (context.kindApproved == true || context.kindApproved == false) &&
   context has kindWithinParentKind &&
   context.kindWithinParentKind
 };
@@ -48,8 +53,13 @@ when
   context has actorIsParent &&
   context.actorIsParent &&
   context.withinParentBudget &&
+  (context.aboveApprovalBudget == true ||
+   context.aboveApprovalBudget == false) &&
   context has abovePurposeThreshold &&
+  (context.abovePurposeThreshold == true ||
+   context.abovePurposeThreshold == false) &&
   context has kindApproved &&
+  (context.kindApproved == true || context.kindApproved == false) &&
   context has kindWithinParentKind &&
   context.kindWithinParentKind
 };
@@ -76,7 +86,12 @@ permit (
   action == Geekofio::Action::"agreeContract",
   resource
 )
-when { context has firstContractWithCustomer };
+when
+{
+  context has firstContractWithCustomer &&
+  (context.firstContractWithCustomer == true ||
+   context.firstContractWithCustomer == false)
+};
 
 // Charter 3.3 and 4.7, real payments within budget
 @id("permit-payment-within-budget")
@@ -92,7 +107,10 @@ when
   context has withinSpendingCap &&
   context.withinSpendingCap &&
   context has abovePurposeThreshold &&
-  context has newRecurringCharge
+  (context.abovePurposeThreshold == true ||
+   context.abovePurposeThreshold == false) &&
+  context has newRecurringCharge &&
+  (context.newRecurringCharge == true || context.newRecurringCharge == false)
 };
 
 // Charter 3.3, writing to a business about work
@@ -145,14 +163,14 @@ when
   !context.personMustTakeOver
 };
 
-// Charter 3.3 and 4.7, model calls stay within the spending cap and the agent's budget
-@id("forbid-model-call-over-limits")
-forbid (
-  principal,
+// Charter 3.3 and 4.7, model calls within the spending cap and the agent's budget
+@id("permit-model-call")
+permit (
+  principal is Geekofio::Agent,
   action == Geekofio::Action::"callModel",
   resource
 )
-unless
+when
 {
   context has withinSpendingCap &&
   context.withinSpendingCap &&
@@ -168,20 +186,17 @@ forbid (
   resource
 );
 
-// Charter 3.8, layers 1 and 2 are proposed by human members
-@id("forbid-agent-amending-core")
-forbid (
-  principal,
-  action == Geekofio::Action::"proposeAmendment",
-  resource
-)
-when { context.layer < 3 || context.layer > 5 };
-
-// Charter 3.8, layers 3 and 4 are proposed by the orchestrator
-@id("forbid-non-orchestrator-amending-governance")
-forbid (
+// Charter 3.8 and 3.3, any agent proposes for layer 5, the orchestrator for layers 3 and 4
+@id("permit-amendment-proposal")
+permit (
   principal is Geekofio::Agent,
   action == Geekofio::Action::"proposeAmendment",
   resource
 )
-when { context.layer < 5 && !principal.orchestrator };
+when
+{
+  context has layer &&
+  context.layer >= 3 &&
+  context.layer <= 5 &&
+  (context.layer == 5 || principal.orchestrator)
+};

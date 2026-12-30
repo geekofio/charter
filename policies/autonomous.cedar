@@ -146,14 +146,14 @@ when
   !context.personMustTakeOver
 };
 
-// Charter 3.3 and 4.7, model calls stay within the spending cap and the agent's budget
-@id("forbid-model-call-over-limits")
-forbid (
-  principal,
+// Charter 3.3 and 4.7, model calls within the spending cap and the agent's budget
+@id("permit-model-call")
+permit (
+  principal is Geekofio::Agent,
   action == Geekofio::Action::"callModel",
   resource
 )
-unless
+when
 {
   context has withinSpendingCap &&
   context.withinSpendingCap &&
@@ -168,21 +168,3 @@ forbid (
   action in Geekofio::Action::"Forbidden",
   resource
 );
-
-// Charter 3.8, layers 1 and 2 are proposed by human members
-@id("forbid-agent-amending-core")
-forbid (
-  principal,
-  action == Geekofio::Action::"proposeAmendment",
-  resource
-)
-when { context.layer < 3 || context.layer > 5 };
-
-// Charter 3.8, layers 3 and 4 are proposed by the orchestrator
-@id("forbid-non-orchestrator-amending-governance")
-forbid (
-  principal is Geekofio::Agent,
-  action == Geekofio::Action::"proposeAmendment",
-  resource
-)
-when { context.layer < 5 && !principal.orchestrator };

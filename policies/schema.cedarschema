@@ -55,8 +55,8 @@ namespace Geekofio {
     resource: LedgerEntry
   };
 
-  // Free only while both facts hold. A forbid policy refuses it otherwise.
-  action callModel in [Free] appliesTo {
+  // In no group, so that nothing permits it unless both facts hold.
+  action callModel appliesTo {
     principal: Agent,
     resource: Model,
     context: {
@@ -80,13 +80,13 @@ namespace Geekofio {
     principal: Agent,
     resource: WorkerProfile
   };
-  // A change to layers 3 to 5.
-  action proposeAmendment in [Approval] appliesTo {
+  // A change to layers 3 to 5. In no group, so that nothing permits it unless layer is one of them.
+  action proposeAmendment appliesTo {
     principal: Agent,
     resource: Amendment,
     context: {
       // The highest layer the change touches, read from the change itself.
-      layer: Long
+      layer?: Long
     }
   };
   // The gateway uses this action for any change that touches layer 1 or 2.
