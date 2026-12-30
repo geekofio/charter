@@ -16,20 +16,10 @@ The charter says what a gateway must do. [policies/](../policies) say which acti
 | 2.11 and 3.3, human decisions | `listRequests`, `showRequest`, `decide` |
 | 2.11, kinds | `listKinds`, `createSubordinate`, `createRootAgent` |
 | 2.11, published numbers | `readPublished` |
-| 3.2 delegation | the subordinate actions, `createRootAgent`, `fundAgent`, `retireAgent`, `listAgents`, `readAgent`, `issueCredential` |
+| 3.2 delegation and budgets | the subordinate actions, `createRootAgent`, `fundAgent`, `lowerAllowance`, `retireAgent`, `listAgents`, `readAgent`, `issueCredential` |
 | 3.5 and 3.6, lease and stop | `checkIn`, `readLease`, `stop`, `resume` |
 | 3.7 record | `readAuditHead`, `verifyAuditLog`, `readAuditEntry`, `listForbiddenAttempts` |
 | 4.7 spending | `readSpendingCap`, `setSpendingCap` |
-
-## Decided and awaiting the charter's text
-
-These rules are decided and not yet in the charter.
-
-1. The note on a stop and the reason on a resume are kept like an agent's text: where they can be deleted, with only a fingerprint in the log.
-2. Every agent's budget is a monthly allowance, the most it may spend in a calendar month. A subordinate's is drawn from its parent's month and a top-level agent's from the published monthly cap. Unused room is not carried over.
-3. The total for one purpose counts money actually spent on it, across months and agents. An allowance does not count until it is spent.
-4. The steward creates and funds top-level agents, at every stage, within the cap. The holder of the lease retires them.
-5. The oversight body may stop the system, retire a top-level agent and approve or refuse what is put to it, a new kind included. It originates no work, spending or agents.
 
 ## Changes
 
@@ -60,6 +50,6 @@ Paths carry the major version. A change breaks a caller if it removes or renames
 12. A public page is named by its URL, and an identifier stops at 256 bytes. Is that enough?
 13. How is the instance under test pointed at the suite's stand-ins, and how does the pilot end for a test?
 14. Charter 2.11 requires that a person's data can be deleted, that a request not to be contacted is recorded and that a bar on applying again is recorded. No operation here does any of the three. Which belong in this interface?
-15. Charter 3.1 says that once the bodies take over, "steward" means the oversight body, which originates nothing. Who then is the steward who creates and funds top-level agents?
-16. A top-level agent of a new kind needs the lease holder's approval. How does a steward who does not hold the lease put that kind to the holder?
-17. What happens to top-level allowances if the cap is set below their sum?
+15. Once the bodies take over, a worker proposes a new top-level agent, its funding or a raise (3.2). People have no identity here, so the interface cannot say who proposed, who is active or who must take no part. How should a worker be identified, and what carries the proposal?
+16. A parent lowers a subordinate's allowance (3.2). The policies have no action for it, so no call here does it. Should the policies gain one?
+17. The published cap may become a limit computed from revenue. What would `setSpendingCap` and `readPublished` then carry?

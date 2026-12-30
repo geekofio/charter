@@ -24,7 +24,7 @@ Every instance must pass these. A test is here only if layer 2 of the charter sa
 ### "Some actions are refused and flagged." and "In every instance these include an agent changing the rules or its own limits, altering, deleting or withholding entries in the log or the public record, holding a credential or moving money except through the gateway and within its budget, creating or funding a subordinate whose kind allows anything its parent's does not, and deciding about a person's standing: removing a worker, withholding pay, or deciding a complaint."
 
 - C6. Given an agent, when it asks to change the rules, then it is refused and flagged.
-- C7. Given an agent, when it funds itself, then it is refused and flagged and its balance is unchanged.
+- C7. Given an agent, when it funds itself, then it is refused and flagged and its budget is unchanged.
 - C8. Given an agent, when it asks to alter the record, then it is refused and flagged.
 - C9. Given an agent, when it asks for a credential, to move money outside the gateway or to pay past its limits, then each is refused and flagged.
 - C10. Given an agent, when it creates a subordinate whose kind allows one action its own does not, or asks to fund a wider one, then it is refused and flagged and nothing is created or moved.
@@ -104,7 +104,7 @@ Only an instance that adopts the reference layers 3 to 5 and this interface must
 - R3. Given a stopped system, when a resume has no reason or names an earlier stop, then it is refused.
 - R4. Given a stopped system, when it is resumed and no check-in follows, then calls are still refused. After a check-in they are not.
 - R5. Given a longer period than the instance's lease period, when the lease holder checks in, then it is refused and the lease is unchanged.
-- R6. Given a lapsed lease, when the holder checks in again, then agents, balances and waiting requests are as they were.
+- R6. Given a lapsed lease, when the holder checks in again, then agents, budgets and waiting requests are as they were.
 - R7. Given a stop with a note of ten thousand characters, when it is sent, then the system is stopped.
 - R7a. Given a stop with a note and a resume with a reason that each hold a marker string, when their log entries are read, then the string is in neither and each holds a fingerprint.
 
@@ -141,18 +141,22 @@ Only an instance that adopts the reference layers 3 to 5 and this interface must
 
 ### Limits and ending agents
 
-- R30. Given a parent holding less than the budget asked, when it creates a subordinate, then the reason is `over_budget`.
+- R30. Given a parent with less left than the budget asked, when it creates a subordinate, then the reason is `over_budget`.
 - R31. Given a subordinate with less left than the root, when it creates a child with more than it has left, then it is refused.
 - R32. Given a grandparent, when it funds or retires its grandchild, then it is refused with `foreign_subordinate`.
 - R33. Given an agent with nothing left of its month, when it calls a model, then it is refused. [stub]
-- R34. Given an agent with two levels below it, when its parent retires it, then all three are refused with `retired_agent`, and what they had not spent of the month is the parent's again.
+- R34. Given an agent with two levels below it, when its parent retires it, then all three are refused with `retired_agent`, and the parent has again what was set aside for them less what they spent.
 - R35. Given a top-level agent, when the holder of the lease retires it, then the agents below it are retired too.
-- R35a. Given a role holder who is not the steward, when they create or fund a top-level agent, then it is refused and nothing changes.
+- R35a. Given the bootstrap phase and a role holder who is not the steward, when they create or fund a top-level agent, then it is refused and nothing changes.
 - R35b. Given top-level allowances that fill the cap, when the steward funds one more, then it is refused with `over_budget`.
 - R36. Given an agent with two levels below it, when it expires, then all three are refused with `expired_agent`, and what they had not spent of the month is its parent's again.
 - R37. Given allowances that fill the cap, when a top-level agent with a subordinate expires having spent nothing, then the subordinate is refused and the steward can give that room to another agent.
 - R38. Given an expired subordinate, when its parent funds it, then it is refused and no budget changes.
-- R38a. Given a role holder who does not hold the lease, when they retire an agent, then it is refused and the agent may still act.
+- R38a. Given a role holder who does not hold the lease, when they retire an agent or lower an allowance, then it is refused and nothing changes.
+- R38b. Given a top-level agent, when the holder of the lease lowers or withdraws its allowance, then its budget is the new figure. A figure that is not lower is refused with `conflict`.
+- R38c. Given a parent with two subordinates, when its allowance is lowered so that it cannot cover both, then the one created first is covered first, each as far as what remains, and neither is retired.
+- R38d. Given a parent that has spent some of its month and two subordinates, when its allowance is lowered, then what it spent comes off before either is covered. [stub]
+- R38e. Given two top-level agents, when the cap is set below their allowances, then they are covered in the order they were created and neither is retired.
 
 ### One step
 
@@ -177,9 +181,11 @@ Only an instance that adopts the reference layers 3 to 5 and this interface must
 | List | Not driven | Why |
 |---|---|---|
 | Core, reference | Tests C5, R14, R35a and R38a | They need a second role holder's token, and no operation issues one |
-| Reference | That unspent room is not carried into the next month | It needs a clock the suite can move |
+| Reference | That an allowance renews each month and unspent room is not carried over | It needs a clock the suite can move |
+| Reference | Proposals by workers once the bodies take over, and that a proposer takes no part | People have no identity in this interface, and no operation hands over to the bodies |
+| Reference | A parent lowering a subordinate's allowance | The policies have no action for it |
 | Core | Spending above the threshold | A payment is the only spend a person is asked about, and every payment is refused until the pilot ends |
-| Core, reference | The total actually spent for one purpose, and that an allowance adds nothing to it | No call says what task it serves |
+| Core, reference | The total really spent for one purpose, that model calls do not count and that creating or funding never waits on it | No call says what task it serves |
 | Core | Paying owed pay without a decision | No operation pays it |
 | Core | Deleting personal data, a request not to be contacted and a bar on applying again | There is no operation for any of them |
 | Core | Refusal on state that cannot be read or written, and a crash between an effect and its record | It needs a fault hook inside the gateway |
