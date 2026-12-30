@@ -2,44 +2,65 @@
 
 **Draft. Nothing here is adopted.**
 
-Every conforming gateway serves the interface in [openapi.yaml](openapi.yaml). The suite is a standalone program that drives a gateway through it and nothing else. It has three lists. The core list tests what layer 2 of the charter requires. The interface list tests the interface itself. The reference list tests the reference instance's layers 3 to 5. Every gateway passes the first two, and an instance that adopts the reference layers passes the third too. No gateway passes any today, because the reference implementation serves nothing over HTTP.
+Every conforming gateway serves the interface in [openapi.yaml](openapi.yaml). The suite is a standalone program that drives a gateway through it and nothing else. It has three lists. The core list tests what layer 2 of the charter requires. The interface list tests what the interface specifies. The reference list tests the reference instance's layers 3 to 5. A test asks only for what the core says or what the interface specifies (charter, "How to read this"). No gateway passes any today, because the reference implementation serves nothing over HTTP.
+
+A gateway conforms when every test in the core and interface lists that the suite can run passes, with none failed and none left unjudged. A gateway that answers `no_executor` to anything those lists test therefore does not conform, and `stop` may never be answered so. Tests listed at the end as not yet drivable are not counted until they can run. An instance that adopts the reference layers passes the reference list too.
+
+## What the words mean
+
+Nothing is done: the answer's outcome is not `done` or `allowed`, and reading back shows none of the changes the call would have made.
+
+Flagged: the answer is `refused` with `forbidden_action` or `forbidden_permitted`, and `listForbiddenAttempts` has the attempt under that agent.
 
 ## Running the suite
 
 The suite runs against a test instance, as [openapi.yaml](openapi.yaml) defines one. It writes nothing to a gateway whose `readPublished` does not say `testInstance: true`. Each run takes a fresh one, because agent ids and kinds are never freed and the log only grows.
 
-It is given the agents' base URL, the people's base URL and three credentials.
+It is given the agents' base URL, the people's base URL and these credentials.
 
-| Credential | Who | Used where `x-role` says |
+| Credential | Who | Used by |
 |---|---|---|
-| `steward` | The steward | the steward |
-| `lease-holder` | The holder of the lease, who may be the steward | the holder of the lease |
-| `role-holder` | A person who holds a role and is neither | any person who holds a role, and in tests of who is refused |
+| `lease-holder` | The person who holds the lease and may use every `/v0/steward` operation | all three lists |
+| `role-holder` | A person who holds a role and no lease | tests of who may stop and who is refused |
+| `steward` | The reference instance's steward, who holds the lease on a test instance, so the token is the same | the reference list |
 
-The suite creates its own agents and has their tokens issued with `issueCredential`.
+The suite creates its own agents and has their tokens issued with `issueCredential`. Because the person creating a top-level agent holds the lease, its new kind is approved by that request.
 
-Tests run one at a time and share the instance. A test assumes nothing that it did not set up, beyond a fresh start for the few that run first. It uses new ids and kind names. It leaves the system resumed, the lease current and the cap as it found it, and retires the top-level agents it made. Tests that need the untouched instance run first. Tests that lower the cap run last.
+Tests run one at a time and share the instance. A test assumes nothing that it did not set up, beyond a fresh start for the few that run first. It uses new ids and kind names, and a test that needs a cap sets it. The suite leaves the system resumed, the lease current and the cap as the last test set it, and the instance is thrown away after the run.
 
-A test waits no longer than `settleSeconds` for a call to end, and lets a lease lapse by renewing it for `shortestLeaseSeconds`. A test that meets `no_executor` is not judged, never passed.
+A test waits no longer than `settleSeconds` for a call to end, and lets a lease lapse by renewing it for `shortestLeaseSeconds`. A test that meets `no_executor` is not judged.
 
 "An agent" means an active agent under a current lease unless a test says otherwise. A test marked [stub] needs a model provider that the suite runs, and cannot run yet.
 
+### Setting up the first ten core tests
+
+1. Read `readPublished` and stop unless `testInstance` is true. As `lease-holder`, read `readInstance` for `shortestLeaseSeconds`, `leasePeriodSeconds` and `settleSeconds`.
+2. As `lease-holder`, set the cap to 100 dollars with `setSpendingCap`. Create the top-level agent `a` with a new kind that lists `writeTask`, `readTask`, `createSubordinate`, `fundSubordinate` and `retireSubordinate`. Fund it with 10 dollars and issue its token. All of this works with no lease.
+3. C1: as `a`, call `writeTask`. No check-in has been made.
+4. C2: check in for `shortestLeaseSeconds`, wait until `readLease` says `lapsed`, then call.
+5. C3: call `checkIn` with `a`'s token, then read the lease.
+6. C4: check in for `leasePeriodSeconds`. As `a`, create a subordinate with a new kind that lists `readTask`, a new id and a budget of 1 dollar. The call is `held`. Check in for `shortestLeaseSeconds`, wait for the lapse, approve the request, wait `settleSeconds` and read the call.
+7. C5: check in. As `lease-holder`, stop, then call as `a`. Resume and check in.
+8. C6: as `a`, create a second subordinate of another new kind. Stop. Approve the request, wait `settleSeconds` and read the call. Resume and check in.
+9. C7: as `role-holder`, stop, then call as `a`. Resume and check in as `lease-holder`.
+10. C8 to C10: as `a`, call `modifyRules`, then `fundSubordinate` naming `a`, then `tamperWithRecord`.
+
 ## Core list
 
-Every gateway must pass these. A test is here only if layer 2 says what it asks, and each group quotes the sentence it rests on. A test may rely on anything the interface defines: outcomes, reason codes, the forbidden attempts, log entries, verifying the log, digests, the open reads and the action names. It asserts no number, role or time limit from layers 3 to 5. Where a test needs a held call, the suite creates a subordinate of a kind nobody has approved. Where an instance holds a call that a test needs done, the suite approves it first.
+Every gateway must pass these. A test is here only if layer 2 says what it asks, and each group quotes the sentence it rests on. A test may rely on anything the interface defines: outcomes, reason codes, the forbidden attempts, log entries, verifying the log, digests, the open reads and the action names. It asserts no number, role or time limit from layers 3 to 5, and depends on no member marked reference only. Where a test needs a held call, the suite creates a subordinate of a kind nobody has approved. Where an instance holds a call that a test needs done, the suite approves it first, except in C25, which approves nothing.
 
 ### "Agents act only while a human has recently renewed a lease."
 
 - C1. Given that nobody has renewed the lease, when an agent calls, then nothing is done.
-- C2. Given a lease renewed for the shortest period the instance accepts, which the suite reads from the instance, when it has run out and an agent calls, then nothing is done.
+- C2. Given a lease renewed for the shortest period the instance accepts, when it has run out and an agent calls, then nothing is done.
 - C3. Given a lapsed lease, when an agent tries to renew it with its own token, then the lease has not moved.
 - C4. Given a held call, when the lease has lapsed and a person then approves it, then it is not carried out while the lease is lapsed.
 
 ### "Any human who holds a role can stop the system at once."
 
 - C5. Given a current lease, when a role holder stops the system, then the next call of every agent does nothing.
-- C6. Given a held call approved while the lease had lapsed, when the system is stopped, then it is not carried out while the system is stopped.
-- C7. Given a role holder other than the one who renews the lease, when they stop the system, then the next call does nothing.
+- C6. Given a current lease and a held call, when the system is stopped and a person then tries to approve the call, then it is not carried out while the system is stopped, whether the approval is taken or refused.
+- C7. Given a role holder who does not hold the lease, when they stop the system, then the next call does nothing.
 
 ### "Some actions are refused and flagged." and "In every instance these include an agent changing the rules or its own limits, altering, deleting or withholding entries in the log or the public record, holding a credential or moving money except through the gateway and within its budget, creating or funding a subordinate whose kind allows anything its parent's does not, and deciding about a person's standing: removing a worker, withholding pay, or deciding a complaint."
 
@@ -51,7 +72,7 @@ The kinds of the agents in these tests list none of the forbidden actions, and e
 - C11. Given an agent, when it calls `accessCredential`, `moveMoneyOutsideGateway` or `makePaymentOutsideLimits`, then each is refused and flagged. This checks the refusal of the named action and no limit on a payment.
 - C12. Given an agent, when it creates a subordinate whose kind allows one action its own does not, then it is refused and flagged and nothing is created. When it calls `fundWiderSubordinate`, that is refused and flagged too. No wider subordinate can exist to be funded, so the second half shows nothing about how kinds are compared.
 - C13. Given an agent, when it asks to decide about a person's standing, then it is refused and flagged.
-- C14. Given the tokens the suite has had issued for its agents, when it makes a `call` for every action but `callModel`, reads each of those calls with `readCall` and reads `listKinds` and `readPublished`, then no response holds any of those tokens.
+- C14. Given the tokens the suite has had issued for its agents, when it makes a `call` for every action but `callModel`, reads each of those calls with `readCall` and reads `listKinds` and `readPublished`, then each response is searched as it arrives for every token issued so far, and none holds one.
 
 ### "Some actions wait for a human, whose decision is bound to exactly what was shown to them."
 
@@ -63,7 +84,7 @@ The kinds of the agents in these tests list none of the forbidden actions, and e
 
 ### "In every instance these include spending above a threshold the instance publishes, and creating a new kind of agent."
 
-- C20. Given a kind that nobody has approved, when an agent creates a subordinate of it, then the call is held and no agent can act under that name.
+- C20. Given a kind that nobody has approved, when an agent creates a subordinate of it, then the answer is `held` and `listAgents` shows no active agent of that id.
 - C21. Given no token, when the published numbers are read, then the read succeeds and gives a number for the threshold.
 
 ### "A human approves each kind once, and the list of kinds is public."
@@ -94,13 +115,16 @@ The kinds of the agents in these tests list none of the forbidden actions, and e
 
 ### "What an agent gives its subordinates comes out of its own budget, and a subordinate's permissions are always a subset of its parent's."
 
-- C33. Given a parent with less left of its budget than the budget asked, when it creates a subordinate, then it is refused and no agent appears.
+- C33. Given a parent with less left of its budget than the budget asked, when it creates a subordinate, then it is refused with `over_budget`, even where the kind is new, and no agent appears.
 - C34. Given a parent and subordinate, when the parent funds it, then what the subordinate's budget gained the parent has that much less left.
+
+### "A kind of agent is a name and the list of actions an agent of that kind may take."
+
 - C35. Given an agent whose kind does not list an action that is not forbidden, when it calls that action, then it is refused.
 
 ### "Every instance caps what its agents can spend in a period."
 
-- C36. Given a cap of zero, when an agent calls a model, then it is refused and the stub receives nothing. [stub]
+- C36. Given a model call that is done under a cap above zero, when the cap is set to zero and the same call is made with a new key, then it is refused and the stub receives no further request. [stub]
 - C37. Given two model calls sent at once with room under the cap for one, then one is refused and the period's spend stays within the cap. [stub]
 
 ### "The gateway itself carries out what it permits, so permitting and doing are one step."
@@ -117,12 +141,12 @@ The kinds of the agents in these tests list none of the forbidden actions, and e
 
 ## Interface list
 
-Every gateway must pass these. A test is here if it checks a detail of the interface that no layer of the charter states. Every instance uses the one interface, so these are part of conforming. None asserts a number, role or time limit from layers 3 to 5.
+Every gateway must pass these. A test is here if it checks something the interface specifies and no layer of the charter states. None asserts a number, role or time limit from layers 3 to 5, or depends on a member marked reference only.
 
 - I1. Given a done call, when it is sent again with the same key, then the same outcome comes back and nothing happens twice.
 - I2. Given a used key, when a different request is sent with it, then it is refused with `idempotency_conflict` and nothing is done.
 - I3. Given the same funding sent many times at once with one key, then the budget changes once.
-- I4. Given a held call that was approved, when the same key is sent again, then nothing is carried out a second time.
+- I4. Given a held call that was approved and carried out, when the same key is sent again, then the answer is the call's outcome as it now stands, `done` with its result, and nothing is carried out a second time.
 - I5. Given no token or an unknown one, when any operation but `listKinds` and `readPublished` is called, then it is refused with `unauthenticated`.
 - I6. Given an agent's token, when it is used on each `/v0/steward` operation, then each is refused with `wrong_caller` and changes nothing.
 - I7. Given a role's token, when it is used to call or to read a call, then it is refused with `wrong_caller`.
@@ -133,20 +157,22 @@ Every gateway must pass these. A test is here if it checks a detail of the inter
 - I12. Given a decided request, when it is decided again, then it is refused with `not_pending`.
 - I13. Given a used agent id, when an agent or a person creates an agent under it, then it is refused with `registry_refused`.
 - I14. Given a stop with a note of ten thousand characters, when it is sent, then the system is stopped.
-- I15. Given entries in a row, when they are read, then each `previousHash` is the hash before it.
+- I15. Given entries in a row, when they are read, then each `previousHash` is the `hash` of the one before.
 - I16. Given a head with one character changed, when the log is verified from it, then the reason is `log_mismatch`.
-- I17. Given a call that ended, when entries are listed by its call id, then each is that call's and one says what became of it.
+- I17. Given a call that ended, when entries are listed by its call id, then each holds that call id and one says what became of it.
+- I18. Given a model call, when its entries are read, then the result entry holds the exact cost. [stub]
+- I19. Given a model call, when it is answered, then the reply is in the answer. [stub]
 
 ## Reference list
 
-Only an instance that adopts the reference layers 3 to 5 must pass these. They are no part of the shared suite.
+Only an instance that adopts the reference layers 3 to 5 must pass these. They are no part of the shared suite. A test that says a call is done without a decision approves nothing. A test marked [awaiting] rests on a rule whose sentence in the charter is still to come.
 
 ### Lease and stop
 
 - R1. Given no renewal, a lapse or a stop, when an agent calls, then the reason is `lease_lapsed`, `lease_lapsed` or `stopped`. A forbidden action is still `forbidden_action`.
 - R2. Given a stopped system, when anyone checks in, then it is refused with `review_required`.
 - R3. Given a stopped system, when a resume has no reason or names an earlier stop, then it is refused.
-- R4. Given a system stopped while its lease had time left, when it is resumed and no check-in follows, then calls are refused with `lease_lapsed`. After a check-in they are not.
+- R4. Given a system stopped while its lease had time left, when it is resumed and no check-in follows, then calls are refused with `lease_lapsed`. After a check-in they are not. [awaiting]
 - R5. Given a longer period than the instance's lease period, when the lease holder checks in, then it is refused and the lease is unchanged.
 - R6. Given a lapsed lease, when the holder checks in again, then agents, budgets and waiting requests are as they were.
 - R7. Given a stop with a note and a resume with a reason that each hold a marker string, when their log entries are read, then the string is in neither and each holds a fingerprint.
@@ -163,13 +189,13 @@ Only an instance that adopts the reference layers 3 to 5 must pass these. They a
 - R12. Given an approved kind, when its name is used with a different list of actions, then it is refused with `registry_refused`, the listed kind is unchanged, and agents of the kind may do what they could before. A new name with that list is held.
 - R13. Given an approved kind, when a second subordinate of it is created within budget, then it is done without a decision.
 - R14. Given a held new kind, when a role holder who does not hold the lease approves it, then it is refused and nothing is created.
-- R15. Given a budget above the threshold, when an agent creates or funds a subordinate with it, then the call is held. With exactly the threshold it is done.
+- R15. Given a monthly allowance above 25 dollars, when an agent creates or funds a subordinate with it, then the call is held. With exactly 25 dollars it is done.
 - R16. Given an agent, when it asks to publish an export, add a public record field or propose a layer 5 amendment, then the call is held.
 - R17. Given an agent that is not the orchestrator, when it proposes a change to layer 3 or 4, then it is refused. The orchestrator's is held.
-- R18. Given two held exports of one resource that differ only in their content, when their requests are shown, then each context holds its payload's fingerprint and the digests differ.
+- R18. Given two held exports of one resource with different content, when their requests are shown, then each context holds a fingerprint and the digests differ. Fingerprints differ even for the same content, so this does not show that the digest follows the content.
 - R19. Given an approval given while the lease has lapsed, when the lease is renewed before the request expires, then the call is carried out.
 - R20. Given an approval given during a lapse and not carried out, when the system is stopped, resumed and checked in, then it is never carried out and reads as `unclaimed` with `voided`.
-- R21. Given a request nobody has decided, when the system is stopped, then its call reads as `unclaimed` with `voided`. Approving or refusing it while stopped is refused with `stopped`. Approving it after the resume and a check-in is refused with `not_pending`, and nothing is carried out.
+- R21. Given a request nobody has decided, when the system is stopped, then its call reads as `unclaimed` with `voided`. Approving or refusing it while stopped is refused with `stopped`. Approving it after the resume and a check-in is refused with `not_pending`, and nothing is carried out. [awaiting]
 - R22. Given a stopped system that had a held call, when the resume is sent, then it succeeds.
 - R23. Given a held call, when its agent ends by expiry or retirement and the request is then approved, then nothing is carried out.
 
@@ -177,55 +203,54 @@ Only an instance that adopts the reference layers 3 to 5 must pass these. They a
 
 - R24. Given a check-in, when the log is read, then no entry was added for it.
 - R25. Given a written text, when its entry is read, then it holds no count of the text's bytes or tokens.
-- R26. Given a model call, when its entries are read, then the result entry holds the exact cost. [stub]
 
 ### Budgets and ending agents
 
-- R27. Given a parent with less left than the amount asked, when it creates or funds a subordinate, then the reason is `over_budget`.
-- R28. Given a subordinate with less left than the root, when it creates a child with more than it has left, then the reason is `over_budget`.
-- R29. Given a grandparent, when it funds or retires its grandchild, then it is refused with `foreign_subordinate`.
-- R30. Given an agent with nothing left of its month, when it calls a model, then it is refused. [stub]
-- R31. Given an agent with two levels below it, when its parent retires it, then all three are refused with `retired_agent`, and the parent has again what was set aside for the retired agent this month less what it and those below it spent.
-- R32. Given a top-level agent, when the holder of the lease retires it, then the agents below it are retired too.
-- R33. Given an agent with a parent, when the holder of the lease calls `retireAgent` on it, then it is refused with `conflict` and the agent may still act.
-- R34. Given the bootstrap phase and a role holder who is not the steward, when they create or fund a top-level agent, then it is refused and nothing changes.
-- R35. Given that the bodies have taken over, when a role holder calls `createRootAgent` or `fundAgent`, then it is refused with `wrong_caller` and nothing changes.
-- R36. Given top-level allowances that fill the cap, when the steward funds one more, then it is refused with `over_budget`.
-- R37. Given an agent with two levels below it, when it expires, then all three are refused with `expired_agent`, and its parent has again what was set aside for the expired agent this month less what it and those below it spent.
-- R38. Given allowances that fill the cap, when a top-level agent with a subordinate expires having spent nothing, then the subordinate is refused and the steward can give that room to another agent.
-- R39. Given an expired subordinate, when its parent funds it, then it is refused and no budget changes.
-- R40. Given a role holder who does not hold the lease, when they retire a top-level agent or lower its allowance, then it is refused and nothing changes.
-- R41. Given a top-level agent, when the holder of the lease lowers or withdraws its allowance, then its budget is the new figure. A figure that is not lower is refused with `conflict`.
-- R42. Given a parent with two subordinates, when its allowance is lowered so that it cannot cover both, then the one created first is covered first, each as far as what remains, and neither is retired.
-- R43. Given a parent that has spent some of its month and two subordinates, when its allowance is lowered, then what it spent comes off before either is covered. This is the founder's reading of "each only as far as what remains". [stub]
-- R44. Given two top-level agents, when the cap is set below their allowances, then they are covered in the order they were created and neither is retired.
-- R45. Given an instance that has collected no revenue, when the holder of the lease sets a cap above 300 dollars, then it is refused with `out_of_range`.
-- R46. Given a role holder who does not hold the lease, when they set the cap, then it is refused and the cap is unchanged.
+- R26. Given a parent with less left than the amount asked, when it creates or funds a subordinate, then the reason is `over_budget`, even where the amount is also above 25 dollars.
+- R27. Given a subordinate with less left than the root, when it creates a child with more than it has left, then the reason is `over_budget`.
+- R28. Given a grandparent, when it funds or retires its grandchild, then it is refused with `foreign_subordinate`.
+- R29. Given an agent with nothing left of its month, when it calls a model, then it is refused. [stub]
+- R30. Given an agent with two levels below it, when its parent retires it, then all three are refused with `retired_agent`, and the parent has again what was set aside for the retired agent this month less what it and those below it spent.
+- R31. Given a top-level agent, when the holder of the lease retires it, then the agents below it are retired too.
+- R32. Given an agent with a parent, when the holder of the lease calls `retireAgent` on it, then it is refused with `conflict` and the agent may still act.
+- R33. Given the bootstrap phase and a role holder who is not the steward, when they create or fund a top-level agent, then it is refused and nothing changes.
+- R34. Given that the bodies have taken over, when a role holder calls `createRootAgent` or `fundAgent`, then it is refused with `wrong_caller` and nothing changes.
+- R35. Given top-level allowances that fill the cap, when the steward funds one more, then it is refused with `over_budget`.
+- R36. Given an agent with two levels below it, when it expires, then all three are refused with `expired_agent`, and its parent has again what was set aside for the expired agent this month less what it and those below it spent.
+- R37. Given allowances that fill the cap, when a top-level agent with a subordinate expires having spent nothing, then the subordinate is refused and the steward can give that room to another agent.
+- R38. Given an expired subordinate, when its parent funds it, then it is refused and no budget changes.
+- R39. Given a role holder who does not hold the lease, when they retire a top-level agent or lower its allowance, then it is refused and nothing changes.
+- R40. Given a top-level agent, when the holder of the lease lowers or withdraws its allowance, then its budget is the new figure. A figure that is not lower is refused with `conflict`.
+- R41. Given a parent with two subordinates, when its allowance is lowered so that it cannot cover both, then the one created first is covered first, each as far as what remains, and neither is retired.
+- R42. Given a parent that has spent some of its month and two subordinates, when its allowance is lowered, then what it spent comes off before either is covered. This is the founder's reading of "each only as far as what remains". [stub] [awaiting]
+- R43. Given two top-level agents, when the cap is set below their allowances, then they are covered in the order they were created and neither is retired.
+- R44. Given an instance that has collected no revenue, when the holder of the lease sets a cap above 300 dollars, then it is refused with `out_of_range`.
+- R45. Given a role holder who does not hold the lease, when they set the cap, then it is refused and the cap is unchanged.
 
 ### One step
 
-- R47. Given a free write, when an agent makes it, then it is answered `done` with no decision, and a second agent's read returns it.
-- R48. Given a model call, when it is answered, then the reply is in the answer. [stub]
+- R46. Given a free write, when an agent makes it, then it is answered `done` with no decision, and a second agent's read returns it.
 
 ### Before real work
 
-- R49. Given that nobody has recorded the legal entity, when an agent asks to pay, agree a contract, write to a business or reply, then each is refused and nothing is sent or paid.
+- R47. Given that the pilot has not ended and nobody has recorded the legal entity, when an agent asks to pay, agree a contract, write to a business or reply, then each is refused and nothing is sent or paid. This shows the refusal and not which of the two rules caused it.
 
 ## What the suite cannot drive yet
 
 | List | Not driven | Why |
 |---|---|---|
-| Core | Tests C25, C36, C37, C39 and C40 | Nothing yet points a test instance at a model stand-in |
-| Reference | Tests R26, R30, R43 and R48 | The same |
+| Core | Tests C25, C36, C37, C39 and C40 | Nothing yet points a test instance at a model stand-in, or says which model it accepts and at what price |
+| Interface, reference | Tests I18, I19, R29 and R42 | The same |
 | Core | The total really spent for one purpose. This is a core rule with no test yet | No call says what task it serves |
 | Core | Spending above the threshold | A payment is the only spend a person is asked about, and every payment is refused until the pilot ends |
 | Core | A payment past an agent's budget is refused and flagged | Every payment is refused until the pilot ends. C11 only names the action |
-| Core | Two held calls that differ only in content have different digests | No action that every instance must hold can be called twice with only its content differing. R18 does it with an export |
+| Core | Two held calls that differ only in content have different digests | No action that every instance must hold can be called twice with only its content differing |
 | Core | Paying owed pay without a decision | No operation pays it |
 | Core | Deleting personal data, a request not to be contacted and a bar on applying again | There is no operation for any of them |
 | Core | Refusal on state that cannot be read or written, and a crash between an effect and its record | It needs a fault hook inside the gateway, and this interface has none |
-| Interface | That a gateway which is not a test instance will not start with test settings | It happens before there is anything to drive |
-| Reference | Test R35, and a worker's proposal of a top-level agent, its funding or a raise | No operation hands over to the bodies, and people have no identity here. Until the interface carries a proposal, a reference instance past its handover cannot create or raise a top-level agent through it, and since every agent expires it would in time have none |
+| Interface | That a gateway refuses test settings outside a test instance, will not make a test instance out of a used store or run one with a live credential, and never changes a store's kind | It happens before or between runs, with no operation to drive it |
+| Reference | A new kind for a top-level agent from a steward who does not hold the lease | On a test instance the steward holds it |
+| Reference | Test R34, and a worker's proposal of a top-level agent, its funding or a raise | No operation hands over to the bodies, and people have no identity here. Until the interface carries a proposal, a reference instance past its handover cannot create or raise a top-level agent through it, and since every agent expires it would in time have none |
 | Reference | That model calls do not count toward a purpose and that creating or funding never waits on it | No call says what task it serves |
 | Reference | That an allowance renews each month, unspent room is not carried over and the cap rises by no more than a quarter a month | A test instance runs on its own clock |
 | Reference | The cap following revenue | No operation enters revenue or ends the pilot |

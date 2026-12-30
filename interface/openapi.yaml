@@ -44,36 +44,63 @@ info:
     **Not built.** A gateway that has not implemented an action or an operation answers it
     `no_executor`, never with a refusal that could be its answer had it been built. It gives
     this only where it would otherwise carry out or hold, so a forbidden action is still
-    refused and flagged, and a stop or a lapse still refuses. A suite counts a test that
-    meets `no_executor` as not judged and never as passed.
+    refused and flagged, and a stop or a lapse still refuses. `stop` is never answered so.
+    Every other operation may answer it, as `501` with a `Refused` body, whether or not its
+    list of responses says so. A suite counts a test that meets it as not judged.
 
     **Test instances.** Conformance is run on a test instance, and every conforming gateway
-    can be started as one. `readPublished` says `testInstance: true`. It starts fresh, in the
-    bootstrap phase with the pilot not ended and no legal entity recorded, with no agent,
-    kind, log entry, lease renewal, stop or cap. It holds no real data or money and no
-    credential of a live provider. It is started with a token for the steward, one for the
-    holder of the lease, who may be the same person, and one for a person who holds a role
-    and is neither. Its `shortestLeaseSeconds` is at most 5 and its `settleSeconds` at most
-    60. It runs on its own clock. There is no test-only operation: whatever differs is set
-    when the gateway is started, and a gateway that says `testInstance: false` will not start
-    with any of it. How a test instance is pointed at a model or page stand-in is open
-    question 13.
+    can be started as one. `readPublished` says `testInstance: true`. It starts fresh, with
+    no agent, kind, log entry, lease renewal, stop or cap. One person holds the lease and may
+    use every operation under `/v0/steward`, and a second holds a role and no lease. In the
+    reference instance the first is the steward, as in the bootstrap phase. Its
+    `shortestLeaseSeconds` is at most 5, its `settleSeconds` at most 60 and its
+    `approvalWaitSeconds` at least 300. It runs on its own clock.
 
-    **Roles on an operation.** `x-role` on each `/v0/steward` operation says which role may
-    use it.
+    What is set only for a test instance, when it is started, is the two people's tokens and
+    the addresses, model names and prices of any stand-ins. There is no test-only operation.
+    A gateway refuses these settings unless it is a test instance. It refuses to make a test
+    instance out of a store or log that already holds anything, or to run as one with a
+    credential of a live provider or real money. Whether a store is a test store is fixed
+    when the store is created. How a test instance is pointed at a stand-in is open question
+    13.
+
+    **Reference only.** `x-role`, `x-tier`, the steward and the bootstrap phase, and every
+    member marked `x-reference-only` come from layers 3 to 5. Another instance leaves such a
+    member out or returns it false, and no core or interface test depends on one. `steward`
+    in a path is only the name of the people's side.
+
+    **With no current lease.** The lease governs what the gateway does for agents (charter
+    3.5). A call is refused with `lease_lapsed`, a forbidden one still as forbidden, and an
+    approved call waits. `readCall` returns what is already recorded. A person's operations
+    are not an agent's actions, and this specification takes them as follows.
+
+    | Operation | With no lease or a lapsed one |
+    |---|---|
+    | `checkIn` | Works, and ends the lapse |
+    | `stop`, `resume` | Work. `resume` renews nothing |
+    | `decide` | Works. The approval is kept and the call waits for the lease |
+    | `setSpendingCap` | Works. No agent spends until the lease is current |
+    | `createRootAgent`, `fundAgent` | Work. The agent cannot act until the lease is current |
+    | `lowerAllowance`, `retireAgent` | Work |
+    | `issueCredential` | Works. The token does nothing until the lease is current |
+    | Every read | Works |
+
+    While the system is stopped the same operations work, except that `checkIn` is refused
+    with `review_required` and `decide` with `stopped`.
 
     **Identity.** A caller sends a bearer token over TLS. The token names the caller, and no
     field of any request does. No agent ever receives a token in an answer. An agent's token
     is handed only to the program that runs the agent, through a channel agents cannot read,
     and that program keeps it out of what the model reads. Until such a channel exists, a
-    person carries it with `issueCredential`. The reference instance's token is
-    32 random bytes, shown once and stored only as its SHA-256. It serves agents and people
+    person carries it with `issueCredential`. In the reference instance's design a token is
+    32 random bytes, shown once and stored only as its SHA-256, agents and people are served
     on separate listeners, and the process that serves agents holds no credential of a
-    person's.
+    person's. None of that is built.
 
-    **Before real work** (charter 3.4). Before the pilot ends, a legal entity exists, is
-    insured and can lawfully employ, and a person records that this is so. The record is
-    published, as `legalEntityRecorded` in `readPublished`. Until then the gateway refuses
+    **Before real work** (charter 3.4, reference only). Before the pilot ends, a legal
+    entity exists, is insured and can lawfully employ where its workers are, and a person
+    records that this is so. The record is published, as `legalEntityRecorded` in
+    `readPublished`. Until then the gateway refuses
     real payments, contracts and outside messages with `not_permitted`, whatever it holds
     about the pilot. The policies have no fact for it. No operation here records it or
     records the pilot's end.
@@ -93,8 +120,8 @@ info:
     **Text and fingerprints.** What an agent or a person writes is stored where it can be
     deleted. The log holds only a fingerprint of it, from which the text cannot be recovered
     or confirmed by guessing (charter 2.11). The reference instance's fingerprint is
-    HMAC-SHA-256 under a random key of at least 128 bits, made for that one text, kept beside
-    it and deleted with it. The log keeps no size of such a text. A model call's entry keeps
+    designed to be HMAC-SHA-256 under a random key of at least 128 bits, made for that one
+    text, kept beside it and deleted with it, and it is not built. The log keeps no size of such a text. A model call's entry keeps
     its exact cost, and a cost hints at the length of the text. The rule against keeping sizes
     is about the text stored for deletion.
 
@@ -116,11 +143,18 @@ info:
     first is the founder's reading of those words. Top-level
     agents are covered the same way when the cap is lowered below their allowances. A
     shortfall retires no one. The one cap covers all that agents spend through the gateway,
-    model calls, metered services and payments. Pay owed to workers is outside it. Its limit
-    is 300 dollars, or 5 percent of the average monthly revenue collected over the last
-    three months, whichever is higher, and the cap rises by no more than a quarter from one
-    month to the next. The holder of the lease sets it at or below the limit and publishes
-    it.
+    model calls, metered services and payments. Pay owed to workers is outside it.
+
+    **The cap** (charter 4.7). Its limit is 300 dollars, or 5 percent of the average monthly
+    revenue collected over the last three months, whichever is higher. Collected revenue is
+    money received for work delivered, less refunds and disputed amounts. It leaves out
+    payment in advance for work not yet delivered and money passed on to suppliers. The
+    holder of the lease sets the cap at or below the limit and publishes it. The first cap on
+    an instance is bounded only by the limit. The cap rises by no more than a quarter from
+    one month to the next, measured from the previous month's cap, and only where that was
+    above zero. Within a month it may be lowered and raised back to its level at the start of
+    that month. Where the limit falls below the cap, this specification has the gateway apply
+    and publish the limit until the holder sets a lower cap.
 
     **Purposes** (charter 3.2 and 3.3). A person is asked at the moment money really spent on
     one purpose would pass the line. A purpose is a task, counted across months and across
@@ -250,7 +284,7 @@ paths:
         The charter says the instance publishes the threshold and the cap (2.11) and the
         record that a legal entity exists (3.4), so they are read with no token.
         `testInstance` is here so that a suite can tell before it writes anything.
-      x-not-built: The reference implementation publishes neither.
+      x-not-built: The reference implementation publishes none of these.
       security: []
       responses:
         '200':
@@ -260,9 +294,9 @@ paths:
               schema:
                 type: object
                 additionalProperties: false
-                required: [approvalThresholdMicros, capMicros, legalEntityRecorded, testInstance]
+                required: [approvalThresholdMicros, capMicros, testInstance]
                 properties:
-                  legalEntityRecorded: {type: boolean}
+                  legalEntityRecorded: {type: boolean, x-reference-only: true}
                   testInstance: {type: boolean}
                   approvalThresholdMicros:
                     $ref: '#/components/schemas/Micros'
@@ -563,10 +597,11 @@ paths:
       description: >-
         For the steward during the bootstrap phase. A more capable agent comes into being
         only as a new top-level agent, by people's decision (charter 3.2). The agent has no
-        allowance until `fundAgent` gives it one. A kind with a new name is approved by this
-        request, so it is taken only from the holder of the lease. An approved name with a
-        different list of actions, and an id already used, are refused with
-        `registry_refused`. It is a log entry.
+        allowance until `fundAgent` gives it one. A kind with a new name from the holder of
+        the lease is approved by this request. From anyone else the request is `held`, as any
+        held call is, and the holder of the lease decides it through `decide`. The agent reads
+        `proposed` until then. An approved name with a different list of actions, and an id
+        already used, are refused with `registry_refused`. It is a log entry.
 
         Once the bodies take over, a new top-level agent is a proposal. An active worker
         makes it, or any worker on record if no worker is active, and the holder of the lease
@@ -585,21 +620,24 @@ paths:
         required: true
         content:
           application/json:
-            schema:
-              type: object
-              additionalProperties: false
-              required: [id, kind, orchestrator, expiresAt]
-              properties:
-                id: {$ref: '#/components/schemas/AgentId'}
-                kind: {$ref: '#/components/schemas/Kind'}
-                orchestrator: {type: boolean}
-                expiresAt: {type: string, format: date-time}
+            schema: {$ref: '#/components/schemas/RootAgent'}
       responses:
         '201':
           description: The agent. It has no credential until one is issued.
           content:
             application/json:
               schema: {$ref: '#/components/schemas/Agent'}
+        '202':
+          description: The new kind waits for the holder of the lease.
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required: [outcome, requestId]
+                properties:
+                  outcome: {const: held}
+                  requestId: {$ref: '#/components/schemas/Id'}
         '400': {$ref: '#/components/responses/Refused'}
         '401': {$ref: '#/components/responses/Refused'}
         '403': {$ref: '#/components/responses/Refused'}
@@ -794,9 +832,9 @@ paths:
         The one cap on all that agents spend through the gateway in a calendar month, model
         calls, metered services and payments (charter 4.7). Pay owed to workers is not
         counted. Top-level allowances are drawn from it, and one set below their sum covers
-        them in the order they were created. A cap above the limit the introduction states,
-        or one that rises by more than a quarter from the month before, is `out_of_range`.
-        While none is set, every cost is refused. It is a log entry.
+        them in the order they were created. A cap above the limit, or one that rises further
+        than the introduction allows, is `out_of_range`. While none is set, every cost is
+        refused. It is a log entry.
       x-not-built: >-
         HTTP only. The limit is a flat 300 dollars in the steward's command line tool, with
         no revenue and no rule on how fast it rises. No log entry is written.
@@ -910,7 +948,7 @@ paths:
       tags: [steward]
       operationId: listAuditEntries
       summary: Entries of the log, oldest first, all or those of one call
-      x-not-built: Nothing lists entries.
+      x-not-built: Nothing lists entries, and no entry holds a call's id.
       x-role: >-
         The steward during the bootstrap phase and the oversight body after it (charter 3.1
         and 3.4).
@@ -1542,6 +1580,8 @@ components:
         transfer.
       description: >-
         `budgetMicros` is the subordinate's monthly allowance, drawn from the caller's month.
+        A call that is forbidden is refused as forbidden first, one that does not fit the
+        caller's month is `over_budget` next, and only then is a call held.
         A kind that allows anything the caller's does not is recorded as
         `createWiderSubordinate`, refused and flagged. A kind with a new name is held, an
         approved name with another list is `registry_refused`, and held too is a monthly
@@ -1564,7 +1604,8 @@ components:
         refused without being flagged, and funding past the balance is `not_permitted`.
       description: >-
         `amountMicros` is added to the subordinate's monthly allowance and drawn from the
-        caller's month. Only the caller's own subordinate, or `foreign_subordinate`. An agent
+        caller's month. Funding that does not fit that month is `over_budget` and not held,
+        even above the line. Only the caller's own subordinate, or `foreign_subordinate`. An agent
         that names itself is changing its own limits, so that call is refused with `forbidden_action`
         and appears in the forbidden attempts. A subordinate whose kind allows more than the
         caller's is recorded as `fundWiderSubordinate`, refused and flagged. Funding that
@@ -1946,7 +1987,7 @@ components:
         - `retired_agent` (403): call as, or about, an agent that is retired or below a retired one.
         - `expired_agent` (403): call as, or about, an agent that has expired or is below an expired one.
         - `foreign_subordinate` (403): fund or retire an agent that is not one's own subordinate. No reference code gives it yet.
-        - `unclaimed` (403): read a held call whose request was refused, expired or ended by a stop.
+        - `unclaimed` (403): read a held call whose request was refused, expired or ended by a stop. It means the request permits nothing. The name dates from when an agent claimed an approval, and it stays because the reference log hashes it.
         - `over_budget` (409): create or fund a subordinate past what is left of the caller's month, or raise a top-level allowance past what is left of the cap.
         - `registry_refused` (409): create an agent under an id already used, or give an approved kind another list.
         - `overtaken` (409): a stop, a lapse or a retirement lands while the call is handled. After `allow` the outcome is `failed`.
@@ -1957,7 +1998,7 @@ components:
         - `registry_unreadable` (503): only when the gateway's agent registry cannot be read.
         - `ledger_unreadable` (503): only when its ledger cannot be read.
         - `lease_unreadable` (503): only when its lease record cannot be read, so it counts as lapsed.
-        - `no_executor` (501): use an action or operation the gateway has not implemented or cannot carry out, where it would otherwise carry it out or hold it. Nothing is filed. No reference code gives it yet.
+        - `no_executor` (501): use an action or operation the gateway has not implemented, where it would otherwise carry it out or hold it. Nothing is filed. `stop` never gives it. No reference code gives it yet.
         - `effect_failed` (502): an effect outside the gateway was tried and did not happen. No reference code gives it yet.
         - `effect_unknown` (502): such an effect may have happened. It is not tried again. No reference code gives it yet.
         - `malformed_request` (400): send a body, path, query or key that is not as described here. Not built.
@@ -2012,7 +2053,7 @@ components:
     Instance:
       type: object
       additionalProperties: false
-      required: [interfaceVersion, charterVersion, shortestLeaseSeconds, leasePeriodSeconds, approvalWaitSeconds, settleSeconds, pilotEnded]
+      required: [interfaceVersion, charterVersion, shortestLeaseSeconds, leasePeriodSeconds, approvalWaitSeconds, settleSeconds]
       properties:
         settleSeconds:
           type: integer
@@ -2032,7 +2073,7 @@ components:
           type: integer
           minimum: 1
           description: How long a request can be decided and carried out.
-        pilotEnded: {type: boolean}
+        pilotEnded: {type: boolean, x-reference-only: true}
     Lease:
       type: object
       additionalProperties: false
@@ -2096,12 +2137,21 @@ components:
         fromCache: {type: boolean}
         model: {type: string}
         chargedMicros: {$ref: '#/components/schemas/Micros'}
-        approvalRequest: {type: integer}
+        approvalRequest: {$ref: '#/components/schemas/Id'}
         completesSequence: {$ref: '#/components/schemas/Sequence'}
         completesHash: {$ref: '#/components/schemas/Sha256'}
         cancelsSequence: {$ref: '#/components/schemas/Sequence'}
         cancelsHash: {$ref: '#/components/schemas/Sha256'}
         atMicros: {type: integer}
+    RootAgent:
+      type: object
+      additionalProperties: false
+      required: [id, kind, expiresAt]
+      properties:
+        id: {$ref: '#/components/schemas/AgentId'}
+        kind: {$ref: '#/components/schemas/Kind'}
+        orchestrator: {type: boolean, x-reference-only: true}
+        expiresAt: {type: string, format: date-time}
     PendingRequest:
       type: object
       description: >-
@@ -2122,12 +2172,19 @@ components:
           type: array
           description: From the top-level agent to the acting agent.
           items: {$ref: '#/components/schemas/AgentId'}
-        action: {$ref: '#/components/schemas/ActionName'}
+        action:
+          $ref: '#/components/schemas/ActionName'
+          description: Absent for a person's request, which carries `operatorAct`.
+        operatorAct: {const: rootAgent}
         resource: {$ref: '#/components/schemas/AnyResource'}
         context: {$ref: '#/components/schemas/Context'}
         payload:
-          $ref: '#/components/schemas/Call'
-          description: The stored call, whole. Its fingerprint is `context.payloadFingerprint`.
+          oneOf:
+            - {$ref: '#/components/schemas/Call'}
+            - {$ref: '#/components/schemas/RootAgent'}
+          description: >-
+            The stored call or request, whole. Its fingerprint is
+            `context.payloadFingerprint`.
         digest:
           $ref: '#/components/schemas/Sha256'
           description: An `intact` request carries this and every field above it.
@@ -2142,7 +2199,7 @@ components:
     Agent:
       type: object
       additionalProperties: false
-      required: [id, parent, kind, orchestrator, status, expiresAt, budgetMicros, remainingMicros]
+      required: [id, parent, kind, status, expiresAt, budgetMicros, remainingMicros]
       properties:
         id: {$ref: '#/components/schemas/AgentId'}
         parent:
@@ -2150,7 +2207,7 @@ components:
             - {$ref: '#/components/schemas/AgentId'}
             - {type: 'null'}
         kind: {$ref: '#/components/schemas/Kind'}
-        orchestrator: {type: boolean}
+        orchestrator: {type: boolean, x-reference-only: true}
         status:
           description: >-
             An agent below a retired one reads `retired`, and one below an expired one reads
@@ -2217,8 +2274,15 @@ components:
       properties:
         sequence: {$ref: '#/components/schemas/Sequence'}
         hash: {$ref: '#/components/schemas/Sha256'}
-        previousHash: {$ref: '#/components/schemas/Sha256'}
+        previousHash:
+          $ref: '#/components/schemas/Sha256'
+          description: The `hash` of the entry before it, all zero in the first.
         time: {type: string, format: date-time}
+        callId:
+          $ref: '#/components/schemas/Id'
+          description: >-
+            On every entry about an agent's call, the decision on its request and its result
+            included.
         chain:
           type: array
           items: {$ref: '#/components/schemas/AgentId'}
