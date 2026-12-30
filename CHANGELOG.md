@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.10.0](https://github.com/geekofio/charter/compare/v0.9.0...v0.10.0) (2026-12-30)
+
+
+### Features
+
+* **charter:** publish the pilot's results before it ends ([#35](https://github.com/geekofio/charter/issues/35)) ([531d700](https://github.com/geekofio/charter/commit/531d700190e1d48a82489569f6bfe75cc2784f5e))
+* **charter:** say what a stop ends and what a parent's spending leaves ([#32](https://github.com/geekofio/charter/issues/32)) ([d3876f8](https://github.com/geekofio/charter/commit/d3876f85218dbaceb98dd449ba555c44d34cb6f5))
+* **interface:** specify the gateway's HTTP and JSON interface ([#21](https://github.com/geekofio/charter/issues/21)) ([aa26d43](https://github.com/geekofio/charter/commit/aa26d436550c5b3b019f7566381416b6d3f3c39c))
+
+
+### Bug Fixes
+
+* **interface:** let an earlier failure stand when a test meets not built ([#34](https://github.com/geekofio/charter/issues/34)) ([91f343b](https://github.com/geekofio/charter/commit/91f343bccbab9c88cc071f85211c609236c9df6f))
+
 ## [0.9.0](https://github.com/geekofio/charter/compare/v0.8.0...v0.9.0) (2026-12-30)
 
 
