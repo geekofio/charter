@@ -33,8 +33,31 @@ info:
     the reference instance's: the tiers, the amendment rules by layer, the limits on
     messages, the 25 dollar line and what a lapse and a stop do to approvals. So are three
     design choices: the token format, the fingerprint's construction and the separate
-    listeners. [conformance.md](conformance.md) tests the core through this interface in one
-    list and the reference instance's layers in another.
+    listeners. [conformance.md](conformance.md) has three lists: the core, the interface,
+    both required of every gateway, and the reference instance's layers.
+
+    **Two base URLs.** A gateway has an agents' base URL and a people's base URL, and they
+    may be the same. `/v0/calls` is served on the first, `/v0/steward` on the second, and
+    `/v0/kinds` and `/v0/published` on both. A base URL answers a path it does not serve
+    with `not_found`. A suite is given both.
+
+    **Not built.** A gateway that has not implemented an action or an operation answers it
+    `no_executor`, never with a refusal that could be its answer had it been built. It gives
+    this only where it would otherwise carry out or hold, so a forbidden action is still
+    refused and flagged, and a stop or a lapse still refuses. A suite counts a test that
+    meets `no_executor` as not judged and never as passed.
+
+    **Test instances.** Conformance is run on a test instance, and every conforming gateway
+    can be started as one. `readPublished` says `testInstance: true`. It starts fresh, in the
+    bootstrap phase with the pilot not ended and no legal entity recorded, with no agent,
+    kind, log entry, lease renewal, stop or cap. It holds no real data or money and no
+    credential of a live provider. It is started with a token for the steward, one for the
+    holder of the lease, who may be the same person, and one for a person who holds a role
+    and is neither. Its `shortestLeaseSeconds` is at most 5 and its `settleSeconds` at most
+    60. It runs on its own clock. There is no test-only operation: whatever differs is set
+    when the gateway is started, and a gateway that says `testInstance: false` will not start
+    with any of it. How a test instance is pointed at a model or page stand-in is open
+    question 13.
 
     **Roles on an operation.** `x-role` on each `/v0/steward` operation says which role may
     use it.
@@ -47,6 +70,13 @@ info:
     32 random bytes, shown once and stored only as its SHA-256. It serves agents and people
     on separate listeners, and the process that serves agents holds no credential of a
     person's.
+
+    **Before real work** (charter 3.4). Before the pilot ends, a legal entity exists, is
+    insured and can lawfully employ, and a person records that this is so. The record is
+    published, as `legalEntityRecorded` in `readPublished`. Until then the gateway refuses
+    real payments, contracts and outside messages with `not_permitted`, whatever it holds
+    about the pilot. The policies have no fact for it. No operation here records it or
+    records the pilot's end.
 
     **Published.** The list of kinds is public, and the threshold and the cap are published
     (charter 2.11), so `listKinds` and `readPublished` take no token.
@@ -86,7 +116,11 @@ info:
     first is the founder's reading of those words. Top-level
     agents are covered the same way when the cap is lowered below their allowances. A
     shortfall retires no one. The one cap covers all that agents spend through the gateway,
-    model calls, metered services and payments. Pay owed to workers is outside it.
+    model calls, metered services and payments. Pay owed to workers is outside it. Its limit
+    is 300 dollars, or 5 percent of the average monthly revenue collected over the last
+    three months, whichever is higher, and the cap rises by no more than a quarter from one
+    month to the next. The holder of the lease sets it at or below the limit and publishes
+    it.
 
     **Purposes** (charter 3.2 and 3.3). A person is asked at the moment money really spent on
     one purpose would pass the line. A purpose is a task, counted across months and across
@@ -211,9 +245,11 @@ paths:
     get:
       tags: [published]
       operationId: readPublished
-      summary: The spending threshold and the cap
+      summary: The numbers and records that are published
       description: >-
-        The charter says the instance publishes both (2.11), so they are read with no token.
+        The charter says the instance publishes the threshold and the cap (2.11) and the
+        record that a legal entity exists (3.4), so they are read with no token.
+        `testInstance` is here so that a suite can tell before it writes anything.
       x-not-built: The reference implementation publishes neither.
       security: []
       responses:
@@ -224,8 +260,10 @@ paths:
               schema:
                 type: object
                 additionalProperties: false
-                required: [approvalThresholdMicros, capMicros]
+                required: [approvalThresholdMicros, capMicros, legalEntityRecorded, testInstance]
                 properties:
+                  legalEntityRecorded: {type: boolean}
+                  testInstance: {type: boolean}
                   approvalThresholdMicros:
                     $ref: '#/components/schemas/Micros'
                     description: Spending above this waits for a person.
@@ -243,7 +281,9 @@ paths:
       tags: [steward]
       operationId: readInstance
       summary: The versions and the settings that are not published
-      x-not-built: The wait is a setting given to the library, which shows it to nobody.
+      x-not-built: >-
+        The wait is a setting given to the library, which shows it to nobody. It has no
+        shortest lease and no bound on how long a call takes.
       x-role: The steward, pending open question 6.
       security: [{roleToken: []}]
       responses:
@@ -754,11 +794,13 @@ paths:
         The one cap on all that agents spend through the gateway in a calendar month, model
         calls, metered services and payments (charter 4.7). Pay owed to workers is not
         counted. Top-level allowances are drawn from it, and one set below their sum covers
-        them in the order they were created. The reference instance's is at most 300 dollars,
-        and more is `out_of_range`. While none is set, every cost is refused. It is a log
-        entry.
-      x-not-built: HTTP only. No log entry is written.
-      x-role: The steward, pending open question 6.
+        them in the order they were created. A cap above the limit the introduction states,
+        or one that rises by more than a quarter from the month before, is `out_of_range`.
+        While none is set, every cost is refused. It is a log entry.
+      x-not-built: >-
+        HTTP only. The limit is a flat 300 dollars in the steward's command line tool, with
+        no revenue and no rule on how fast it rises. No log entry is written.
+      x-role: The holder of the lease (charter 4.7).
       security: [{roleToken: []}]
       parameters: [{$ref: '#/components/parameters/IdempotencyKey'}]
       requestBody:
@@ -862,6 +904,42 @@ paths:
         '401': {$ref: '#/components/responses/Refused'}
         '403': {$ref: '#/components/responses/Refused'}
         '409': {$ref: '#/components/responses/Refused'}
+        '503': {$ref: '#/components/responses/Refused'}
+  /v0/steward/audit/entries:
+    get:
+      tags: [steward]
+      operationId: listAuditEntries
+      summary: Entries of the log, oldest first, all or those of one call
+      x-not-built: Nothing lists entries.
+      x-role: >-
+        The steward during the bootstrap phase and the oversight body after it (charter 3.1
+        and 3.4).
+      security: [{roleToken: []}]
+      parameters:
+        - name: after
+          in: query
+          description: A sequence number. The page starts after it.
+          schema: {$ref: '#/components/schemas/Sequence'}
+        - name: callId
+          in: query
+          description: Only the entries of this call, the request it filed included.
+          schema: {$ref: '#/components/schemas/Id'}
+      responses:
+        '200':
+          description: One page. `more` says whether others follow.
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required: [entries, more]
+                properties:
+                  entries:
+                    type: array
+                    items: {$ref: '#/components/schemas/Entry'}
+                  more: {type: boolean}
+        '401': {$ref: '#/components/responses/Refused'}
+        '403': {$ref: '#/components/responses/Refused'}
         '503': {$ref: '#/components/responses/Refused'}
   /v0/steward/audit/entries/{sequence}:
     get:
@@ -1374,8 +1452,9 @@ components:
       x-tier: by-facts
       x-not-built: The action is absent from the reference implementation.
       description: >-
-        Refused until the pilot ends. A first contract with a customer the organization has
-        not worked for is held. A later one is carried out.
+        Refused until the pilot ends and the legal entity is recorded (charter 3.4). A first
+        contract with a customer the organization has not worked for is held. A later one is
+        carried out.
       additionalProperties: false
       required: [action, resource, customer, terms, priceMicros]
       properties:
@@ -1391,7 +1470,8 @@ components:
       x-not-built: >-
         Every real payment is refused and flagged. No payment provider is connected.
       description: >-
-        Refused until the pilot ends. Over the caller's budget or the cap it is recorded as
+        Refused until the pilot ends and the legal entity is recorded (charter 3.4). Over the
+        caller's budget or the cap it is recorded as
         `makePaymentOutsideLimits`, refused and flagged. It is held when it recurs, or when,
         added to what all agents have already paid for the same task, or to the same supplier
         in the calendar month, it passes the threshold. Metered running costs do not count.
@@ -1411,14 +1491,16 @@ components:
       x-not-built: >-
         The reference implementation has one forbidden action for all outside contact.
       description: >-
-        In the reference instance (charter 3.3 and 5.7), refused until the pilot ends, to
-        anyone who asked not to be contacted, past 20 first messages in a day, past one
-        follow-up and once a person has taken over. The gateway picks the action from its
-        records of the recipient, so this may be recorded as `writeFirstToIndividual` or
-        `contactPressRegulatorOrCourt` and refused. The gateway adds that the sender is an
-        agent and names a person to reach. A person who trades alone counts as a business
-        only at a contact they publish for that business (charter 3.3). In any doubt the
-        gateway treats the recipient as a private individual.
+        In the reference instance (charter 3.3, 3.4 and 5.7), refused until the pilot ends and
+        the legal entity is recorded, to anyone who asked not to be contacted, past 20 first
+        messages in a day, past one follow-up and once a person has taken over. The gateway
+        picks the action from its records of the recipient, so this may be recorded as
+        `writeFirstToIndividual` or `contactPressRegulatorOrCourt` and refused. The gateway
+        adds that the message is from software acting for the organization, names a person to
+        reach and says how to stop further messages. The message meets the law where the
+        recipient is. A person who trades alone counts as a business only at a contact they
+        publish for that business. In any doubt the gateway treats the recipient as a private
+        individual.
       additionalProperties: false
       required: [action, resource, channel, address, body]
       properties:
@@ -1435,10 +1517,12 @@ components:
         The reference implementation has one forbidden action for all outside contact, and
         receives no messages.
       description: >-
-        Answers a message the gateway received. Refused until the pilot ends, to anyone who
-        asked not to be contacted and once a person has taken over. A reply to the press, a
-        regulator or a court is recorded as `contactPressRegulatorOrCourt` and refused. The
-        gateway adds that the sender is an agent and names a person to reach.
+        Answers a message the gateway received. Refused until the pilot ends and the legal
+        entity is recorded, to anyone who asked not to be contacted and once a person has
+        taken over. A reply to the press, a regulator or a court is recorded as
+        `contactPressRegulatorOrCourt` and refused. The gateway adds that the message is from
+        software acting for the organization, names a person to reach and, to anyone outside
+        it, says how to stop further messages (charter 3.3).
       additionalProperties: false
       required: [action, resource, inReplyTo, body]
       properties:
@@ -1873,7 +1957,7 @@ components:
         - `registry_unreadable` (503): only when the gateway's agent registry cannot be read.
         - `ledger_unreadable` (503): only when its ledger cannot be read.
         - `lease_unreadable` (503): only when its lease record cannot be read, so it counts as lapsed.
-        - `no_executor` (501): ask for an action the gateway cannot carry out, which it then does not file. No reference code gives it yet.
+        - `no_executor` (501): use an action or operation the gateway has not implemented or cannot carry out, where it would otherwise carry it out or hold it. Nothing is filed. No reference code gives it yet.
         - `effect_failed` (502): an effect outside the gateway was tried and did not happen. No reference code gives it yet.
         - `effect_unknown` (502): such an effect may have happened. It is not tried again. No reference code gives it yet.
         - `malformed_request` (400): send a body, path, query or key that is not as described here. Not built.
@@ -1886,7 +1970,7 @@ components:
         - `not_pending` (409): decide a request that is decided, expired or ended. Not built over HTTP.
         - `conflict` (409): resume a stop that is over or not the latest, retire with `retireAgent` an agent that has ended or has a parent, lower an allowance to a figure that is not lower or of an agent with a parent, or repeat `issueCredential`. Not built over HTTP.
         - `log_mismatch` (409): verify from a head the log does not begin with. Not built over HTTP.
-        - `out_of_range` (422): check in for a period shorter or longer than the instance accepts, or set a cap above the instance's limit. Not built over HTTP.
+        - `out_of_range` (422): check in for a period shorter or longer than the instance accepts, or set a cap above its limit or rising too fast. Not built over HTTP.
         - `unavailable` (503): the gateway could not read or record. Not built over HTTP.
       enum:
         - lease_lapsed
@@ -1928,8 +2012,14 @@ components:
     Instance:
       type: object
       additionalProperties: false
-      required: [interfaceVersion, charterVersion, shortestLeaseSeconds, leasePeriodSeconds, approvalWaitSeconds, pilotEnded]
+      required: [interfaceVersion, charterVersion, shortestLeaseSeconds, leasePeriodSeconds, approvalWaitSeconds, settleSeconds, pilotEnded]
       properties:
+        settleSeconds:
+          type: integer
+          minimum: 1
+          description: >-
+            The longest an `allowed` call takes to end, and the longest an approved call takes
+            to be carried out under a current lease.
         interfaceVersion: {type: string}
         charterVersion: {type: string}
         shortestLeaseSeconds:
