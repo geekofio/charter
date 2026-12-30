@@ -552,7 +552,7 @@ Carries out 2.3.
 
 Temporary. These rules end when the pilot does.
 
-Agents find real tasks on public pages only and contact nobody. They read only sources on a published list. The steward adds a source after checking that its terms permit automated reading. The founder and a few outside testers do those tasks as exercises. The steward rates every assignment and carries out about one a week, chosen at random. Nothing is delivered to a customer, and nothing is paid or charged. Testers are told plainly that the pilot is unpaid and experimental.
+Agents find real tasks on public pages only and contact nobody. They read only sources on a published list. The steward adds a source after checking that its terms permit automated reading. The founder and a few outside testers do those tasks as exercises. The steward rates every assignment and carries out about one a week, chosen at random. Nothing is delivered to a customer, and nothing is paid or charged. Testers are told plainly that the pilot is unpaid and experimental. A tester tests without pay, may stop at any time and earns no priority for later paid work. The work a tester produces is used by nobody and sold to nobody, and their ratings and times serve only to measure the pilot.
 
 The founder and the testers may see simulated pay, labeled as simulation, so that they can rate it. Pilot data leaves only as exports the founder has reviewed and approved.
 
