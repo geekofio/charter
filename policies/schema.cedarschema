@@ -141,7 +141,9 @@ namespace Geekofio {
     resource: OutsideParty
   };
 
-  // The gateway works out every context fact from its own records.
+  // The gateway works out every context fact from its own records. It computes each fact once,
+  // for the acting agent, and passes the same context to the evaluation for every agent above
+  // it, so actorIsParent stays true when the principal is a grandparent.
   action agreeContract appliesTo {
     principal: Agent,
     resource: Contract,
