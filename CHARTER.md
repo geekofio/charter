@@ -189,7 +189,7 @@ The gateway is ordinary software. It is not an agent.
 
 The oversight body is workers elected by workers. The appeals body is workers elected for that purpose, and is separate from the oversight body. Each has three members elected for two years, and nobody sits on both. An empty seat is filled by election within 30 days. If the oversight body falls below two members, a remaining member holds the lease until the election, and if there is none the longest-serving active worker does. If fewer than six workers will serve, the oversight body is seated first with as many as will serve, at least two, and the outside readers hear appeals until an appeals body can be seated. A body one member short may still decide.
 
-Once the bodies take over, the oversight body holds the lease and the stop control. It names one of its members to check in, and any member may. From then on, the steward in this charter means the oversight body, and it invites the outside readers. Legal accountability sits where the legal form puts it.
+Once the bodies take over, the oversight body holds the lease and the stop control. Ending and approving are not starting: the oversight body may stop the system, retire a top-level agent, and approve or refuse what is put to it, including a new kind, but it does not originate work, spending or agents. It names one of its members to check in, and any member may. From then on, the steward in this charter means the oversight body, and it invites the outside readers. Legal accountability sits where the legal form puts it.
 
 ### 3.2 Delegation
 
