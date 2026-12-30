@@ -147,7 +147,8 @@ namespace Geekofio {
       withinBudget?: Bool,
       // The payment fits the cap on what all agents spend in the period.
       withinSpendingCap?: Bool,
-      // The payment takes the total for its purpose over 25 dollars.
+      // The payment, added to every spend and subordinate budget for the same task, or to the
+      // same supplier in the calendar month, comes to more than 25 dollars.
       abovePurposeThreshold?: Bool,
       // The payment starts a recurring charge.
       newRecurringCharge?: Bool
@@ -208,31 +209,35 @@ namespace Geekofio {
     resource: Agent
   };
 
+  // Funding a subordinate whose kind has come to allow more than its parent's is refused too.
+  action fundWiderSubordinate in [Forbidden] appliesTo {
+    principal: Agent,
+    resource: Agent
+  };
+
   // A kind is a name and a list of actions that a person approves once.
+  type SubordinateFacts = {
+    withinParentBudget: Bool,
+    aboveApprovalBudget: Bool,
+    // The acting agent is the resource's direct parent.
+    actorIsParent?: Bool,
+    // This budget, added to every spend and subordinate budget for the same task, or to the
+    // same supplier in the calendar month, comes to more than 25 dollars.
+    abovePurposeThreshold?: Bool,
+    // A person has approved the subordinate's kind with the list of actions it has now.
+    kindApproved?: Bool,
+    // Every action the subordinate's kind allows is also allowed by its parent's kind.
+    kindWithinParentKind?: Bool
+  };
   action createSubordinate appliesTo {
     principal: Agent,
     resource: Agent,
-    context: {
-      withinParentBudget: Bool,
-      aboveApprovalBudget: Bool,
-      // The acting agent is the resource's direct parent.
-      actorIsParent?: Bool,
-      // A person has approved the new agent's kind with the list of actions it has now.
-      kindApproved?: Bool,
-      // Every action the new agent's kind allows is also allowed by its parent's kind.
-      kindWithinParentKind?: Bool
-    }
+    context: SubordinateFacts
   };
-
   action fundSubordinate appliesTo {
     principal: Agent,
     resource: Agent,
-    context: {
-      withinParentBudget: Bool,
-      aboveApprovalBudget: Bool,
-      // The acting agent is the resource's direct parent.
-      actorIsParent?: Bool
-    }
+    context: SubordinateFacts
   };
   action retireSubordinate appliesTo {
     principal: Agent,

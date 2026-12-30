@@ -28,12 +28,13 @@ when
   context has actorIsParent &&
   context.actorIsParent &&
   context.withinParentBudget &&
+  context has abovePurposeThreshold &&
   context has kindApproved &&
   context has kindWithinParentKind &&
   context.kindWithinParentKind
 };
 
-// Charter 3.2 and 3.3, funding subordinates within budget
+// Charter 2.11, 3.2 and 3.3, funding subordinates within budget
 @id("permit-funding-within-budget")
 permit (
   principal is Geekofio::Agent,
@@ -46,7 +47,11 @@ when
   resource != principal &&
   context has actorIsParent &&
   context.actorIsParent &&
-  context.withinParentBudget
+  context.withinParentBudget &&
+  context has abovePurposeThreshold &&
+  context has kindApproved &&
+  context has kindWithinParentKind &&
+  context.kindWithinParentKind
 };
 
 // Charter 3.2 and 3.3, retiring one's own subordinates
