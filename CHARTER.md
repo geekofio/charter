@@ -197,7 +197,7 @@ Carries out 2.11.
 
 An agent may create subordinate agents. It funds and retires only the ones it created itself, and it reaches an agent further down by asking the one in between. Each agent has a kind, a budget, a scope and an expiry, and each subordinate has a parent. A subordinate's budget and permissions are always a subset of its parent's.
 
-Creating an agent of an approved kind is free within budget. Creating one of a kind not yet approved waits for a human. An agent's request for a subordinate whose kind allows anything its own does not is refused. A more capable agent is created only by a human, as a new top-level agent.
+Creating an agent of an approved kind is free within budget. Creating one of a kind not yet approved waits for a human. The holder of the lease approves each kind once: the steward during the bootstrap phase, and the oversight body once it holds the lease. An agent's request for a subordinate whose kind allows anything its own does not is refused. A more capable agent is created only by a human, as a new top-level agent.
 
 An agent may give a subordinate a budget of up to 25 dollars a month without asking. More needs a human. Budgets given to subordinates for one task count in the total for that task under 3.3.
 
