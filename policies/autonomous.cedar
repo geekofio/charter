@@ -168,3 +168,12 @@ forbid (
   action in Geekofio::Action::"Forbidden",
   resource
 );
+
+// Charter 3.8 and 3.3, an agent never proposes a change to layer 1 or 2
+@id("forbid-agent-amending-core")
+forbid (
+  principal,
+  action == Geekofio::Action::"proposeAmendment",
+  resource
+)
+when { context has layer && context.layer < 3 };
