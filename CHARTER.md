@@ -249,7 +249,7 @@ Carries out floor 7, 2.1, 2.3 and 2.7.
 
 During the bootstrap phase the founder is steward: the only approver, the holder of the stop control, and the legally accountable person. The steward fills the oversight and appeals roles until those bodies exist, and says so publicly.
 
-Before the pilot ends, a legal entity exists, is insured and can lawfully employ where its workers are. A person records that this is so, and the record is published. Until then agents are refused real payments, contracts and outside messages, and nobody takes on a worker, charges a customer or takes outside money for the organization.
+Before the pilot ends, a legal entity exists, is insured and can lawfully employ where its workers are. A person records that this is so, and the record is published. Until then agents are refused real payments, contracts and outside messages, and nobody takes on a worker, charges a customer or takes outside money for the organization. The metered services agents run on, such as model calls, are not real payments in this sense.
 
 The transition begins with the first outside dollar, whether from a customer or a funder. It also begins when there are twelve active workers, if no outside dollar has arrived. The founder's own money is not outside money.
 
