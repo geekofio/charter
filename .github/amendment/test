@@ -17,6 +17,8 @@ fixture() {
   cat >CHARTER.md <<'END'
 # charter
 
+Version 1, draft. <!-- marker -->
+
 ## How to read this
 
 Preamble text.
@@ -181,6 +183,14 @@ start "preamble"
 edit 's/Preamble text/Preamble words/'
 expect "$preamble"
 
+start "version beside a one-line comment"
+edit 's/Version 1/Version 2/'
+expect "$preamble"
+
+start "two comments on one line"
+edit 's/^Pay text./Pay <!-- a --> words <!-- b -->./'
+expect "$four"
+
 start "title"
 edit 's/^# charter/# the charter/'
 expect "$preamble"
@@ -270,6 +280,17 @@ broken "title heading after layer 1" "is not a layer" 's/^Pay text./# Appendix/'
 broken "no 2.14" "no section 2.14" 's/^### 2.14 /### 2.16 /'
 broken "2.14 twice" "2.14 must appear once" 's/^### 2.15 /### 2.14 /'
 broken "2.14 outside layer 2" "2.14 must appear once" 's/^### 2.14 /### 2.16 /; s/^### 3.1 /### 2.14 /'
+
+broken "comment left open in the preamble" "comment not closed" 's/^Preamble text./&\
+<!--/'
+broken "comment around 2.14 and the layer 3 heading" "comment not closed" 's/^### 2.14.*/<!--\
+&/; s/^## Layer 3.*/&\
+-->/'
+broken "comment end alone" "comment not closed" 's/^Pay text./-->/'
+broken "comment left open after a closed one" "comment not closed" 's/^Pay text./<!-- a --> <!--/'
+broken "backtick fence" "code fence" 's/^Core text./```/'
+broken "tilde fence" "code fence" 's/^Core text./~~~/'
+broken "indented fence" "code fence" 's/^Core text./   ```text/'
 
 start "charter renamed"
 mv CHARTER.md docs/CHARTER.md

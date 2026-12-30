@@ -35,6 +35,14 @@ split_charter() {
       failed = 1
       exit 1
     }
+    # A comment or a fence over several lines can hide a heading from a reader but not from these rules.
+    {
+      if (/^ *(```|~~~)/) bad("line " NR ": a code fence")
+      text = $0
+      while ((from = index(text, "<!--")) && (to = index(substr(text, from + 4), "-->")))
+        text = substr(text, 1, from - 1) substr(text, from + to + 6)
+      if (index(text, "<!--") || index(text, "-->")) bad("line " NR ": a comment not closed on its line")
+    }
     /^##?#?[ \t]/ { inside = 0 }
     /^##?[ \t]/ {
       if ($0 ~ /^## Layer [0-9]+: /) {
