@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.6.0](https://github.com/geekofio/charter/compare/v0.5.0...v0.6.0) (2026-12-30)
+
+
+### Features
+
+* **charter:** write in three more decisions made while planning the software ([#20](https://github.com/geekofio/charter/issues/20)) ([a0762a8](https://github.com/geekofio/charter/commit/a0762a8b2845c4c5c265bce515e485d4532bbce7))
+
 ## [0.5.0](https://github.com/geekofio/charter/compare/v0.4.0...v0.5.0) (2026-12-30)
 
 
