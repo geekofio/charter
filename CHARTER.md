@@ -406,7 +406,7 @@ The ceiling is 5 times the local living wage. This instance's ratio is measured 
 
 The organization's claim to efficiency has two parts. No one is paid far above the rest and nobody takes profit. And agents find, sell and coordinate the work for less than staff would cost, by an amount that 4.3 measures and does not assume.
 
-The band limits the hourly rate while work is by the task. It moves to annual income when recurring work and salaries begin.
+The band limits the hourly rate while work is by the task. It moves to annual income when recurring work and salaries begin. Where the law gives a worker more than this charter does, the law's terms apply, and the pay ceiling and ratio are measured on the base rate.
 
 When a task's market rate is above the ceiling, the organization takes the work and pays the worker the ceiling. The excess is income like any other, and what is left of it at the end of the year is surplus, used as 4.4 sets out. A worker held at the ceiling may go direct to the customer for the full rate.
 
