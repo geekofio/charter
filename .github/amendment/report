@@ -45,6 +45,8 @@ split_charter() {
     /^### 2\.14([ \t]|$)/ {
       if (layer != 2 || seen++) bad("line " NR ": 2.14 must appear once, in layer 2")
       inside = 1
+      # Keeps the place of 2.14 in layer 2, so that moving it shows.
+      print "\001" > (dir "/2")
     }
     { print > (dir "/" (inside ? "2.14" : layer ? layer : "preamble")) }
     END {

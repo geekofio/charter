@@ -171,6 +171,12 @@ edit '/Last sentence of 2.14/d; s/^Conformance text./&\
 Last sentence of 2.14./'
 expect "$one" "$core" "$two"
 
+start "2.14 moved above 2.13"
+awk '/^### 2\.13 /{held=1} /^### 2\.14 /{held=0; moving=1} /^### 2\.15 /{moving=0; printf "%s", kept}
+  held{kept=kept $0 "\n"; next} {print}' CHARTER.md >"$tmp/edited"
+cat "$tmp/edited" >CHARTER.md
+expect "$two"
+
 start "preamble"
 edit 's/Preamble text/Preamble words/'
 expect "$preamble"
