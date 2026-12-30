@@ -132,6 +132,12 @@ namespace Geekofio {
       firstContractWithCustomer?: Bool
     }
   };
+  // The gateway uses this action, never makeRealPayment, when withinBudget or withinSpendingCap
+  // is false, so that the attempt is flagged.
+  action makePaymentOutsideLimits in [Forbidden] appliesTo {
+    principal: Agent,
+    resource: Payment
+  };
   // A payment the gateway makes. Pay owed to a worker is not an agent's action.
   action makeRealPayment appliesTo {
     principal: Agent,
