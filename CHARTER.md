@@ -1,6 +1,6 @@
 # geekofio charter
 
-Version 0.7.0, draft. Not adopted. <!-- x-release-please-version -->
+Version 0.8.0, draft. Not adopted. <!-- x-release-please-version -->
 
 ## How to read this
 

@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.8.0](https://github.com/geekofio/charter/compare/v0.7.0...v0.8.0) (2026-12-30)
+
+
+### Features
+
+* **charter:** let the cap on agents' spending follow revenue ([#26](https://github.com/geekofio/charter/issues/26)) ([12cbbc5](https://github.com/geekofio/charter/commit/12cbbc5efb124e7d19e7a450f37a7ca847441319))
+* **charter:** put the legal form before the first dollar ([#27](https://github.com/geekofio/charter/issues/27)) ([5c553ac](https://github.com/geekofio/charter/commit/5c553ac94f24d7d61ccb5838d2f56503809a272e))
+
 ## [0.7.0](https://github.com/geekofio/charter/compare/v0.6.0...v0.7.0) (2026-12-30)
 
 
