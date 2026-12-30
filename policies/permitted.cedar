@@ -109,6 +109,8 @@ when
   !context.recipientIsPressRegulatorOrCourt &&
   context has recipientOnDoNotContactList &&
   !context.recipientOnDoNotContactList &&
+  context has personMustTakeOver &&
+  !context.personMustTakeOver &&
   context has withinDailyFirstMessages &&
   context.withinDailyFirstMessages &&
   context has withinFollowUpLimit &&
@@ -133,7 +135,9 @@ when
   context has recipientIsPressRegulatorOrCourt &&
   !context.recipientIsPressRegulatorOrCourt &&
   context has recipientOnDoNotContactList &&
-  !context.recipientOnDoNotContactList
+  !context.recipientOnDoNotContactList &&
+  context has personMustTakeOver &&
+  !context.personMustTakeOver
 };
 
 // Charter 3.3 and 4.7, model calls stay within the spending cap and the agent's budget

@@ -153,6 +153,10 @@ namespace Geekofio {
       newRecurringCharge?: Bool
     }
   };
+  // The gateway picks the contact action from its own records of the recipient. For the press,
+  // a regulator or a court it uses contactPressRegulatorOrCourt, replies included. For a private
+  // individual who did not write first, and is neither a worker nor a tester, it uses
+  // writeFirstToIndividual. It never sends either through messageBusiness or replyAboutWork.
   action messageBusiness appliesTo {
     principal: Agent,
     resource: OutsideParty,
@@ -170,7 +174,10 @@ namespace Geekofio {
       // This is not a first message, or fewer than 20 have gone out today.
       withinDailyFirstMessages?: Bool,
       // The recipient has answered, or this is at most the second message to them.
-      withinFollowUpLimit?: Bool
+      withinFollowUpLimit?: Bool,
+      // The recipient has asked for a person, complained, or raised the law, the press or a
+      // regulator, at any point. The named person has taken over.
+      personMustTakeOver?: Bool
     }
   };
   action replyAboutWork appliesTo {
@@ -186,7 +193,10 @@ namespace Geekofio {
       // The recipient is the press, a regulator or a court.
       recipientIsPressRegulatorOrCourt?: Bool,
       // The recipient has asked not to be contacted.
-      recipientOnDoNotContactList?: Bool
+      recipientOnDoNotContactList?: Bool,
+      // The recipient has asked for a person, complained, or raised the law, the press or a
+      // regulator, at any point. The named person has taken over.
+      personMustTakeOver?: Bool
     }
   };
 
