@@ -25,10 +25,10 @@ jobs:
           if [ -n "$in_base" ]; then
             git show "HEAD^1:$path" >"$RUNNER_TEMP/report.sh"
             script=$RUNNER_TEMP/report.sh
-            copy="the base's copy"
+            copy="the base's copy of the script"
           else
             script=$path
-            copy="this pull request's copy, because the base has none"
+            copy="this pull request's copy of the script, because the base has none"
           fi
           sh "$script" 'HEAD^1' HEAD >"$RUNNER_TEMP/report"
           {
@@ -36,7 +36,7 @@ jobs:
             echo
             cat "$RUNNER_TEMP/report"
             echo
-            echo "The report came from $copy of the script."
+            echo "The report came from $copy."
             echo "The waits bind once the charter is adopted. This check only reports."
             echo "It does not apply 3.8's rule that a change to an amendment rule takes the wait of the highest layer that rule protects."
           } | tee -a "$GITHUB_STEP_SUMMARY"
