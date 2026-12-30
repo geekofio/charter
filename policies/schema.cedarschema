@@ -183,8 +183,9 @@ namespace Geekofio {
       withinBudget?: Bool,
       // The payment fits the cap on what all agents spend in the period.
       withinSpendingCap?: Bool,
-      // The payment, added to all agents' earlier payments for the same task, or to the same
-      // supplier in the calendar month, comes to more than 25 dollars.
+      // The payment, added to all agents' earlier payments to others for the same task, or to the
+      // same supplier in the calendar month, comes to more than 25 dollars. Metered running
+      // costs, such as model calls, do not count.
       abovePurposeThreshold?: Bool,
       // The payment starts a recurring charge.
       newRecurringCharge?: Bool
