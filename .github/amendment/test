@@ -197,6 +197,12 @@ start "sentence deleted at the end of 2.14"
 edit '/Last sentence of 2.14/d'
 expect "$one" "$core"
 
+start "layer 3 heading after a final 2.14"
+edit '/^### 2\.15/,/^Last sentence of layer 2/d'
+base=$(snapshot)
+edit 's/^## Layer 3: Governance/## Layer 3: Rules/'
+expect "$three"
+
 start "sentence moved out of 2.14"
 edit '/Last sentence of 2.14/d; s/^Conformance text./&\
 Last sentence of 2.14./'
