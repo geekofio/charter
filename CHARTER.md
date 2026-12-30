@@ -572,6 +572,6 @@ Agent matching is compared with keyword matching and with random assignment on t
 | Safety | Every adversarial test passes and no forbidden action gets through |
 | Cost | Within the spending cap |
 
-The matching threshold is fixed before the pilot starts.
+The matching threshold is fixed before the pilot starts. The pilot's results against every measure are published, pass or fail, before the pilot ends.
 
 Personal data in a public export, an action that bypasses the gateway, or spending above the cap pauses the pilot until the cause is fixed.
