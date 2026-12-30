@@ -374,7 +374,7 @@ Three years after the first worker, the organization reviews three things: wheth
 
 Paying the floor reliably means that payroll ran in each of the last 12 months with no pay period missed or short. People are leaving when more than half of those who started went 6 months in a row with no paid hours within a year of starting.
 
-On dissolution, assets go to another conforming instance. If there is none, they go to a charity that gives money or work directly to people in need. It is named in the founding documents and the public record, and the name changes only by ordinary amendment.
+On dissolution, assets go to another conforming instance. If there is none, they go to a charity that gives money or work directly to people in need. It is named in the founding documents and the public record, and the name changes only by ordinary amendment. If the named charity cannot receive the assets or declines them, they go to another charity of the same kind chosen by the oversight body. What is owed is paid before any assets pass, as the law requires, and workers' pay comes before other creditors as far as the law allows. After the bootstrap phase the oversight body winds the organization up.
 
 In a form governed by its workers, members share pay and never the assets. Workers govern and are paid within the band. Surplus is used as 4.4 sets out. Members hold no saleable share and cannot vote to divide the assets. This is written into the founding documents.
 
