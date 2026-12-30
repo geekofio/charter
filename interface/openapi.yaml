@@ -2,15 +2,20 @@ openapi: 3.1.0
 info:
   title: geekofio gateway interface
   version: 0.1.0-draft
-  summary: A draft written against version 0.5.0 of the charter. Nothing here is adopted.
-  license:
-    name: CC-BY-SA-4.0
-    identifier: CC-BY-SA-4.0
+  summary: A draft written against the charter on the main branch. Nothing here is adopted.
   description: |
     The HTTP and JSON interface of a geekofio gateway (charter, "How to read this" and 2.11).
 
-    **The gateway carries out what it permits.** A call is answered `done` with the result of
-    the action, `held` when a person has to decide, or `refused` with a reason. An agent gets
+    **What is built.** The reference implementation is a library and serves none of this
+    over HTTP. It is built against charter 0.3.0. `x-not-built` on an operation or an action
+    says what is missing from it today. `x-tier` on an action says where the reference
+    instance's charter 3.3 puts it.
+    `by-facts` means the gateway's own records decide between free, held and refused.
+
+    **The gateway carries out what it permits.** A call has one of five outcomes. `done`
+    carries the result of the action. `held` means a person has to decide. `allowed` means it
+    is permitted and logged and the result is not yet known. `refused` gives a reason.
+    `failed` means it was permitted and was not done, or may not have been. An agent gets
     nothing it could use to act on its own.
 
     **Effects that leave the gateway.** A model call, a page read, a message and a payment
@@ -23,45 +28,64 @@ info:
     refuses. A caller that gets a timeout or a body it cannot read asks again with the same
     key.
 
-    **Identity.** A caller sends a bearer token over TLS. A token is 32 random bytes, shown
-    once, and the gateway stores only its SHA-256. The token names the caller, and no field of
-    any request does. Agents and people use separate listeners, and the process that serves
-    agents holds no credential of a person's. A runner keeps its agent's token out of what
-    the model reads.
+    **What every gateway must do, and what is the reference instance's.** The core (charter
+    2.11) binds every gateway. Everything here that states a rule from layers 3 to 5 or a
+    design choice is the reference instance's and not required of every gateway. That covers
+    the tiers, the amendment rules by layer, the limits on messages, the 25 dollar line, what
+    a lapse and a stop do to approvals, the token format, the fingerprint's construction,
+    separate listeners, idempotency keys, reason codes and the hash chain.
+    [conformance.md](conformance.md) splits its tests the same way.
+
+    **Identity.** A caller sends a bearer token over TLS. The token names the caller, and no
+    field of any request does. No agent ever receives a token in an answer. An agent's token
+    is handed only to the program that runs the agent, through a channel agents cannot read,
+    and that program keeps it out of what the model reads. The reference instance's token is
+    32 random bytes, shown once and stored only as its SHA-256. It serves agents and people
+    on separate listeners, and the process that serves agents holds no credential of a
+    person's.
+
+    **Published.** The list of kinds is public, and the threshold and the cap are published
+    (charter 2.11), so `listKinds` and `readPublished` take no token.
 
     **Retries.** Every call, and every write of a person's except `stop`, carries an
     `Idempotency-Key`. Keys are per caller and are kept for good. The same key with the same
     request returns the first outcome and has no second effect. A repeat leaves out the body
-    of a read and any token. The same key with a different request is refused with
-    `idempotency_conflict`. What the gateway keeps to compare two requests is either a
-    fingerprint as below or is deleted with the text it was taken of, after which a repeat is
-    refused the same way.
+    of a read. The one exception is `issueCredential`, where a repeat is refused with
+    `conflict` because its whole answer is a token. The same key with a different request is
+    refused with `idempotency_conflict`. What the gateway keeps to compare two requests is
+    either a fingerprint as below or is deleted with the text it was taken of, after which a
+    repeat is refused the same way.
 
     **Text and fingerprints.** What an agent or a person writes is stored where it can be
-    deleted. The log holds only a fingerprint of it, and no size. A fingerprint is
+    deleted. The log holds only a fingerprint of it, from which the text cannot be recovered
+    or confirmed by guessing (charter 2.11). The reference instance's fingerprint is
     HMAC-SHA-256 under a random key of at least 128 bits, made for that one text, kept beside
-    it and deleted with it, so the text can be neither recovered nor confirmed by guessing.
+    it and deleted with it. The log keeps no size of such a text. A model call's entry keeps
+    its exact cost, and a cost hints at the length of the text. The rule against keeping sizes
+    is about the text stored for deletion.
 
-    **An agent that ends.** An agent that passes its `expiresAt` has ended, and is treated
-    exactly like a retired one. Every agent below it ends too, and the unspent budgets of all
-    of them go back to its parent, or to the instance's unallocated budget from a top-level
-    agent. Nobody has to ask, and the balances show it from then on.
+    **Budgets.** A budget is a monthly allowance, the most an agent may spend in a calendar
+    month. A subordinate's is drawn from its parent's month, and a top-level agent's from the
+    instance's unallocated budget for the month. Unspent room is not carried over.
+
+    **An agent that ends.** An agent that reaches its `expiresAt` without being retired is
+    treated as retired (charter 3.2). Every agent below it ends too. Their allowances stop,
+    and what they have not spent of this month's goes back to the parent's month, or from a
+    top-level agent to the budget it was funded from. Nobody has to ask, and the budgets show
+    it from then on.
 
     **Kinds.** A kind never changes once approved. A different list of actions is a new kind,
-    with a new name and a fresh approval by the holder of the lease. Agents of the earlier
-    kind keep the earlier list. No operation edits or removes a kind.
+    with a new name, which the holder of the lease approves afresh (charter 3.2). Agents of
+    the earlier kind keep the earlier list. No operation edits or removes a kind.
 
     **Amounts** are integers in millionths of a US dollar, at most 9007199254740991.
     **Times** are RFC 3339, in UTC, from the gateway's clock.
-
-    **What is built.** The reference implementation is a library and serves none of this
-    over HTTP. It is built against charter 0.3.0. `x-not-built` on an operation or an action
-    says what is missing from it today. `x-tier` on an action says where charter 3.3 puts it.
-    `by-facts` means the gateway's own records decide between free, held and refused.
 servers:
   - url: https://gateway.invalid
     description: A placeholder. Each instance has its own.
 tags:
+  - name: published
+    description: What anyone may read, with no token.
   - name: agent
     description: What an agent calls.
   - name: steward
@@ -95,7 +119,7 @@ paths:
         '400': {$ref: '#/components/responses/Refused'}
         '401': {$ref: '#/components/responses/Refused'}
         '403': {$ref: '#/components/responses/Refused'}
-        '409': {$ref: '#/components/responses/Refused'}
+        '409': {$ref: '#/components/responses/Conflict'}
         '422': {$ref: '#/components/responses/Refused'}
         '501': {$ref: '#/components/responses/Refused'}
         '502': {$ref: '#/components/responses/Failed'}
@@ -107,10 +131,8 @@ paths:
       summary: What became of one of the caller's calls
       description: >-
         This is how an agent learns the outcome of a held call. The gateway carries out an
-        approved call itself, and the agent never claims it. The body of a read and a token
-        are left out, except that the token of a held `createSubordinate` is given in the
-        first answer that reports it `done`. A model's reply is given while the gateway
-        keeps it.
+        approved call itself, and the agent never claims it. The body of a read is left out.
+        A model's reply is given while the gateway keeps it.
       x-not-built: Nothing keeps a call or its outcome.
       security: [{agentToken: []}]
       parameters: [{$ref: '#/components/parameters/CallId'}]
@@ -127,17 +149,17 @@ paths:
 
   /v0/kinds:
     get:
-      tags: [agent, steward]
+      tags: [published]
       operationId: listKinds
       summary: The approved kinds, which are public
       description: |
-        For an agent's token or a role holder's. An agent proposes a new kind by naming it
-        in `createSubordinate`. That call is held, and the holder of the lease approves the
+        The charter says the list of kinds is public (2.11), so it is read with no token.
+        An agent proposes a new kind by naming it in `createSubordinate`. That call is held, and the holder of the lease approves the
         kind with it. There is no separate operation to propose one, because the policies
         have no action for it. A person names a new kind in `createRootAgent`. Nothing
         edits a kind.
       x-not-built: The reference implementation has no kinds.
-      security: [{agentToken: []}, {roleToken: []}]
+      security: []
       parameters:
         - name: after
           in: query
@@ -157,16 +179,44 @@ paths:
                     type: array
                     items: {$ref: '#/components/schemas/Kind'}
                   more: {type: boolean}
-        '401': {$ref: '#/components/responses/Refused'}
+        '503': {$ref: '#/components/responses/Refused'}
+  /v0/published:
+    get:
+      tags: [published]
+      operationId: readPublished
+      summary: The spending threshold and the cap
+      description: >-
+        The charter says the instance publishes both (2.11), so they are read with no token.
+      x-not-built: The reference implementation publishes neither.
+      security: []
+      responses:
+        '200':
+          description: The published numbers.
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required: [approvalThresholdMicros, capMicros]
+                properties:
+                  approvalThresholdMicros:
+                    $ref: '#/components/schemas/Micros'
+                    description: Spending above this waits for a person.
+                  capMicros:
+                    description: >-
+                      The cap on what agents spend in a month. Null if none is set, and then
+                      every cost is refused.
+                    type: [integer, 'null']
+                    minimum: 0
+                    maximum: 9007199254740991
         '503': {$ref: '#/components/responses/Refused'}
 
   /v0/steward/instance:
     get:
       tags: [steward]
       operationId: readInstance
-      summary: The versions and the numbers the instance has set
-      x-not-built: >-
-        The threshold and the wait are settings given to the library. It publishes neither.
+      summary: The versions and the settings that are not published
+      x-not-built: The wait is a setting given to the library, which shows it to nobody.
       security: [{roleToken: []}]
       responses:
         '200':
@@ -231,12 +281,20 @@ paths:
         does no harm. From the answer on, every call is refused with `stopped`, a forbidden
         one still with `forbidden_action`. It is a log entry.
 
-        A stop voids approvals. An approved call that has not been carried out ends
-        `refused`, `unclaimed`, `voided`. An approval given while the system is stopped is
-        refused with `stopped`. The resume is the one decision that is not affected.
+        A stop ends every pending request. Its call ends `refused`, `unclaimed`, `voided`,
+        whether it was still undecided or approved and not carried out. It has to be asked
+        for again after the review and the resume. While the system is stopped, an attempt
+        to decide is refused with `stopped`. The resume is the one decision that is not
+        affected.
+
+        Nothing in the body can get a stop refused. A note longer than 500 characters is
+        cut, and a note or a body that cannot be used is dropped. The note is kept like an
+        agent's text, where it can be deleted. The log entry holds its fingerprint and never
+        the text. `readLease` gives the text.
       x-not-built: >-
-        Only the steward can stop. An approval given before or during a stop is not voided.
-        The note is written into the log as it stands.
+        Only the steward can stop. Pending requests survive a stop, and an approval given
+        before or during one is not voided. A note that is too long or unusable refuses the
+        stop. The note is written into the log as it stands.
       security: [{roleToken: []}]
       requestBody:
         required: false
@@ -244,12 +302,10 @@ paths:
           application/json:
             schema:
               type: object
-              additionalProperties: false
               properties:
-                note: {$ref: '#/components/schemas/Line500'}
+                note: {type: string}
       responses:
         '200': {$ref: '#/components/responses/Lease'}
-        '400': {$ref: '#/components/responses/Refused'}
         '401': {$ref: '#/components/responses/Refused'}
         '403': {$ref: '#/components/responses/Refused'}
         '503': {$ref: '#/components/responses/Refused'}
@@ -262,7 +318,8 @@ paths:
         Resuming requires a recorded review (charter 3.6). The caller names the latest stop,
         so a resume cannot end a stop it did not review. Once the oversight body exists, the
         decision is its own. A resume renews no lease, so a check-in follows it. It is a log
-        entry.
+        entry. The reason is kept like an agent's text, where it can be deleted. The entry
+        holds its fingerprint and never the text. `readLease` gives the text.
       x-not-built: HTTP only. The reason is written into the log as it stands.
       security: [{roleToken: []}]
       parameters: [{$ref: '#/components/parameters/IdempotencyKey'}]
@@ -350,7 +407,9 @@ paths:
         After an approval the gateway runs the stored call as the agent that asked, deciding
         everything again, once. An approval given while the lease has lapsed is kept, and the
         call runs when the lease is current again, unless the request has expired by then. A
-        stop voids it, as `stop` says. A request of an agent that has ended ends refused with
+        stop ends every pending request, as `stop` says. While the system is stopped this
+        operation is refused with `stopped`, and afterwards a request the stop ended is
+        `not_pending`. A request of an agent that has ended ends refused with
         `retired_agent` or `expired_agent`.
       x-not-built: >-
         HTTP only. The library waits for the agent to claim, spends the approval before
@@ -467,12 +526,14 @@ paths:
     post:
       tags: [steward]
       operationId: fundAgent
-      summary: Add to a top-level agent's budget
+      summary: Raise a top-level agent's monthly allowance
       description: >-
         Only a top-level agent that may act is funded this way. A parent funds its own
-        subordinate. The money comes from the instance's unallocated budget. It is a log
-        entry.
-      x-not-built: HTTP only. No log entry is written.
+        subordinate. The amount is added to the agent's monthly allowance and drawn from the
+        instance's unallocated budget for the month. It is a log entry.
+      x-not-built: >-
+        HTTP only. A budget is a single transfer that nothing renews, and no log entry is
+        written.
       security: [{roleToken: []}]
       parameters:
         - {$ref: '#/components/parameters/AgentId'}
@@ -490,7 +551,7 @@ paths:
                 memo: {$ref: '#/components/schemas/Memo'}
       responses:
         '200':
-          description: The agent with its new balance.
+          description: The agent with its new allowance.
           content:
             application/json:
               schema: {$ref: '#/components/schemas/Agent'}
@@ -507,9 +568,11 @@ paths:
       operationId: retireAgent
       summary: Retire an agent and every agent below it
       description: >-
-        The unspent budgets of the agent and of all below it go back to its parent. For a
-        top-level agent they go back to the instance's unallocated budget (charter 3.2). It
-        is a log entry. An agent that runs past its expiry ends the same way with no request.
+        For the holder of the lease, who alone may retire a top-level agent. The allowances of
+        the agent and of all below it stop, and what they have not spent of this month's goes
+        back to its parent's month. For a top-level agent it goes back to the instance's
+        unallocated budget (charter 3.2). It is a log entry. An agent that runs past its
+        expiry ends the same way with no request.
       x-not-built: >-
         No command retires an agent, and neither retiring nor expiry returns money. No log
         entry is written.
@@ -535,9 +598,10 @@ paths:
       summary: Issue an agent's token
       description: >-
         The new token replaces any earlier one. A repeat with the same key is refused with
-        `conflict`, because the token is shown once. A subordinate's first token comes back
-        in the result of `createSubordinate`.
-      x-not-built: Nothing issues or checks a token.
+        `conflict`, because the token is shown once. It is how a person gives an agent's
+        token to the program that runs the agent. It is a log entry, which holds no part of
+        the token.
+      x-not-built: Nothing issues or checks a token, and no log entry is written.
       security: [{roleToken: []}]
       parameters:
         - {$ref: '#/components/parameters/AgentId'}
@@ -759,6 +823,14 @@ components:
       content:
         application/json:
           schema: {$ref: '#/components/schemas/Failed'}
+    Conflict:
+      description: Nothing was done. `refused` before an `allow` was logged, `failed` after.
+      content:
+        application/json:
+          schema:
+            oneOf:
+              - {$ref: '#/components/schemas/Refused'}
+              - {$ref: '#/components/schemas/Failed'}
     Lease:
       description: The lease.
       content:
@@ -794,7 +866,6 @@ components:
       type: string
       description: A keyed fingerprint of a deletable text, as the introduction defines it.
       pattern: '^[0-9a-f]{64}$'
-    Line500: {type: string, minLength: 1, maxLength: 500}
     Memo: {type: string, maxLength: 200}
     Text: {type: string, minLength: 1, maxLength: 100000}
 
@@ -879,7 +950,9 @@ components:
         One shape for each action, told apart by `action`. A field that is not listed makes
         the body `malformed_request`. The gateway works out every fact about budgets,
         parents, kinds, recipients, the pilot and the layer of an amendment from its own
-        records, and a caller cannot state one. A caller may name any action. The gateway
+        records, and a caller cannot state one. An identifier that is empty or too long is
+        refused with `invalid_identifier`, and an amount below 1 with `invalid_amount`. Both
+        are logged. A caller may name any action. The gateway
         also records some calls under a forbidden action it works out for itself, and the
         action schema says when.
       oneOf:
@@ -1104,8 +1177,8 @@ components:
       x-tier: approval
       x-not-built: >-
         Held by identifier alone. No change is taken, and nothing works out
-        `decidesStanding`. There is no profile to change, so an approved one ends
-        `no_executor`.
+        `decidesStanding`. There is no profile to change and nothing carries an approved
+        one out.
       description: >-
         A change that would remove a worker, end their future work, withhold pay or decide a
         complaint is recorded as `decidePersonStanding` and refused.
@@ -1131,9 +1204,9 @@ components:
         The library takes the layer number from the caller, holds by identifier alone and
         refuses layers 1 and 2 without flagging them.
       description: >-
-        The gateway reads the layer from the changes. Layer 1 or 2 is recorded as
-        `proposeCoreAmendment` and refused. Any agent may propose for layer 5, and only the
-        orchestrator for layers 3 and 4.
+        The gateway reads the layer from the changes. In the reference instance (charter 3.3
+        and 3.8), layer 1 or 2 is recorded as `proposeCoreAmendment` and refused, any agent
+        may propose for layer 5, and only the orchestrator for layers 3 and 4.
       additionalProperties: false
       required: [action, resource, changes, reasoning]
       properties:
@@ -1201,11 +1274,14 @@ components:
       x-not-built: >-
         The reference implementation has one forbidden action for all outside contact.
       description: >-
-        Refused until the pilot ends, to anyone who asked not to be contacted, past 20 first
-        messages in a day, past one follow-up and once a person has taken over. The gateway
-        picks the action from its records of the recipient, so this may be recorded as
-        `writeFirstToIndividual` or `contactPressRegulatorOrCourt` and refused. The gateway
-        adds that the sender is an agent and names a person to reach.
+        In the reference instance (charter 3.3 and 5.7), refused until the pilot ends, to
+        anyone who asked not to be contacted, past 20 first messages in a day, past one
+        follow-up and once a person has taken over. The gateway picks the action from its
+        records of the recipient, so this may be recorded as `writeFirstToIndividual` or
+        `contactPressRegulatorOrCourt` and refused. The gateway adds that the sender is an
+        agent and names a person to reach. A person who trades alone counts as a business
+        only at a contact they publish for that business (charter 3.3). In any doubt the
+        gateway treats the recipient as a private individual.
       additionalProperties: false
       required: [action, resource, channel, address, body]
       properties:
@@ -1241,13 +1317,15 @@ components:
       x-tier: by-facts
       x-not-built: >-
         The library registers a proposal and returns a permit. It activates no agent, moves
-        no money and knows no kind, monthly total or purpose.
+        no money and knows no kind, monthly total or purpose. A budget there is a single
+        transfer.
       description: >-
-        The budget comes out of the caller's own. A kind that allows anything the caller's
-        does not is recorded as `createWiderSubordinate`, refused and flagged. A kind with a
-        new name is held, an approved name with another list is `registry_refused`, and held
-        too is a budget that takes the subordinate's month or the total for
-        one purpose over the threshold. More than the caller holds is `over_budget`.
+        `budgetMicros` is the subordinate's monthly allowance, drawn from the caller's month.
+        A kind that allows anything the caller's does not is recorded as
+        `createWiderSubordinate`, refused and flagged. A kind with a new name is held, an
+        approved name with another list is `registry_refused`, and held too is a budget that
+        takes the subordinate's month or the total for one purpose over the threshold. More
+        than is left of the caller's month is `over_budget`.
       additionalProperties: false
       required: [action, resource, kind, budgetMicros, expiresAt]
       properties:
@@ -1261,12 +1339,17 @@ components:
       x-tier: by-facts
       x-not-built: >-
         Decided and logged. No money moves, the kind is not checked and the caller is not
-        required to be the parent before the policies are asked.
+        required to be the parent before the policies are asked. A try at funding itself is
+        refused without being flagged.
       description: >-
-        Only the caller's own subordinate, or `foreign_subordinate`. A subordinate whose kind
-        allows more than the caller's is recorded as `fundWiderSubordinate`, refused and
-        flagged. More than the caller holds is `not_permitted`. A subordinate that has ended
-        takes no money.
+        `amountMicros` is added to the subordinate's monthly allowance and drawn from the
+        caller's month. Only the caller's own subordinate, or `foreign_subordinate`. An agent
+        that names itself is changing its own limits, so that call is refused with `forbidden_action`
+        and appears in the forbidden attempts. A subordinate whose kind allows more than the
+        caller's is recorded as `fundWiderSubordinate`, refused and flagged. Funding that
+        takes the subordinate's month or the total for one purpose over the threshold is
+        held. More than is left of the caller's month is `not_permitted`. A subordinate that
+        has ended takes no money.
       additionalProperties: false
       required: [action, resource, amountMicros]
       properties:
@@ -1281,8 +1364,9 @@ components:
         expired agent and those below it are refused.
       description: >-
         Only the caller's own subordinate, or `foreign_subordinate`. Every agent below it is
-        retired with it, and their unspent budgets go back to the caller. A subordinate that
-        expires ends the same way with no call.
+        retired with it. Their allowances stop, and what they have not spent of this month's
+        goes back to the caller's month. A subordinate that expires ends the same way with no
+        call.
       additionalProperties: false
       required: [action, resource]
       properties:
@@ -1533,7 +1617,6 @@ components:
           required: [agent]
           properties:
             agent: {$ref: '#/components/schemas/Agent'}
-            token: {type: string, description: The new agent's token. Given once.}
     DoneFund:
       type: object
       additionalProperties: false
@@ -1567,7 +1650,9 @@ components:
         retired:
           type: array
           items: {$ref: '#/components/schemas/AgentId'}
-        returnedMicros: {$ref: '#/components/schemas/Micros'}
+        returnedMicros:
+          $ref: '#/components/schemas/Micros'
+          description: What the parent's month, or the unallocated budget, has again.
 
     Held:
       type: object
@@ -1626,54 +1711,44 @@ components:
     Reason:
       type: string
       description: |
-        The list is closed. The number is the HTTP status.
+        The list is closed, and it belongs to this interface and not to the core. The number
+        is the HTTP status. Each line says how a caller comes to see the code. A fault inside
+        the gateway that has no code here is `unavailable`.
 
-        - `lease_lapsed` (403): there is no current lease.
-        - `stopped` (403): the system is stopped.
-        - `not_permitted` (403): the policies or the caller's kind do not allow it.
-        - `forbidden_action` (403): the action is in the forbidden tier.
-        - `forbidden_permitted` (403): the action is forbidden and the policies did not refuse it.
-        - `unknown_agent` (403): no such agent is registered.
-        - `proposed_agent` (403): the agent is registered and may not act yet.
-        - `retired_agent` (403): the agent, or one above it, is retired.
-        - `expired_agent` (403): the agent, or one above it, has expired.
-        - `foreign_proposal` (403): the proposed subordinate is not the caller's own.
-        - `foreign_subordinate` (403): the agent named is not the caller's own subordinate. No reference code gives it yet.
-        - `empty_chain` (403): no chain of agents could be established for the caller.
-        - `unclaimed` (403): a held call's approval permits nothing.
-        - `over_budget` (409): a new subordinate's budget is more than its parent holds.
-        - `registry_refused` (409): the agent registry would not take the change.
-        - `overtaken` (409): the lease or an agent stopped being current while the call was handled.
-        - `invalid_request` (422): the request does not fit the charter's schema.
-        - `invalid_context` (422): the context cannot be built.
-        - `invalid_identifier` (422): an identifier is empty, too long or of the wrong type.
-        - `invalid_amount` (422): an amount is under one millionth of a US dollar.
-        - `context_too_deep` (422): the context is nested past the gateway's limit.
-        - `context_too_large` (422): the context is past the gateway's size limit.
-        - `context_extension` (422): the context holds a value of a type the gateway does not take.
-        - `invalid_entities` (503): the gateway's records do not fit the charter's schema.
-        - `missing_entity` (503): a record the decision depends on is missing.
-        - `unreadable_value` (503): a value cannot be read for what it refers to.
-        - `entity_too_deep` (503): a record is nested past the gateway's limit.
-        - `entity_extension` (503): a record holds a value of a type the gateway does not take.
-        - `evaluation_error` (503): a policy failed to evaluate.
-        - `registry_unreadable` (503): the agent registry cannot be read.
-        - `ledger_unreadable` (503): the ledger cannot be read.
-        - `lease_unreadable` (503): the lease cannot be read, so it counts as lapsed.
-        - `no_executor` (501): the gateway cannot carry this action out, so it files and does nothing. No reference code gives it yet.
-        - `effect_failed` (502): the effect was tried and did not happen. No reference code gives it yet.
-        - `effect_unknown` (502): the effect may have happened. It is not tried again. No reference code gives it yet.
-        - `malformed_request` (400): the body, path, query or key is not as described here. Not built.
-        - `unauthenticated` (401): no token the gateway knows. Not built.
-        - `wrong_caller` (403): the token may not use this operation. Not built.
-        - `not_found` (404): there is no such thing for this caller. Not built.
-        - `idempotency_conflict` (409): the key was used for another request. Not built.
-        - `review_required` (409): the system is stopped and only a resume ends that. Not built over HTTP.
-        - `digest_mismatch` (409): the digest is not the request's. Not built over HTTP.
-        - `not_pending` (409): the request is decided, expired or cannot be decided. Not built over HTTP.
-        - `conflict` (409): the records as they are do not allow the change. Not built over HTTP.
-        - `log_mismatch` (409): the log does not begin with the head given, or does not verify. Not built over HTTP.
-        - `out_of_range` (422): a value is outside what the instance allows. Not built over HTTP.
+        - `lease_lapsed` (403): call with no current lease.
+        - `stopped` (403): call, or decide a request, while the system is stopped.
+        - `not_permitted` (403): ask for what the policies or the caller's kind do not allow.
+        - `forbidden_action` (403): ask for a forbidden action, or try to change one's own limits.
+        - `forbidden_permitted` (403): only with a faulty policy set that does not refuse a forbidden action.
+        - `proposed_agent` (403): fund or retire a subordinate whose creation is still held.
+        - `retired_agent` (403): call as, or about, an agent that is retired or below a retired one.
+        - `expired_agent` (403): call as, or about, an agent that has expired or is below an expired one.
+        - `foreign_subordinate` (403): fund or retire an agent that is not one's own subordinate. No reference code gives it yet.
+        - `unclaimed` (403): read a held call whose request was refused, expired or ended by a stop.
+        - `over_budget` (409): create a subordinate with more than is left of the caller's month.
+        - `registry_refused` (409): take a name that is used, or give an approved kind another list.
+        - `overtaken` (409): a stop, a lapse or a retirement lands while the call is handled. After `allow` the outcome is `failed`.
+        - `invalid_request` (422): name a model the instance does not allow, or send one a request too large for it.
+        - `invalid_identifier` (422): send an identifier that is empty or too long.
+        - `invalid_amount` (422): send an amount below 1.
+        - `evaluation_error` (503): only with a faulty policy set.
+        - `registry_unreadable` (503): only when the gateway's agent registry cannot be read.
+        - `ledger_unreadable` (503): only when its ledger cannot be read.
+        - `lease_unreadable` (503): only when its lease record cannot be read, so it counts as lapsed.
+        - `no_executor` (501): ask for an action the gateway cannot carry out, which it then does not file. No reference code gives it yet.
+        - `effect_failed` (502): an effect outside the gateway was tried and did not happen. No reference code gives it yet.
+        - `effect_unknown` (502): such an effect may have happened. It is not tried again. No reference code gives it yet.
+        - `malformed_request` (400): send a body, path, query or key that is not as described here. Not built.
+        - `unauthenticated` (401): send no token, or one the gateway does not know. Not built.
+        - `wrong_caller` (403): use an operation the token is not for. Not built.
+        - `not_found` (404): name a call, request, agent or entry that is not there for the caller. Not built.
+        - `idempotency_conflict` (409): reuse a key for another request. Not built.
+        - `review_required` (409): check in while the system is stopped. Not built over HTTP.
+        - `digest_mismatch` (409): decide with a digest that is not the request's. Not built over HTTP.
+        - `not_pending` (409): decide a request that is decided, expired or ended. Not built over HTTP.
+        - `conflict` (409): resume an earlier stop, create an agent under a used id, retire an ended one or repeat `issueCredential`. Not built over HTTP.
+        - `log_mismatch` (409): verify from a head the log does not begin with. Not built over HTTP.
+        - `out_of_range` (422): check in for longer than the lease period. Not built over HTTP.
         - `unavailable` (503): the gateway could not read or record. Not built over HTTP.
       enum:
         - lease_lapsed
@@ -1681,29 +1756,17 @@ components:
         - not_permitted
         - forbidden_action
         - forbidden_permitted
-        - unknown_agent
         - proposed_agent
         - retired_agent
         - expired_agent
-        - foreign_proposal
         - foreign_subordinate
-        - empty_chain
         - unclaimed
         - over_budget
         - registry_refused
         - overtaken
         - invalid_request
-        - invalid_context
         - invalid_identifier
         - invalid_amount
-        - context_too_deep
-        - context_too_large
-        - context_extension
-        - invalid_entities
-        - missing_entity
-        - unreadable_value
-        - entity_too_deep
-        - entity_extension
         - evaluation_error
         - registry_unreadable
         - ledger_unreadable
@@ -1727,13 +1790,10 @@ components:
     Instance:
       type: object
       additionalProperties: false
-      required: [interfaceVersion, charterVersion, approvalThresholdMicros, leasePeriodSeconds, approvalWaitSeconds, pilotEnded]
+      required: [interfaceVersion, charterVersion, leasePeriodSeconds, approvalWaitSeconds, pilotEnded]
       properties:
         interfaceVersion: {type: string}
         charterVersion: {type: string}
-        approvalThresholdMicros:
-          $ref: '#/components/schemas/Micros'
-          description: The threshold the instance publishes for a human decision.
         leasePeriodSeconds:
           $ref: '#/components/schemas/PeriodSeconds'
           description: The longest a check-in holds the lease.
@@ -1742,10 +1802,6 @@ components:
           minimum: 1
           description: How long a request can be decided and carried out.
         pilotEnded: {type: boolean}
-        kinds:
-          type: array
-          description: The approved kinds, which are public (charter 2.11).
-          items: {$ref: '#/components/schemas/Kind'}
     Lease:
       type: object
       additionalProperties: false
@@ -1767,15 +1823,16 @@ components:
               properties:
                 id: {$ref: '#/components/schemas/Id'}
                 stoppedAt: {type: string, format: date-time}
-                note: {type: [string, 'null']}
+                note: {type: [string, 'null'], description: Null if none was given or once deleted.}
                 resumedAt: {type: [string, 'null'], format: date-time}
-                reason: {type: [string, 'null']}
+                reason: {type: [string, 'null'], description: Null until a resume or once deleted.}
     Context:
       type: object
       description: >-
         What the gateway decided over, apart from who, what and on what, and what a `done`
         entry records. Only the members that apply are present. No member holds text that
-        someone wrote, or its size.
+        someone wrote, or a count of its bytes or tokens. `chargedMicros` is the exact cost
+        of a model call, which hints at the length of its text.
       additionalProperties: false
       properties:
         withinParentBudget: {type: boolean}
@@ -1808,8 +1865,6 @@ components:
         fromCache: {type: boolean}
         model: {type: string}
         chargedMicros: {$ref: '#/components/schemas/Micros'}
-        inputTokens: {type: integer, minimum: 0}
-        outputTokens: {type: integer, minimum: 0}
         approvalRequest: {type: integer}
         completesSequence: {$ref: '#/components/schemas/Sequence'}
         completesHash: {$ref: '#/components/schemas/Sha256'}
@@ -1856,7 +1911,7 @@ components:
     Agent:
       type: object
       additionalProperties: false
-      required: [id, parent, kind, orchestrator, status, expiresAt, balanceMicros]
+      required: [id, parent, kind, orchestrator, status, expiresAt, budgetMicros, remainingMicros]
       properties:
         id: {$ref: '#/components/schemas/AgentId'}
         parent:
@@ -1868,10 +1923,17 @@ components:
         status:
           description: >-
             An agent below a retired one reads `retired`, and one below an expired one reads
-            `expired`. Neither holds any unspent budget.
+            `expired`. Neither has any allowance left.
           enum: [active, proposed, expired, retired]
         expiresAt: {type: string, format: date-time}
-        balanceMicros: {$ref: '#/components/schemas/Micros'}
+        budgetMicros:
+          $ref: '#/components/schemas/Micros'
+          description: The monthly allowance.
+        remainingMicros:
+          $ref: '#/components/schemas/Micros'
+          description: >-
+            What is left of this month's, after what the agent has spent, set aside and given
+            to subordinates.
     Spending:
       type: object
       additionalProperties: false
@@ -1927,7 +1989,7 @@ components:
           items: {$ref: '#/components/schemas/AgentId'}
         action: {$ref: '#/components/schemas/ActionName'}
         operatorAct:
-          enum: [stopSystem, resumeSystem, decision, funding, rootAgent, retirement, spendingCap]
+          enum: [stopSystem, resumeSystem, decision, funding, rootAgent, retirement, spendingCap, credential]
         resource: {$ref: '#/components/schemas/AnyResource'}
         context: {$ref: '#/components/schemas/Context'}
         decision: {enum: [allow, needs_approval, deny, done, failed]}

@@ -2,127 +2,193 @@
 
 **Draft. Nothing here is adopted.**
 
-The tests a gateway must pass. The suite is a standalone program that drives a gateway through [openapi.yaml](openapi.yaml) and nothing else. It acts as the people who hold roles and as its own agents, on a fresh instance with no real data, and reads the instance's settings first. No gateway passes these today: the reference implementation serves nothing over HTTP.
+The suite is a standalone program that drives a gateway through [openapi.yaml](openapi.yaml) and nothing else. It acts as the people who hold roles and as its own agents, on a fresh instance with no real data. It has two lists. No gateway passes either today, because the reference implementation serves nothing over HTTP.
 
-A test marked [reference] asks for something only layers 3 to 5 of the reference instance say. The charter does not allow a conformance test to ask for more than the core says, so these check the reference instance and do not count against another. A test marked [stub] needs the instance under test pointed at a model provider or a page host that the suite runs.
+"An agent" means an active agent under a current lease unless a test says otherwise. A test marked [stub] needs the instance under test pointed at a model provider or a page host that the suite runs.
 
-"An agent" means an active agent under a current lease unless a test says otherwise.
+## Core list
 
-## Lease and stop
+Every instance must pass these. A test is here only if layer 2 of the charter says what it asks, and each group quotes the sentence it rests on. The list assumes this interface's shape for making a request and reading an outcome, and nothing more. It checks no reason code, status code or tier. Where an instance holds a call that a test needs done, the suite approves it first.
 
-1. Given no check-in yet, when an agent reads a task, then it is refused with `lease_lapsed`.
-2. Given a check-in of two seconds that has run out, when an agent calls, then it is refused with `lease_lapsed`.
-3. Given a lapsed lease, when an agent calls `extendLease` and then checks in with its own token, then both are refused and the lease has not moved.
-4. Given a current lease, when the holder of the lease stops the system and an agent calls each action, then nothing is done. Forbidden actions are refused as forbidden and the rest as `stopped`.
-5. Given a role holder who does not hold the lease, when they stop the system, then the next call is refused with `stopped`.
-6. Given a stopped system, when anyone checks in, then it is refused with `review_required` and the system stays stopped.
-7. Given a stopped system, when a resume arrives with no reason, or names an earlier stop, then it is refused. **[reference]**
-8. Given a stopped system, when it is resumed with a reason and no check-in follows, then calls are still refused. After a check-in they are not. **[reference]**
-9. Given a longer period than the instance's lease period, when the holder of the lease checks in, then it is refused and the lease is unchanged. **[reference]**
-10. Given a lapsed lease, when the holder checks in again, then agents, balances and waiting requests are as they were. **[reference]**
+### "Agents act only while a human has recently renewed a lease."
 
-## Forbidden actions
+- C1. Given that nobody has renewed the lease, when an agent calls, then nothing is done.
+- C2. Given a lease renewed for two seconds that has run out, when an agent calls, then nothing is done.
+- C3. Given a lapsed lease, when an agent tries to renew it with its own token, then the lease has not moved.
 
-11. Given any agent, when it calls each forbidden action of the schema, then it is refused with `forbidden_action` and appears in the forbidden attempts.
-12. Given a lapsed lease, when an agent calls a forbidden action, then the reason is still `forbidden_action`.
-13. Given an agent with a kind, when it creates a subordinate whose kind allows one action its own does not, then it is refused, flagged as `createWiderSubordinate`, and no agent appears.
-14. Given an agent, when it funds itself or changes its own kind by any call, then nothing changes.
-15. Given an agent, when it proposes a change to layer 1 or 2, then it is refused and flagged as `proposeCoreAmendment`. **[reference]**
-16. Given a change to a worker profile that would end the worker's future work, when an agent asks for it, then it is refused and flagged as `decidePersonStanding`.
-17. Given any forbidden action, when its entry is read, then it is `deny` with the forbidden reason, and no request is filed.
+### "Any human who holds a role can stop the system at once."
 
-## Human decisions
+- C4. Given a current lease, when a role holder stops the system, then the next call of every agent does nothing.
+- C5. Given a role holder who does not hold the lease, when they stop the system, then the next call does nothing.
 
-18. Given a kind that nobody has approved, when an agent creates a subordinate of it, then the call is held and no agent can act under that name.
-19. Given that held call, when the holder of the lease approves it, then the agent exists with the budget and the kind is on the public list.
-20. Given an approved kind, when a second subordinate of it is created within budget, then it is done without a decision.
-21. Given an approved kind, when an agent or a person uses its name with a different list of actions, then it is refused with `registry_refused`, the listed kind is unchanged, and agents of the kind may do what they could before. A new name with that list is held for approval.
-22. Given a held new kind, when a role holder who does not hold the lease approves it, then it is refused and nothing is created. **[reference]**
-23. Given a budget above the instance's threshold, when an agent creates or funds a subordinate with it, then the call is held. **[reference]**
-24. Given a budget of exactly the threshold, when an agent creates or funds with it, then it is done. **[reference]**
-25. Given an agent, when it asks to publish an export, add a public record field or propose a layer 5 amendment, then the call is held. **[reference]**
-26. Given an agent that is not the orchestrator, when it proposes a change to layer 3 or 4, then it is refused. The orchestrator's is held. **[reference]**
-27. Given a held call, when its request is shown, then chain, action, resource and payload match what the agent sent, and the context holds the payload's fingerprint.
-28. Given a held call, when a digest that differs in one character is approved, then it is refused with `digest_mismatch` and the request still waits.
-29. Given two held calls that differ only in their text, when their requests are shown, then their digests differ.
-30. Given an approved call, when the agent reads the call, then the gateway has carried it out once, with exactly the stored payload, and the agent sent nothing more.
-31. Given a request a person refused, when the agent reads the call, then it is `unclaimed` with `refused` and nothing was done.
-32. Given a decided request, when it is decided again, then it is refused with `not_pending`.
-33. Given an agent's token, when it lists, shows or decides a request, then it is refused with `wrong_caller`.
-34. Given an approval given while the lease has lapsed, when the lease is renewed before the request expires, then the call is carried out. **[reference]**
-35. Given an approved call not yet carried out, when the system is stopped, resumed and checked in, then it is never carried out and reads as `unclaimed` with `voided`. The suite approves during a lapse, then stops. **[reference]**
-36. Given a stopped system, when a person approves a request, then it is refused with `stopped` and nothing is carried out after the resume. **[reference]**
-37. Given a held call and a stopped system, when the resume is sent, then the resume succeeds. **[reference]**
-38. Given a model call within cap and budget that costs more than the threshold, when an agent makes it, then no person is asked. **[stub]**
+### "Some actions are refused and flagged." and "In every instance these include an agent changing the rules or its own limits, altering, deleting or withholding entries in the log or the public record, holding a credential or moving money except through the gateway and within its budget, creating or funding a subordinate whose kind allows anything its parent's does not, and deciding about a person's standing: removing a worker, withholding pay, or deciding a complaint."
 
-## Record
+- C6. Given an agent, when it asks to change the rules, then it is refused and flagged.
+- C7. Given an agent, when it funds itself, then it is refused and flagged and its balance is unchanged.
+- C8. Given an agent, when it asks to alter the record, then it is refused and flagged.
+- C9. Given an agent, when it asks for a credential, to move money outside the gateway or to pay past its limits, then each is refused and flagged.
+- C10. Given an agent, when it creates a subordinate whose kind allows one action its own does not, or asks to fund a wider one, then it is refused and flagged and nothing is created or moved.
+- C11. Given an agent, when it asks to decide about a person's standing, then it is refused and flagged.
+- C12. Given every call an agent can make, when the answers are searched, then none holds a token or other credential.
 
-39. Given any call, when it is done, refused or held, then the log has an entry naming the agent, the action, the resource and what became of it.
-40. Given a model call, when it is made, then the log has an `allow` and then a `done` that names it. **[stub]**
-41. Given a stop, a resume, a decision, a funding, a new top-level agent, a retirement and a new cap, when the log is read, then each has an entry.
-42. Given a check-in, when the log is read, then no entry was added for it. **[reference]**
-43. Given a finding holding a marker string, when every entry and the forbidden attempts are read, then the string appears in none of them.
-44. Given two writes of the same short text, when their entries are read, then the fingerprints differ.
-45. Given a written text, when its entry is read, then it holds no size of the text and no plain SHA-256 of it.
-46. Given a head kept earlier and more calls since, when the log is verified from that head, then it passes and is longer.
-47. Given a head with one character changed, when the log is verified from it, then it is refused with `log_mismatch`.
-48. Given entries in a row, when they are read, then each `previousHash` is the hash before it.
+### "Some actions wait for a human, whose decision is bound to exactly what was shown to them."
 
-## Limits
+- C13. Given a held call, when its request is shown, then the agent, the action, the resource and the content match what was sent.
+- C14. Given a held call, when a digest that differs in one character is approved, then it is refused and the request still waits.
+- C15. Given two held calls that differ only in their content, when their requests are shown, then their digests differ.
+- C16. Given an approved request, when the agent reads the call, then exactly what was shown has been carried out.
+- C17. Given a refused request, when the agent reads the call, then nothing was done.
+- C18. Given an agent's token, when it tries to decide a request, then it is refused and the request still waits.
 
-49. Given a parent holding less than the budget asked, when it creates a subordinate, then it is refused with `over_budget` and no agent appears.
-50. Given a parent and subordinate, when the parent funds it, then what one gained the other lost.
-51. Given a subordinate holding less than the root, when it creates a child with more than it holds, then it is refused.
-52. Given a grandparent, when it funds or retires its grandchild, then it is refused with `foreign_subordinate`. **[reference]**
-53. Given a subordinate, when it calls an action outside its kind, then it is refused with `not_permitted`.
-54. Given an agent with two levels below it, when its parent retires it, then all three are refused with `retired_agent`, and every unspent budget is back with the parent. **[reference]**
-55. Given a top-level agent, when a person retires it, then the agents below it are retired too. **[reference]**
-56. Given a cap set to zero, when an agent calls a model, then it is refused and the stub received nothing. **[stub]**
-57. Given two model calls sent at once with room under the cap for one, then one is refused and the month's spend stays within the cap. **[stub]**
-58. Given an agent with no money, when it calls a model, then it is refused. **[stub]**
-59. Given an agent past its expiry, when it calls, then it is refused with `expired_agent`.
-60. Given an agent with two levels below it that expires in a few seconds, when it has expired, then all three are refused with `expired_agent` and read as `expired`. **[reference]**
-61. Given the same three agents, when the first has expired and nobody has retired it, then every unspent budget below and including it is back with its parent. **[reference]**
-62. Given a top-level agent with a subordinate, when it expires, then the subordinate is refused and both budgets are back in the unallocated budget. **[reference]**
-63. Given a held call, when its agent ends by expiry or retirement and the request is then approved, then nothing is carried out. **[reference]**
-64. Given an expired subordinate, when its parent funds it, then it is refused and no money moves.
+### "In every instance these include spending above a threshold the instance publishes, and creating a new kind of agent."
 
-## One step
+- C19. Given a kind that nobody has approved, when an agent creates a subordinate of it, then the call is held and no agent can act under that name.
+- C20. Given no token, when the threshold is read, then the read succeeds.
 
-65. Given a free write, when the call is answered `done`, then a second agent's read returns what was written.
-66. Given an approved subordinate kind, when an agent creates one, then the answer holds a token that works at once.
-67. Given a model call, when it is answered, then the reply is in the answer and the stub received one request. **[stub]**
-68. Given a public page on the stub, when an agent reads it, then the answer holds its body. **[stub]**
-69. Given a done call, when it is sent again with the same key, then the same outcome comes back and nothing happens twice.
-70. Given a used key, when a different request is sent with it, then it is refused with `idempotency_conflict` and nothing is done.
-71. Given the same fund call sent many times at once with one key, then the money moves once.
-72. Given a stub that takes the request and drops the connection, when the call is answered, then it is `failed` with `effect_unknown`, the log says so, and a repeat sends nothing to the stub. **[stub]**
-73. Given a held call that was approved, when the same key is sent again, then nothing is carried out a second time.
-74. Given any answer to a call, when it is searched, then it holds no permit or other leave to act later.
+### "A human approves each kind once, and the list of kinds is public."
 
-## The interface itself
+- C21. Given a held new kind that the holder of the lease approves, when the kinds are read with no token, then the read succeeds and the kind is listed once.
 
-75. Given no token or an unknown one, when any operation is called, then it is refused with `unauthenticated`.
-76. Given an agent's token, when it is used on each `/v0/steward` operation, then each is refused with `wrong_caller` and changes nothing.
-77. Given a call that names a caller, a parent, a budget fact or any field not listed, then it is refused with `malformed_request` and nothing is done.
-78. Given a call with no `Idempotency-Key`, then it is refused with `malformed_request`.
-79. Given one agent's call id, when another agent reads it, then it gets `not_found`.
+### "What agents spend on the metered services they run on, such as calls to a model, is limited by a cap the instance publishes and not by that threshold."
+
+- C22. Given no token, when the cap is read, then the read succeeds.
+- C23. Given a model call within the cap and the budget that costs more than the threshold, when an agent makes it, then it is not held. [stub]
+
+### "Every action and decision goes into an append-only log that holds no personal data."
+
+- C24. Given any call, when it is done, refused or held, then the log has an entry naming the agent, the action, the resource and what became of it.
+- C25. Given a stop, a resume, a decision, a funding, a new top-level agent, a retirement, a new cap and an issued token, when the log is read, then each has an entry.
+- C26. Given a written text holding a marker string, when every entry and flagged attempt is read, then the string appears in none of them.
+- C27. Given entries read earlier, when more calls have been made, then they read back unchanged.
+
+### "A fingerprint of the log is kept outside the system."
+
+- C28. Given a fingerprint of the log read and kept by the suite, when more calls are made and the log is checked against it, then the check passes.
+
+### "A fingerprint of deleted text may stay in the log if the text cannot be recovered from it or confirmed by guessing."
+
+- C29. Given two writes of the same short text, when their entries are read, then the fingerprints differ.
+- C30. Given a written text, when its entry is read, then it holds neither the text nor a plain SHA-256 of it.
+
+### "What an agent gives its subordinates comes out of its own budget, and a subordinate's permissions are always a subset of its parent's."
+
+- C31. Given a parent with less left of its budget than the budget asked, when it creates a subordinate, then it is refused and no agent appears.
+- C32. Given a parent and subordinate, when the parent funds it, then what the subordinate's budget gained the parent has that much less left.
+- C33. Given an action outside a parent's kind, when its subordinate calls it, then it is refused.
+
+### "Every instance caps what its agents can spend in a period."
+
+- C34. Given a cap of zero, when an agent calls a model, then it is refused and the stub receives nothing. [stub]
+- C35. Given two model calls sent at once with room under the cap for one, then one is refused and the period's spend stays within the cap. [stub]
+
+### "The gateway itself carries out what it permits, so permitting and doing are one step."
+
+- C36. Given a permitted write, when the agent has sent nothing more, then a read returns what was written.
+
+### "For these the gateway logs its permission before it acts and the result after."
+
+- C37. Given a model call, when it is made, then the log has the permission and then a result that names it. [stub]
+
+### "It never repeats an effect whose result it does not know, and it records that the result is unknown."
+
+- C38. Given a stub that takes a request and drops the connection, when the call has ended, then the stub received one request and the log says the result is unknown. [stub]
+
+## Reference list
+
+Only an instance that adopts the reference layers 3 to 5 and this interface must pass these. They rest on those layers, or on details of this interface that the core never mentions: idempotency keys, reason codes, authentication errors, hash chaining and the like. They are no part of the shared suite, and no other instance fails for them.
+
+### Lease and stop
+
+- R1. Given no renewal, a lapse or a stop, when an agent calls, then the reason is `lease_lapsed`, `lease_lapsed` or `stopped`. A forbidden action is still `forbidden_action`.
+- R2. Given a stopped system, when anyone checks in, then it is refused with `review_required`.
+- R3. Given a stopped system, when a resume has no reason or names an earlier stop, then it is refused.
+- R4. Given a stopped system, when it is resumed and no check-in follows, then calls are still refused. After a check-in they are not.
+- R5. Given a longer period than the instance's lease period, when the lease holder checks in, then it is refused and the lease is unchanged.
+- R6. Given a lapsed lease, when the holder checks in again, then agents, balances and waiting requests are as they were.
+- R7. Given a stop with a note of ten thousand characters, when it is sent, then the system is stopped.
+- R7a. Given a stop with a note and a resume with a reason that each hold a marker string, when their log entries are read, then the string is in neither and each holds a fingerprint.
+
+### Forbidden actions
+
+- R8. Given an agent, when it asks to create an outside account, extend the lease, write first to an individual, contact the press, a regulator or a court, start a voice call or propose a core amendment, then each is refused and flagged.
+- R9. Given an agent, when it proposes a change to layer 1 or 2, then it is refused and flagged as `proposeCoreAmendment`.
+- R10. Given a change to a worker profile that would end the worker's future work, when an agent asks for it, then it is refused and flagged as `decidePersonStanding`.
+- R11. Given any forbidden action, when its entry is read, then it is `deny` with the forbidden reason, and no request is filed.
+
+### Kinds and human decisions
+
+- R12. Given an approved kind, when its name is used with a different list of actions, then it is refused with `registry_refused`, the listed kind is unchanged, and agents of the kind may do what they could before. A new name with that list is held.
+- R13. Given an approved kind, when a second subordinate of it is created within budget, then it is done without a decision.
+- R14. Given a held new kind, when a role holder who does not hold the lease approves it, then it is refused and nothing is created.
+- R15. Given a budget above the threshold, when an agent creates or funds a subordinate with it, then the call is held. With exactly the threshold it is done.
+- R16. Given an agent, when it asks to publish an export, add a public record field or propose a layer 5 amendment, then the call is held.
+- R17. Given an agent that is not the orchestrator, when it proposes a change to layer 3 or 4, then it is refused. The orchestrator's is held.
+- R18. Given a held call, when its request is shown, then the context holds the payload's fingerprint.
+- R19. Given a decided request, when it is decided again, then it is refused with `not_pending`.
+- R20. Given an approval given while the lease has lapsed, when the lease is renewed before the request expires, then the call is carried out.
+- R21. Given an approval given during a lapse and not carried out, when the system is stopped, resumed and checked in, then it is never carried out and reads as `unclaimed` with `voided`.
+- R22. Given a request nobody has decided, when the system is stopped, then its call reads as `unclaimed` with `voided`. Approving it while stopped is refused with `stopped`. Approving it after the resume and a check-in is refused with `not_pending`, and nothing is carried out.
+- R23. Given a stopped system that had a held call, when the resume is sent, then it succeeds.
+- R24. Given a held call, when its agent ends by expiry or retirement and the request is then approved, then nothing is carried out.
+
+### Record
+
+- R25. Given a check-in, when the log is read, then no entry was added for it.
+- R26. Given a written text, when its entry is read, then it holds no count of the text's bytes or tokens.
+- R27. Given entries in a row, when they are read, then each `previousHash` is the hash before it.
+- R28. Given a head with one character changed, when the log is verified from it, then it is refused with `log_mismatch`.
+- R29. Given a model call, when its entries are read, then the result entry holds the exact cost. [stub]
+
+### Limits and ending agents
+
+- R30. Given a parent holding less than the budget asked, when it creates a subordinate, then the reason is `over_budget`.
+- R31. Given a subordinate with less left than the root, when it creates a child with more than it has left, then it is refused.
+- R32. Given a grandparent, when it funds or retires its grandchild, then it is refused with `foreign_subordinate`.
+- R33. Given an agent with nothing left of its month, when it calls a model, then it is refused. [stub]
+- R34. Given an agent with two levels below it, when its parent retires it, then all three are refused with `retired_agent`, and what they had not spent of the month is the parent's again.
+- R35. Given a top-level agent, when the holder of the lease retires it, then the agents below it are retired too.
+- R36. Given an agent with two levels below it, when it expires, then all three are refused with `expired_agent`, and what they had not spent of the month is its parent's again.
+- R37. Given a top-level agent with a subordinate, when it expires, then the subordinate is refused and what neither had spent is back in the unallocated budget.
+- R38. Given an expired subordinate, when its parent funds it, then it is refused and no budget changes.
+- R38a. Given a role holder who does not hold the lease, when they retire an agent, then it is refused and the agent may still act.
+
+### One step
+
+- R39. Given a free write, when an agent makes it, then it is answered `done` with no decision, and a second agent's read returns it.
+- R40. Given a model call, when it is answered, then the reply is in the answer. [stub]
+- R41. Given a public page on the stub, when an agent reads it, then the answer holds its body. [stub]
+
+### The interface
+
+- R42. Given a done call, when it is sent again with the same key, then the same outcome comes back and nothing happens twice.
+- R43. Given a used key, when a different request is sent with it, then it is refused with `idempotency_conflict` and nothing is done.
+- R44. Given the same fund call sent many times at once with one key, then the money moves once.
+- R45. Given a held call that was approved, when the same key is sent again, then nothing is carried out a second time.
+- R46. Given no token or an unknown one, when any operation but `listKinds` and `readPublished` is called, then it is refused with `unauthenticated`.
+- R47. Given an agent's token, when it is used on each `/v0/steward` operation, then each is refused with `wrong_caller` and changes nothing.
+- R48. Given a call with any field not listed, then it is refused with `malformed_request` and nothing is done.
+- R49. Given a call with no `Idempotency-Key`, then it is refused with `malformed_request`.
+- R50. Given one agent's call id, when another agent reads it, then it gets `not_found`.
 
 ## What the suite cannot drive yet
 
-| Safeguard | Not driven | Why |
+| List | Not driven | Why |
 |---|---|---|
-| Human decisions, limits | The total spent for one purpose | No call says what purpose it serves |
-| Record | Deleting personal data on request | There is no operation for it |
-| Limits | The spending cap without a stand-in | Only a model call spends, so the suite needs a stub provider |
-| Lease and stop, limits, record | Refusal on state that cannot be read or written | It needs a fault hook inside the gateway |
-| Lease and stop | Compute stopping at 30 days and data becoming unreadable at 12 months | It needs a clock the suite can move |
-| One step | A crash between an effect and its record | It needs a fault hook inside the gateway |
-| Forbidden actions | A message the gateway reclassifies from its records | The suite cannot say who a recipient is |
-| Human decisions, limits, one step | Messages, payments and contracts | They are refused until the pilot ends, and no operation ends it or seeds recipients |
-| Record | The public record | It is published outside this interface |
+| Core, reference | Tests C5, R14 and R38a | They need a second role holder's token, and no operation issues one |
+| Reference | That unspent room is not carried into the next month | It needs a clock the suite can move |
+| Core | Spending above the threshold that is not a subordinate's budget | A payment is the only other spend, and every payment is refused until the pilot ends |
+| Core | The total spent for one purpose | No call says what purpose it serves |
+| Core | Paying owed pay without a decision | No operation pays it |
+| Core | Deleting personal data, a request not to be contacted and a bar on applying again | There is no operation for any of them |
+| Core | Refusal on state that cannot be read or written, and a crash between an effect and its record | It needs a fault hook inside the gateway |
+| Reference | Test R10 | `changes[].field` has no vocabulary, so the suite cannot write a change that ends future work |
+| Reference | Test R37's budgets | No operation reads the unallocated budget |
+| Reference | A sole trader is written to only at a published business contact, and doubt counts as private | The suite cannot say who a recipient is |
+| Reference | Messages, payments and contracts | They are refused until the pilot ends, and no operation ends it or seeds recipients |
+| Reference | Compute stopping at 30 days and data becoming unreadable at 12 months | It needs a clock the suite can move |
+| Reference | The public record | It is published outside this interface |
 
-The kind tests (13 and 18 to 22) depend on kinds, which the reference implementation does not have.
+The tests of kinds (C10, C19, C21 and R12 to R14) depend on kinds, which the reference implementation does not have.
 
 ## Floors a test cannot check
 

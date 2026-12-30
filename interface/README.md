@@ -2,7 +2,7 @@
 
 **Draft. Nothing here is adopted, and nothing here changes the charter or the policies.**
 
-[openapi.yaml](openapi.yaml) is how to talk to a geekofio gateway over HTTP and JSON, from any language. [conformance.md](conformance.md) lists the tests a gateway must pass through it. It is written against version 0.5.0 of the charter.
+[openapi.yaml](openapi.yaml) is how to talk to a geekofio gateway over HTTP and JSON, from any language. [conformance.md](conformance.md) has a core list that every instance must pass through it, and a reference list for instances that adopt the reference layers and this interface. Both are written against the charter on the main branch.
 
 The reference implementation is a library and serves none of this yet. `x-not-built` in the OpenAPI file says what each operation and action is missing.
 
@@ -15,10 +15,19 @@ The charter says what a gateway must do. [policies/](../policies) say which acti
 | 2.11, one step | `call`, `readCall` |
 | 2.11 and 3.3, human decisions | `listRequests`, `showRequest`, `decide` |
 | 2.11, kinds | `listKinds`, `createSubordinate`, `createRootAgent` |
+| 2.11, published numbers | `readPublished` |
 | 3.2 delegation | the subordinate actions, `createRootAgent`, `fundAgent`, `retireAgent`, `listAgents`, `readAgent`, `issueCredential` |
 | 3.5 and 3.6, lease and stop | `checkIn`, `readLease`, `stop`, `resume` |
 | 3.7 record | `readAuditHead`, `verifyAuditLog`, `readAuditEntry`, `listForbiddenAttempts` |
 | 4.7 spending | `readSpendingCap`, `setSpendingCap` |
+
+## Decided and awaiting the charter's text
+
+Three rules here are decided and not yet in the charter.
+
+1. The note on a stop and the reason on a resume are kept like an agent's text: where they can be deleted, with only a fingerprint in the log.
+2. A budget is a monthly allowance, the most an agent may spend in a calendar month, drawn from its parent's month. Unspent room is not carried over.
+3. The holder of the lease retires a top-level agent.
 
 ## Changes
 
@@ -35,16 +44,17 @@ Paths carry the major version. A change breaks a caller if it removes or renames
 
 ## Open questions
 
-1. The charter versions the specification with the core. This draft has its own number, 0.1.0. Should it take the charter's?
+1. The charter versions the specification with the core, and the whole charter has one version number. Should `info.version` be that number rather than 0.1.0?
 2. Which license covers this directory? Others will implement it.
 3. How does a call name the purpose it spends for, so that the total for one purpose can be added up?
 4. How does the gateway know that a recipient is a business and a message is about work, and how do inbound messages arrive?
-5. How does a subordinate's runner get its token, above all when the creation was held and the answer is read later?
-6. How do role holders other than the steward get tokens, and which roles may decide, fund and resume once the bodies exist?
+5. An agent's token goes only to the program that runs it. Over what channel does that program get it, without a person carrying it and without any agent being able to read it?
+6. How do role holders other than the steward get tokens, and may the appeals body do anything here besides `stop`?
 7. Resource identifiers are chosen by agents and go into the log. What keeps personal data out of them?
 8. Is a request with no valid token, or a malformed one, logged?
 9. Charter 3.2 gives every agent a scope. Neither the policies nor this interface has one.
-10. Is an agent's expiry, and the money that goes back with it, a log entry?
-11. Charter 3.2 limits a subordinate to 25 dollars a month. Is a budget a single transfer or a monthly allowance?
+10. An expiry is nobody's action or decision. Does the budget it returns still get a log entry?
+11. Is the month the calendar month in UTC by the gateway's clock, and does an agent created mid-month get the whole allowance for it?
 12. A public page is named by its URL, and an identifier stops at 256 bytes. Is that enough?
 13. How is the instance under test pointed at the suite's stand-ins, and how does the pilot end for a test?
+14. Charter 2.11 requires that a person's data can be deleted, that a request not to be contacted is recorded and that a bar on applying again is recorded. No operation here does any of the three. Which belong in this interface?

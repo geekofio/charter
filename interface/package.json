@@ -1,0 +1,7 @@
+{
+  "name": "gateway-interface",
+  "private": true,
+  "devDependencies": {
+    "@redocly/cli": "2.99.0"
+  }
+}
