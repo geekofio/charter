@@ -78,8 +78,9 @@ info:
     **Purposes.** A person is asked when the money actually spent on one purpose would pass
     the threshold. A purpose is a task, counted across months and across the agents working
     on it, or a supplier within a calendar month. An allowance is a ceiling and adds nothing
-    to a total until it is spent. `abovePurposeThreshold` is therefore false on a call that
-    creates or funds a subordinate.
+    to a total until it is spent. On a call that creates or funds a subordinate,
+    `abovePurposeThreshold` says whether what has already been spent on the purpose is over
+    the threshold, without the new allowance.
 
     **An agent that ends.** An agent that reaches its `expiresAt` without being retired is
     treated as retired (charter 3.2). Every agent below it ends too. Their allowances stop,
