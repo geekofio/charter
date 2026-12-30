@@ -223,7 +223,7 @@ Agents decide, with no human approving each one, which task to offer to whom, wh
 
 An agent pauses for a person's decision when a job's projected result is worse than planned by more than 10 percent of its price. Planned subsidy counts against the yearly limit in 4.3.
 
-Agents may write to a business about work: to find it, sell it and deliver it. They may reply to anyone who writes to the organization about work. Writing first to a private individual who is not a worker or a tester, and any contact with the press, a regulator or a court, goes through a person. Agents start no voice calls. Contact opens when the pilot ends.
+Agents may write to a business about work: to find it, sell it and deliver it. They may reply to anyone who writes to the organization about work. A person who trades alone counts as a business only at a contact they publish for that business. Writing first to a private individual who is not a worker or a tester, and any contact with the press, a regulator or a court, goes through a person. Agents start no voice calls. Contact opens when the pilot ends.
 
 Every message from an agent says it is from an agent of the organization and names a person to reach. That person takes over when the other party asks for one, makes a complaint, or raises the law, the press or a regulator. Being that person is paid coordinating work, offered like any other to workers who want it. Until someone takes it, the steward does it, or a member the oversight body names once it has taken over.
 
