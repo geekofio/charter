@@ -271,7 +271,7 @@ The gateway acts only while it holds a current lease from the steward, except to
 | 30 days | Compute shuts down. Data and the audit log are kept. |
 | 12 months | Personal data becomes unreadable. The do-not-contact fingerprints are kept and pass with the assets. |
 
-A lapsed lease or a stop halts new work and new spending. It never halts paying what workers are already owed. The gateway keeps paying earned hours on each payday until compute shuts down, and pays out everything owed before it does.
+A lapsed lease or a stop halts new work and new spending. It never halts paying what workers are already owed. The gateway keeps paying earned hours on each payday until compute shuts down, and pays out everything owed before it does. No lapse, stop or shutdown ends a duty the law puts on the organization, and people carry those out whether or not the gateway runs.
 
 The data becomes unreadable through a key that expires when check-ins stop. No person and no job has to act for that. The public record is published entry by entry with no approval, so no one has to publish it at the end. When the lease lapses, the gateway writes a closing entry that gives the dates compute stops and the key expires. Entries not yet published when compute stops are published then, and the record as it stands is the final record.
 
