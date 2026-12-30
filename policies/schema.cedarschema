@@ -85,11 +85,12 @@ namespace Geekofio {
     principal: Agent,
     resource: Amendment,
     context: {
-      // The highest layer the change touches, read from the change itself.
+      // The lowest-numbered layer the change touches, read from the change itself. A change to an
+      // amendment rule counts as the lowest-numbered layer that rule protects.
       layer?: Long
     }
   };
-  // The gateway uses this action for any change that touches layer 1 or 2.
+  // The gateway uses this action when that number is 1 or 2.
   action proposeCoreAmendment in [Forbidden] appliesTo {
     principal: Agent,
     resource: Amendment
