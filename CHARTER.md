@@ -212,7 +212,7 @@ Carries out floors 4 and 6, and 2.1, 2.3 and 2.11.
 
 Every model call is checked and logged. A model call is counted against the cap in 4.7 and is not a spend under the 25 dollar line.
 
-When a human approves an action and the lease has lapsed before the gateway can carry it out, the approval is kept. The gateway carries the action out when the lease is current again, unless the request has expired by then.
+When a human approves an action and the lease has lapsed before the gateway can carry it out, the approval is kept. The gateway carries the action out when the lease is current again, unless the request has expired by then. A stop is different. An approval that a person gave and that has not been used when the system is stopped is void. It must be asked for again after the review and the resume.
 An agent's attempt to amend layer 1 or 2 is flagged like a forbidden action.
 
 An agent makes a real payment only through the gateway, within its budget and the 25 dollar line. Spending is for one purpose when it is for the same task, or goes to the same supplier within a calendar month. Pay owed to a worker is an obligation and not a spend. It is paid on payday whatever its size, and no person approves each payment.
