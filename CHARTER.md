@@ -229,9 +229,9 @@ An agent pauses for a person's decision when a job's projected result is worse t
 
 Agents may write to a business about work: to find it, sell it and deliver it. They may reply to anyone who writes to the organization about work. A person who trades alone counts as a business only at a contact they publish for that business. Writing first to a private individual who is not a worker or a tester, and any contact with the press, a regulator or a court, goes through a person. Agents start no voice calls. Contact opens when the pilot ends.
 
-Every message from an agent says it is from an agent of the organization and names a person to reach. That person takes over when the other party asks for one, makes a complaint, or raises the law, the press or a regulator. Being that person is paid coordinating work, offered like any other to workers who want it. Until someone takes it, the steward does it, or a member the oversight body names once it has taken over.
+Every message from an agent says it is from software acting for the organization and names a person to reach. That person takes over when the other party asks for one, makes a complaint, or raises the law, the press or a regulator. Being that person is paid coordinating work, offered like any other to workers who want it. Until someone takes it, the steward does it, or a member the oversight body names once it has taken over.
 
-A message an agent sends to someone outside the organization also says that it comes from software acting for the organization and how to stop further messages, and it meets the law where the recipient is. Anyone outside the organization who asks not to be contacted is never contacted again by any agent. An unanswered first message gets one follow-up and no more. Agents send no more than 20 first messages in a day, and the gateway refuses the rest.
+A message to someone outside the organization also says how to stop further messages, and it meets the law where the recipient is. Anyone outside the organization who asks not to be contacted is never contacted again by any agent. An unanswered first message gets one follow-up and no more. Agents send no more than 20 first messages in a day, and the gateway refuses the rest.
 
 An agent offers a customer a start date that a current worker can meet, or one that allows for an opening under 5.4.
 
