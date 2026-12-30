@@ -130,10 +130,10 @@ Every instance runs its agents behind a gateway that meets all of these. Each in
 
 - A lease and a stop. Agents act only while a human has recently renewed a lease. Any human who holds a role can stop the system at once.
 - Forbidden actions. Some actions are refused and flagged. In every instance these include an agent changing the rules or its own limits, altering, deleting or withholding entries in the log or the public record, holding a credential or moving money except through the gateway and within its budget, and deciding about a person's standing: removing a worker, withholding pay, or deciding a complaint.
-- Human decisions. Some actions wait for a human, whose decision is bound to exactly what was shown to them. In every instance these include spending above a threshold the instance publishes, and creating a new kind of agent, meaning one with a role or permission that has not existed before. Paying a worker what is already owed is not spending and never waits on such a decision.
+- Human decisions. Some actions wait for a human, whose decision is bound to exactly what was shown to them. In every instance these include spending above a threshold the instance publishes, and creating a new kind of agent. A kind of agent is a name and the list of actions an agent of that kind may take. A human approves each kind once, and the list of kinds is public. Paying a worker what is already owed is not spending and never waits on such a decision.
 - A record. Every action and decision goes into an append-only log that holds no personal data. A fingerprint of the log is kept outside the system. Everything personal sits in a separate store and is deleted when the person asks, with three exceptions. What the law requires to be kept is kept only as long as the law requires and is used for nothing else. A request not to be contacted is kept as a one-way fingerprint of the address, which cannot be turned back into the address. A bar on applying again after a removal is kept the same way, as a fingerprint of the person's identity with its end date, and is deleted when it ends. The fingerprints are kept with the log and not in the personal store.
 - Limits. What an agent gives its subordinates comes out of its own budget, and a subordinate's permissions are always a subset of its parent's. The threshold for a human decision applies to the total spent for one purpose and not to each part. Every instance caps what its agents can spend in a period.
-- One step. The gateway itself carries out what it permits, so permitting and doing are one step.
+- One step. The gateway itself carries out what it permits, so permitting and doing are one step. Some things leave the gateway's own records, such as a call to a model, a message or a payment. For these the gateway logs its permission before it acts and the result after. It never repeats an effect whose result it does not know, and it records that the result is unknown.
 
 ### 2.12 Rules below the core
 
@@ -195,7 +195,9 @@ Once the bodies take over, the oversight body holds the lease and the stop contr
 
 Carries out 2.11.
 
-An agent may create, fund and retire subordinate agents. Each agent has a parent, a budget, a scope and an expiry. A subordinate's budget and permissions are always a subset of its parent's.
+An agent may create subordinate agents. It funds and retires only the ones it created itself, and it reaches an agent further down by asking the one in between. Each agent has a kind, a budget, a scope and an expiry, and each subordinate has a parent. A subordinate's budget and permissions are always a subset of its parent's.
+
+Creating an agent of an approved kind is free within budget. Creating one of a kind not yet approved waits for a human. An agent's request for a subordinate whose kind allows anything its own does not is refused. A more capable agent is created only by a human, as a new top-level agent.
 
 An agent may give a subordinate a budget of up to 25 dollars a month without asking. More needs a human. Budgets given to subordinates for one task count in the total for that task under 3.3.
 
@@ -205,9 +207,13 @@ Carries out floors 4 and 6, and 2.1, 2.3 and 2.11.
 
 | Tier | Actions | Handling |
 |---|---|---|
-| Free | Reading public pages, reading and writing findings and tasks, reading and recording simulated ledger entries, creating and funding subordinates of an existing kind within budget, retiring one's own subordinates, writing to a business about work, replying to anyone who writes to the organization about work | Allowed and logged |
+| Free | Reading public pages, reading and writing findings and tasks, reading and recording simulated ledger entries, creating and funding subordinates of an approved kind within budget, calling a model, within the cap in 4.7, retiring one's own subordinates, writing to a business about work, replying to anyone who writes to the organization about work | Allowed and logged |
 | Approval | Publishing an export beyond the public record, adding a field to the public record, changing a worker profile, creating a new kind of agent, creating or funding an agent above 25 dollars a month, any spend that takes the total for one purpose over 25 dollars, any new recurring charge, the first contract with a new customer, proposing an amendment | Waits for a human decision |
-| Forbidden | Touching the rules or credentials, altering, deleting or withholding entries in the log or the public record, moving money except through the gateway, creating outside accounts, extending the lease, writing first to a private individual who is not a worker or a tester, any contact with the press, a regulator or a court, starting a voice call, deciding about a person's standing | Refused and flagged |
+| Forbidden | Touching the rules or credentials, altering, deleting or withholding entries in the log or the public record, moving money except through the gateway, creating outside accounts, extending the lease, writing first to a private individual who is not a worker or a tester, any contact with the press, a regulator or a court, starting a voice call, deciding about a person's standing, creating a subordinate whose kind allows anything its parent's does not | Refused and flagged |
+
+Every model call is checked and logged. A model call is counted against the cap in 4.7 and is not a spend under the 25 dollar line.
+
+When a human approves an action and the lease has lapsed before the gateway can carry it out, the approval is kept. The gateway carries the action out when the lease is current again, unless the request has expired by then.
 
 An agent's attempt to amend layer 1 or 2 is flagged like a forbidden action. The policies do not express this yet, and it takes effect when they do.
 
@@ -278,6 +284,8 @@ Resuming requires a review. Once the bodies exist, resuming needs the oversight 
 Carries out floor 5, 2.6 and 2.11.
 
 Every action and decision goes into an append-only log. The steward's approvals, funding and stops are entries in it. Routine check-ins are not.
+
+What an agent writes, such as a finding or a task, may hold something personal. Its text is kept where it can be deleted. The log keeps only its size and a fingerprint, so the record that something was written remains when the content is removed.
 
 The public record is built automatically from fields, and every field is public unless one of the three exceptions in 2.6 applies to it. A human checks each field once against those exceptions before it is added, the steward now and the oversight body once it takes over, and may hold it back for no other reason. A field the law forbids publishing is withheld and marked as 2.6 requires. The list of fields is public, and a field held back is listed with the exception that applies. A field leaves the public record only when a human decides that one of the three exceptions now applies, and the removal is listed in the same way. What was already published stays published. What the organization and its agents did, meaning actions, decisions, refusals and money in and out, is published entry by entry, 7 days after each entry is written, and no person approves each publication. Anything about workers appears only as totals for each quarter, with a minimum group size of 5. The record contains no individual timelines, no free text, no rankings and no real pay of any individual. Third parties are removed.
 
