@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.10.1](https://github.com/geekofio/charter/compare/v0.10.0...v0.10.1) (2026-12-31)
+
+
+### Bug Fixes
+
+* **interface:** say what a missing task reads as and who stops in C5 ([#37](https://github.com/geekofio/charter/issues/37)) ([1cba6ad](https://github.com/geekofio/charter/commit/1cba6ad8d84c1ef5afa4ae06fd4422dc4f28e0e4))
+
 ## [0.10.0](https://github.com/geekofio/charter/compare/v0.9.0...v0.10.0) (2026-12-30)
 
 
