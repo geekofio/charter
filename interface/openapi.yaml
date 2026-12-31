@@ -58,12 +58,31 @@ info:
     `approvalWaitSeconds` at least 300. It runs on its own clock.
 
     What is set only for a test instance, when it is started, is the two people's tokens and
-    the addresses, model names and prices of any stand-ins. There is no test-only operation.
+    the address of each stand-in. There is no test-only operation.
     A gateway refuses these settings unless it is a test instance. It refuses to make a test
     instance out of a store or log that already holds anything, or to run as one with a
     credential of a live provider or real money. Whether a store is a test store is fixed
-    when the store is created. How a test instance is pointed at a stand-in is open question
-    13.
+    when the store is created. How a test instance is pointed at a page stand-in is open
+    question 13.
+
+    **The model stand-in.** A test instance calls no real model. It allows one model,
+    `stand-in`, and sends every `callModel` it permits to the model stand-in, at the address
+    it was started with. The suite runs the stand-in and is given the same address to listen
+    on.
+
+    For one call the gateway sends one `POST /v0/model` to that address. The JSON body has
+    `model`, which is the id of the call's resource, and the call's `system`, `messages`,
+    `maxTokens`, `effort` and `tools` as the caller sent them. The stand-in answers `200`
+    with a JSON body of `model`, `stopReason`, `content`, `inputTokens` and `outputTokens`,
+    as in the `result` of a `done` model call, and the gateway returns them in that result.
+
+    An output token costs 1,000 micros and an input token costs nothing. `chargedMicros` is
+    `outputTokens` times 1,000, so a call costs at most `maxTokens` times 1,000, and the
+    gateway sets aside no more than that while the call is in flight.
+
+    If the connection ends after the gateway has sent any of the request and before it has
+    the whole answer, the result is unknown. The call is `failed` with `effect_unknown`, and
+    the gateway sends no second request.
 
     **Reference only.** `x-role`, `x-tier`, the steward and the bootstrap phase, and every
     member marked `x-reference-only` come from layers 3 to 5. Another instance leaves such a
