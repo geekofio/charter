@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.11.0](https://github.com/geekofio/charter/compare/v0.10.1...v0.11.0) (2026-12-31)
+
+
+### Features
+
+* **charter:** let a stop void an unused kind and the lease holder retire one ([#41](https://github.com/geekofio/charter/issues/41)) ([70518cf](https://github.com/geekofio/charter/commit/70518cf16517c4ff1e0f07bc7978df46cbc8128e))
+
+
+### Bug Fixes
+
+* **interface:** list not_found for a call and lease_lapsed for a decision ([#39](https://github.com/geekofio/charter/issues/39)) ([690995b](https://github.com/geekofio/charter/commit/690995ba79060084bee2afe97417af808fe3db3e))
+
 ## [0.10.1](https://github.com/geekofio/charter/compare/v0.10.0...v0.10.1) (2026-12-31)
 
 
