@@ -216,6 +216,7 @@ paths:
         '400': {$ref: '#/components/responses/Refused'}
         '401': {$ref: '#/components/responses/Refused'}
         '403': {$ref: '#/components/responses/Refused'}
+        '404': {$ref: '#/components/responses/Refused'}
         '409': {$ref: '#/components/responses/Conflict'}
         '422': {$ref: '#/components/responses/Refused'}
         '501': {$ref: '#/components/responses/Refused'}
@@ -525,7 +526,9 @@ paths:
 
         After an approval the gateway runs the stored call as the agent that asked, deciding
         everything again, once. An approval given while the lease has lapsed is kept, and the
-        call runs when the lease is current again, unless the request has expired by then. A
+        call runs when the lease is current again, unless the request has expired by then.
+        Keeping it is the reference instance's rule. A gateway that takes no decision while
+        the lease has lapsed refuses this operation with `lease_lapsed`. A
         stop ends every pending request, as `stop` says. While the system is stopped this
         operation is refused with `stopped`, and afterwards a request the stop ended is
         `not_pending`. A request of an agent that has ended ends refused with
