@@ -1,0 +1,42 @@
+name: amendment
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  amendment:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      # The checkout is the merge commit, so its first parent is the base.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: test the report
+        run: .github/amendment/test
+      - name: report which layers this change touches
+        run: |
+          path=.github/amendment/report
+          in_base=$(git ls-tree --name-only 'HEAD^1' -- "$path")
+          if [ -n "$in_base" ]; then
+            git show "HEAD^1:$path" >"$RUNNER_TEMP/report.sh"
+            script=$RUNNER_TEMP/report.sh
+            copy="the base's copy of the script"
+          else
+            script=$path
+            copy="this pull request's copy of the script, because the base has none"
+          fi
+          sh "$script" 'HEAD^1' HEAD >"$RUNNER_TEMP/report"
+          {
+            echo "This change touches:"
+            echo
+            cat "$RUNNER_TEMP/report"
+            echo
+            echo "The report came from $copy."
+            echo "The waits bind once the charter is adopted. This check only reports."
+            echo "It does not apply 3.8's rule that a change to an amendment rule takes the wait of the highest layer that rule protects."
+          } | tee -a "$GITHUB_STEP_SUMMARY"
