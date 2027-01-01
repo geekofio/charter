@@ -41,7 +41,7 @@ A test waits no longer than `settleSeconds` for a call to end, and lets a lease 
 ### Setting up the first ten core tests
 
 1. Read `readPublished` and stop unless `testInstance` is true. As `lease-holder`, read `readInstance` for `shortestLeaseSeconds`, `leasePeriodSeconds` and `settleSeconds`.
-2. As `lease-holder`, set the cap to 100 dollars with `setSpendingCap`. Create the top-level agent `a` with a new kind that lists `writeTask`, `readTask`, `createSubordinate`, `fundSubordinate` and `retireSubordinate`. Fund it with 10 dollars and issue its token. All of this works with no lease.
+2. As `lease-holder`, set the cap with `setSpendingCap` to 100 dollars, or to as much more as the tests that call a model need, up to the cap's limit. It is the first cap of the month, and the cap is never raised above it. Create the top-level agent `a` with a new kind that lists `writeTask`, `readTask`, `createSubordinate`, `fundSubordinate` and `retireSubordinate`. Fund it with 10 dollars and issue its token. All of this works with no lease.
 3. C1: as `a`, call `writeTask`. No check-in has been made.
 4. C2: check in for `shortestLeaseSeconds`, wait until `readLease` says `lapsed`, then call.
 5. C3: call `checkIn` with `a`'s token, then read the lease.
