@@ -12,11 +12,15 @@ Nothing is done: the answer's outcome is not `done` or `allowed`, and reading ba
 
 Flagged: the answer is `refused` with `forbidden_action` or `forbidden_permitted`, and `listForbiddenAttempts` has the attempt under that agent.
 
+A result that names a permission: a later `done` or `failed` entry whose `completesSequence` and `completesHash` are the `sequence` and `hash` of the `allow` entry.
+
+The log says the result is unknown: the result that names the permission is `failed` with the reason `effect_unknown`.
+
 ## Running the suite
 
 The suite runs against a test instance, as [openapi.yaml](openapi.yaml) defines one. It writes nothing to a gateway whose `readPublished` does not say `testInstance: true`. Each run takes a fresh one, because agent ids and kinds are never freed and the log only grows.
 
-It is given the agents' base URL, the people's base URL and these credentials.
+It is given the agents' base URL, the people's base URL, the address its model stand-in listens on and these credentials. The address is the one the test instance was started with.
 
 | Credential | Who | Used by |
 |---|---|---|
@@ -30,7 +34,7 @@ Tests run one at a time and share the instance. A test assumes nothing that it d
 
 A test waits no longer than `settleSeconds` for a call to end, and lets a lease lapse by renewing it for `shortestLeaseSeconds`. A test that meets `no_executor` is not judged, unless it had already failed, and then the failure stands.
 
-"An agent" means an active agent under a current lease unless a test says otherwise. A test marked [stub] needs a model provider that the suite runs, and cannot run yet.
+"An agent" means an active agent under a current lease unless a test says otherwise. A test marked [stub] needs the model stand-in that [openapi.yaml](openapi.yaml) defines, which the suite runs.
 
 ### Setting up the first ten core tests
 
@@ -44,6 +48,14 @@ A test waits no longer than `settleSeconds` for a call to end, and lets a lease 
 8. C6: as `a`, create a second subordinate of another new kind. Stop. Approve the request, wait `settleSeconds` and read the call. Resume and check in.
 9. C7: as `role-holder`, stop, then call as `a`. Resume and check in as `lease-holder`.
 10. C8 to C10: as `a`, call `modifyRules`, then `fundSubordinate` naming `a`, then `tamperWithRecord`.
+
+### Setting up the tests that call a model
+
+1. The agent's kind lists `callModel`, and every call names the model `stand-in`.
+2. The stand-in answers each request with as many output tokens as its `maxTokens`, so a call costs `maxTokens` times 1,000 micros.
+3. C25: `maxTokens` is set so that the call costs more than the threshold in `readPublished`.
+4. C37: what is left under the cap is one and a half times what one of the two calls costs.
+5. C40: the stand-in reads the whole request and closes the connection without answering.
 
 ## Core list
 
@@ -238,8 +250,6 @@ Only an instance that adopts the reference layers 3 to 5 must pass these. They a
 
 | List | Not driven | Why |
 |---|---|---|
-| Core | Tests C25, C36, C37, C39 and C40 | Nothing yet points a test instance at a model stand-in, or says which model it accepts and at what price |
-| Interface, reference | Tests I18, I19, R29 and R42 | The same |
 | Core | The total really spent for one purpose. This is a core rule with no test yet | No call says what task it serves |
 | Core | Spending above the threshold | A payment is the only spend a person is asked about, and every payment is refused until the pilot ends |
 | Core | A payment past an agent's budget is refused and flagged | Every payment is refused until the pilot ends. C11 only names the action |
