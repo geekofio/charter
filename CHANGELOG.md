@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.12.1](https://github.com/geekofio/charter/compare/v0.12.0...v0.12.1) (2027-01-01)
+
+
+### Bug Fixes
+
+* **interface:** settle what the model call tests left open ([#45](https://github.com/geekofio/charter/issues/45)) ([0599640](https://github.com/geekofio/charter/commit/0599640707bcb08503b66692b0a9b1f75485c847))
+
 ## [0.12.0](https://github.com/geekofio/charter/compare/v0.11.0...v0.12.0) (2027-01-01)
 
 
