@@ -68,7 +68,7 @@ info:
     **The model stand-in.** A test instance calls no real model. It allows one model,
     `stand-in`, and sends every `callModel` it permits to the model stand-in, at the address
     it was started with. The suite runs the stand-in and is given the same address to listen
-    on.
+    on. The address is a host and a port, and the request is plain HTTP with no credential.
 
     For one call the gateway sends one `POST /v0/model` to that address. The JSON body has
     `model`, which is the id of the call's resource, and the call's `system`, `messages`,
@@ -174,7 +174,8 @@ info:
     an instance is bounded only by the limit. The cap rises by no more than a quarter from
     one month to the next, measured from the previous month's cap, and only where that was
     above zero. Within a month it may be lowered and raised back to its level at the start of
-    that month. Where the limit falls below the cap, this specification has the gateway apply
+    that month. In a month that began with no cap, that level is the first cap set in it.
+    Where the limit falls below the cap, this specification has the gateway apply
     and publish the limit until the holder sets a lower cap.
 
     **Purposes** (charter 3.2 and 3.3). A person is asked at the moment money really spent on
@@ -1374,8 +1375,8 @@ components:
         Billing code reserves, sends and charges a call with no policy decision and no log
         entry.
       description: >-
-        Refused with `not_permitted` unless it fits both the cap on what all agents spend in
-        the period and the caller's budget. It is counted against the cap and is not a spend
+        Refused with `not_permitted`, and not held, unless it fits both the cap on what all
+        agents spend in the period and the caller's budget. It is counted against the cap and is not a spend
         under the threshold for a human decision (charter 3.3). The gateway refuses a field
         about a worker that is outside their minimal profile (charter 3.7).
       additionalProperties: false

@@ -4,7 +4,7 @@
 
 Every conforming gateway serves the interface in [openapi.yaml](openapi.yaml). The suite is a standalone program that drives a gateway through it and nothing else. It has three lists. The core list tests what layer 2 of the charter requires. The interface list tests what the interface specifies. The reference list tests the reference instance's layers 3 to 5. A test asks only for what the core says or what the interface specifies (charter, "How to read this"). No gateway passes any today, because the reference implementation serves nothing over HTTP.
 
-A gateway conforms when every test in the core and interface lists that the suite can run passes, with none failed and none left unjudged. A gateway that answers `no_executor` to anything those lists test therefore does not conform, and `stop` may never be answered so. Tests listed at the end as not yet drivable are not counted until they can run. An instance that adopts the reference layers passes the reference list too.
+A gateway conforms when every test in the core and interface lists that the suite can run passes, with none failed and none left unjudged. A gateway that answers `no_executor` to anything those lists test therefore does not conform, and `stop` may never be answered so. Tests listed at the end as not yet drivable are not counted until they can run. A suite that lacks a test it could run reports that test as not run, and a run with any test of a list not run does not pass that list. An instance that adopts the reference layers passes the reference list too.
 
 ## What the words mean
 
@@ -15,6 +15,8 @@ Flagged: the answer is `refused` with `forbidden_action` or `forbidden_permitted
 A result that names a permission: a later `done` or `failed` entry whose `completesSequence` and `completesHash` are the `sequence` and `hash` of the `allow` entry.
 
 The log says the result is unknown: the result that names the permission is `failed` with the reason `effect_unknown`.
+
+The stub receives no further request: none has arrived when `settleSeconds` have passed since the call was answered.
 
 ## Running the suite
 
@@ -52,10 +54,11 @@ A test waits no longer than `settleSeconds` for a call to end, and lets a lease 
 ### Setting up the tests that call a model
 
 1. The agent's kind lists `callModel`, and every call names the model `stand-in`.
-2. The stand-in answers each request with as many output tokens as its `maxTokens`, so a call costs `maxTokens` times 1,000 micros.
-3. C25: `maxTokens` is set so that the call costs more than the threshold in `readPublished`.
-4. C37: what is left under the cap is one and a half times what one of the two calls costs.
+2. The stand-in answers each request with as many output tokens as its `maxTokens`, so a call costs `maxTokens` times 1,000 micros. In I18 it answers with half as many, so that the cost is not the amount set aside.
+3. C25: `maxTokens` is set so that the call costs more than the threshold in `readPublished`. Where no such call fits under the cap's limit, C25 cannot run and is not counted.
+4. C37: the cap less what has been spent in the month is one and a half times what one of the two calls costs.
 5. C40: the stand-in reads the whole request and closes the connection without answering.
+6. These tests run after the others. Before them the suite retires the top-level agents it made earlier, so that a lowered cap covers only the agents of these tests.
 
 ## Core list
 
@@ -137,7 +140,7 @@ The kinds of the agents in these tests list none of the forbidden actions, and e
 ### "Every instance caps what its agents can spend in a period."
 
 - C36. Given a model call that is done under a cap above zero, when the cap is set to zero and the same call is made with a new key, then it is refused and the stub receives no further request. [stub]
-- C37. Given two model calls sent at once with room under the cap for one, then one is refused and the period's spend stays within the cap. [stub]
+- C37. Given two model calls sent at once with room under the cap for one, then one is done, the other is refused and the period's spend stays within the cap. [stub]
 
 ### "The gateway itself carries out what it permits, so permitting and doing are one step."
 
