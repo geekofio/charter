@@ -2,7 +2,7 @@
 
 geekofio is a standard for organizations in which software agents find and coordinate work under rules that people approve. Its purpose is reliable livelihoods for the people who work in them. This repository holds the charter those organizations run under.
 
-The charter is a draft at version 0.11.0 and has not been adopted. <!-- x-release-please-version -->
+The charter is a draft at version 0.12.0 and has not been adopted. <!-- x-release-please-version -->
 
 ## Reading it
 
