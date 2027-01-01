@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.12.0](https://github.com/geekofio/charter/compare/v0.11.0...v0.12.0) (2027-01-01)
+
+
+### Features
+
+* **interface:** define the model stand-in for test instances ([#43](https://github.com/geekofio/charter/issues/43)) ([564988d](https://github.com/geekofio/charter/commit/564988d8fde52afd09a139ed4430b448a857d95f))
+
 ## [0.11.0](https://github.com/geekofio/charter/compare/v0.10.1...v0.11.0) (2026-12-31)
 
 
