@@ -2127,9 +2127,12 @@ components:
         What the gateway decided over, apart from who, what and on what, and what a `done`
         entry records. Only the members that apply are present. No member holds text that
         someone wrote, or a count of its bytes or tokens. `chargedMicros` is the exact cost
-        of a model call, which hints at the length of its text.
+        of a model call, which hints at the length of its text. `namedAction` is the action
+        the agent named, present only where the entry's `action` is another one the gateway
+        recorded the request as.
       additionalProperties: false
       properties:
+        namedAction: {$ref: '#/components/schemas/ActionName'}
         withinParentBudget: {type: boolean}
         aboveApprovalBudget: {type: boolean}
         actorIsParent: {type: boolean}
